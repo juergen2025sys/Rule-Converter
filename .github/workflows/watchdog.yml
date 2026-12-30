@@ -1,0 +1,36 @@
+name: Watchdog
+
+on:
+  schedule:
+    - cron: '11,41 * * * *'      # every 30 minutes
+  workflow_dispatch:
+    inputs:
+      force:
+        description: Start a conversion even if none is missing
+        type: boolean
+        default: false
+
+permissions: {}
+
+concurrency:
+  group: watchdog
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: write             # to start convert.yml
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Start a missed run
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          FORCE: ${{ inputs.force }}
+        run: python3 -B watchdog.py
