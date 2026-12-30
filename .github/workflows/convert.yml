@@ -49,7 +49,6 @@ jobs:
       contents: write             # for the release, stats.svg and state.json
     env:
       GH_REPO: ${{ github.repository }}
-      RESULT: ${{ runner.temp }}/result
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -62,7 +61,7 @@ jobs:
 
       - name: Check the result
         run: |
-          cd "$RESULT"
+          cd "$RUNNER_TEMP/result"
           expected=$(printf '%s\n' ./assets/stats.svg ./public/notes.md ./public/sigma-rules-wazuh5.zip ./state.json)
           [ "$(find . -mindepth 1 ! -type d | LC_ALL=C sort)" = "$expected" ] || { echo "::error::Unexpected files in the result"; exit 1; }
           [ -z "$(find . -type l)" ] || { echo "::error::Links are not allowed"; exit 1; }
@@ -73,7 +72,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          file="$RESULT/public/sigma-rules-wazuh5.zip"; notes="$RESULT/public/notes.md"
+          file="$RUNNER_TEMP/result/public/sigma-rules-wazuh5.zip"; notes="$RUNNER_TEMP/result/public/notes.md"
           if ! old=$(gh release view sigma-rules --json assets --jq '.assets[] | select(.name == "sigma-rules-wazuh5.zip") | .digest' 2>/dev/null); then
             gh release create sigma-rules "$file" --target "$GITHUB_SHA" --latest --title "Sigma rules for Wazuh 5" --notes-file "$notes"
           elif [ "$old" = "sha256:$(sha256sum "$file" | cut -d' ' -f1)" ]; then
@@ -87,8 +86,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          cp "$RESULT/state.json" state.json
-          cp "$RESULT/assets/stats.svg" assets/stats.svg
+          cp "$RUNNER_TEMP/result/state.json" state.json
+          cp "$RUNNER_TEMP/result/assets/stats.svg" assets/stats.svg
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add state.json assets/stats.svg
