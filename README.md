@@ -8,7 +8,7 @@ The [release page](https://github.com/juergen2025sys/Rule-Converter/releases/tag
 
 ## What it does
 
-- Checks SigmaHQ every Monday and updates the download when the rules have changed.
+- Checks SigmaHQ three times a day and updates the download when the rules have changed.
 - Converts every Windows and Linux rule that Wazuh 5 can express, at all levels.
 - Leaves out a rule instead of guessing. Rules that need a missing field, an unsupported log source or an event correlation are counted with the reason.
 - Keeps the author, the link to the original and the license in every rule.

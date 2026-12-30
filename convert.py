@@ -20,15 +20,23 @@ def latest_commit():
     return m[1]
 
 
+def save_state(new):
+    """Writes state.json when the numbers changed, but at least once a week: without commits GitHub switches off the schedule after 60 days."""
+    path = os.path.join(HERE, "state.json"); old = {}
+    if os.path.exists(path):
+        with open(path, encoding="utf-8") as f: old = json.load(f)
+    week = time.strftime("%G-W%V", time.gmtime())
+    if old.get("week") == week and all(old.get(k) == v for k, v in new.items()): return
+    with open(path, "w", encoding="utf-8", newline="\n") as f: f.write(json.dumps(dict(new, week=week, saved=time.strftime("%Y-%m-%d", time.gmtime())), indent=1) + "\n")
+
+
 def main():
     with tempfile.TemporaryDirectory(prefix="rmig") as tmp:
         with zipfile.ZipFile(os.path.join(HERE, "tools", "rmig-1.3.0.zip")) as x: x.extractall(tmp)
         sys.path.insert(0, tmp); commit = sys.argv[1] if len(sys.argv) > 1 else latest_commit()
         total, converted = sigma_rules.run(commit, os.path.join(HERE, "public"))
     print("SigmaHQ %s: %d rules checked, %d converted" % (commit[:7], total, converted))
-    # The date changes every week. Without any commits GitHub would switch off the schedule after 60 days.
-    state = dict(commit=commit, checked=total, converted=converted, last_run=time.strftime("%Y-%m-%d", time.gmtime()))
-    with open(os.path.join(HERE, "state.json"), "w", encoding="utf-8", newline="\n") as f: f.write(json.dumps(state, indent=1) + "\n")
+    save_state(dict(commit=commit, checked=total, converted=converted))
     if os.environ.get("GITHUB_STEP_SUMMARY"):
         with open(os.path.join(HERE, "public", "notes.md"), encoding="utf-8") as q, open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as f: f.write("# Sigma rules for Wazuh 5\n\n" + q.read())
 

@@ -2,7 +2,7 @@ name: Convert Sigma rules
 
 on:
   schedule:
-    - cron: '17 5 * * 1'      # every Monday at 05:17 UTC
+    - cron: '17 5,13,21 * * *'      # three times a day (UTC)
   workflow_dispatch:
 
 permissions:
