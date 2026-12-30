@@ -17,7 +17,7 @@ import auswahl  # noqa: E402
 import sigma_lauf  # noqa: E402
 
 SIGMA = dict(wem="SigmaHQ", was="sigma", rest=[])
-ZEIT = 25 * 60      # hoechstens 25 Minuten je Repo
+ZEIT = 60 * 60      # hoechstens 60 Minuten je Repo
 EN = {"gruen": "ready", "gelb": "manual work", "rot": "not possible", "grau": "not needed"}
 NAMEN = {"gruen": "Fertig", "gelb": "Handarbeit", "rot": "Geht nicht", "grau": "Nicht nötig"}
 
@@ -62,7 +62,7 @@ def wandle(r, tmp, zeug, stock):
     ziel = os.path.join(tmp, "z_" + r["name"]); umg = {k: v for k, v in os.environ.items() if "TOKEN" not in k.upper() and "SECRET" not in k.upper()}; umg.update(PYTHONPATH=zeug, PYTHONUTF8="1")
     try: p = subprocess.run([sys.executable, "-B", os.path.join(KERN, "kern.py"), "alles", "--alle", "--url", r["url"], "--arbeit", os.path.join(tmp, "a_" + r["name"]), "--stock", stock, "--ziel", ziel],
                             capture_output=True, text=True, encoding="utf-8", timeout=ZEIT, env=umg)
-    except subprocess.TimeoutExpired: raise kern.Fehler("Hat länger als 25 Minuten gedauert und wurde abgebrochen.")
+    except subprocess.TimeoutExpired: raise kern.Fehler("Hat länger als 60 Minuten gedauert und wurde abgebrochen.")
     m = [json.loads(z) for z in p.stdout.splitlines() if z.startswith("{")]
     for x in m:
         if x["art"] == "fehler": print(x.get("einzelheiten") or "", file=sys.stderr); raise kern.Fehler(x["text"])
