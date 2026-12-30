@@ -1,17 +1,17 @@
 {
  "_lauf": "30.12.2026",
  "_sigma": {
-  "commit": "7e5653f48a85fd2e12f79f2ead7451776e49dce0"
+  "commit": "97a98d58ec636ea7a7f41124f88a55cc7c9be17f"
  },
  "socfortress_Wazuh-Rules": {
   "am": "30.12.2026",
   "commit": "79cdc6d3ae1e4cd3ba0129eddc9afda1540be1d6",
-  "kern": "a206c3c77315cfac",
+  "kern": "a206c3c77315cfac-alle",
   "zahl": {
-   "gelb": 580,
-   "grau": 1128,
-   "gruen": 1573,
-   "rot": 3
+   "gelb": 685,
+   "grau": 61,
+   "gruen": 2534,
+   "rot": 4
   }
  }
 }
