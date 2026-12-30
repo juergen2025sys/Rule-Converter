@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Draws assets/overview.svg: how the SigmaHQ rules flow into the download, with the numbers of the current run."""
+"""Draws assets/overview.svg: how the rules of SigmaHQ and LOLDrivers flow into the download, with the numbers of the current run."""
 import datetime, html, zoneinfo
 
 COLORS = {"critical": "#ff6b6b", "high": "#ff9f5a", "medium": "#f4cf65", "low": "#58c4f5", "informational": "#9db0c8"}
@@ -46,7 +46,7 @@ def draw(path, total, levels, windows, changed, what):
 <g transform="translate(46 40)"><path d="M20 0 38 7v14c0 11-7.500 19-18 23C9.500 40 2 32 2 21V7Z" fill="#58c4f5"/><path d="M12 14h16M12 21h16M12 28h9" stroke="#0b1626" stroke-width="3.200" stroke-linecap="round"/></g>
 <text x="100" y="69" font-size="20" font-weight="600" class="t">Rule Converter</text>
 <text x="46" y="142" font-size="46" font-weight="700" letter-spacing="-1" class="t">Sigma rules <tspan fill="#8ddcff">for Wazuh 5</tspan></text>
-<text x="48" y="172" font-size="17" fill="#a9bad0">Converted automatically, three times a day.</text>
+<text x="48" y="172" font-size="17" fill="#a9bad0">From SigmaHQ and LOLDrivers, converted three times a day.</text>
 <text x="48" y="201" font-size="16" fill="#d5e3f2">Last rule change: <tspan font-weight="600" fill="#eef4fb">%s</tspan> (German time)</text>
 <text x="48" y="224" class="s">%s</text>
 <text x="912" y="98" font-size="60" font-weight="700" letter-spacing="-1.500" text-anchor="end" class="t">%s</text>
@@ -57,7 +57,7 @@ def draw(path, total, levels, windows, changed, what):
 <text x="338" y="278" font-size="17" font-weight="600" class="t">Sigma</text><text x="468" y="278" font-size="17" font-weight="600" class="t">Wazuh 5</text>
 %s
 <text x="84" y="322" font-size="40" font-weight="700" letter-spacing="-1" class="t">%s</text>
-<text x="86" y="347" class="s" style="fill:#d5e3f2">SigmaHQ rules checked</text>
+<text x="86" y="347" class="s" style="fill:#d5e3f2">rules checked</text>
 <text x="84" y="%.1f" class="n">%s left out</text>
 <text x="84" y="%.1f" class="s">Other platforms, missing fields or no exact match</text>
 </svg>

@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Converts the current SigmaHQ rules for Wazuh 5.
+"""Converts the current SigmaHQ rules and the LOLDrivers lists for Wazuh 5.
 
 Writes public/sigma-rules-wazuh5.zip, public/notes.md, assets/overview.svg and state.json. Nothing is sent to a Wazuh server.
 """
@@ -8,16 +8,17 @@ import hashlib, io, json, os, re, sys, tempfile, time, urllib.request, zipfile
 sys.dont_write_bytecode = True
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+import loldrivers  # noqa: E402
 import sigma_rules  # noqa: E402
 import overview_image  # noqa: E402
 
 
-def latest_commit():
-    """Current commit of SigmaHQ, without downloading the repository"""
-    request = urllib.request.Request("https://github.com/SigmaHQ/sigma/info/refs?service=git-upload-pack", headers={"User-Agent": "git/rule-converter"})
+def latest_commit(repo):
+    """Current commit of a repository, without downloading it"""
+    request = urllib.request.Request("https://github.com/%s/info/refs?service=git-upload-pack" % repo, headers={"User-Agent": "git/rule-converter"})
     with urllib.request.urlopen(request, timeout=60) as x: text = x.read(50 << 20).decode("utf-8", "replace")
     m = re.search(r"([0-9a-f]{40}) HEAD", text)
-    if not m: raise ValueError("SigmaHQ: no current commit found")
+    if not m: raise ValueError("%s: no current commit found" % repo)
     return m[1]
 
 
@@ -83,12 +84,12 @@ def save_state(new):
 def main():
     with tempfile.TemporaryDirectory(prefix="rmig") as tmp:
         with zipfile.ZipFile(os.path.join(HERE, "tools", "rmig-1.3.0.zip")) as x: x.extractall(tmp)
-        sys.path.insert(0, tmp); commit = sys.argv[1] if len(sys.argv) > 1 else latest_commit()
-        total, levels, windows = sigma_rules.run(commit, os.path.join(HERE, "public")); converted = sum(levels.values())
+        sys.path.insert(0, tmp); commit = sys.argv[1] if len(sys.argv) > 1 else latest_commit("SigmaHQ/sigma"); drivers_commit = latest_commit(loldrivers.REPO); drivers = loldrivers.rules(drivers_commit)
+        total, levels, windows = sigma_rules.run(commit, os.path.join(HERE, "public"), drivers, drivers_commit); converted = sum(levels.values())
     path = os.path.join(HERE, "public", "sigma-rules-wazuh5.zip"); rules = rules_hash(path); changed, what = last_change(read_state(), rules, path)
     overview_image.draw(os.path.join(HERE, "assets", "overview.svg"), total, levels, windows, changed, what)
-    print("SigmaHQ %s: %d rules checked, %d converted" % (commit[:7], total, converted))
-    save_state(dict(commit=commit, checked=total, converted=converted, rules=rules, changed=changed, what=what))
+    print("SigmaHQ %s and LOLDrivers %s: %d rules checked, %d converted, %d of them from LOLDrivers" % (commit[:7], drivers_commit[:7], total, converted, len(drivers)))
+    save_state(dict(commit=commit, loldrivers=drivers_commit, checked=total, converted=converted, rules=rules, changed=changed, what=what))
     if os.environ.get("GITHUB_STEP_SUMMARY"):
         with open(os.path.join(HERE, "public", "notes.md"), encoding="utf-8") as q, open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as f: f.write("# Sigma rules for Wazuh 5\n\n" + q.read())
 

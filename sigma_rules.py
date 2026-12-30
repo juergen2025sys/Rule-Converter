@@ -252,7 +252,7 @@ def iso_date(x):
     m = re.match(r"(\d{4})[-/](\d{2})[-/](\d{2})", str(x)); return "%s-%s-%sT00:00:00Z" % m.groups() if m else "2026-01-01T00:00:00Z"
 
 
-def convert(path, y):
+def convert(path, y, link=None, license_text="Detection Rule License 1.1: https://github.com/SigmaHQ/Detection-Rule-License"):
     """-> dict(id, title, level, kind, codes, rule) or NotConvertible"""
     from rmig.translate import sigma as S
     integration, dataset, codes, fields, hashes = map_source(y); w = Converter(fields, hashes, codes is None)
@@ -268,11 +268,11 @@ def convert(path, y):
     n = ("and", [("sel", fixed), n])
     detection = S.render(n)
     if S._masse(S.simplify(n)) > 1 and S._masse(S._klammern(S.simplify(n))) > 1: raise NotConvertible("Rule is too large for Wazuh 5")
-    rule_id = str(y.get("id")); title = str(y.get("title") or rule_id); link = "https://github.com/SigmaHQ/sigma/blob/master/" + path
+    rule_id = str(y.get("id")); title = str(y.get("title") or rule_id); link = link or "https://github.com/SigmaHQ/sigma/blob/master/" + path
     text = str(y.get("description") or "").strip()[:900]
     if w.missing: text += "\nDropped during conversion because Wazuh 5 has no such field: " + ", ".join(sorted(w.missing))
     cond = detection.pop("condition")
-    rule = {"title": title, "id": str(uuid.uuid5(uuid.NAMESPACE_URL, "sigma:" + rule_id)), "status": "experimental", "description": text, "author": str(y.get("author") or "SigmaHQ"), "references": [link, "Sigma rule " + rule_id, "Detection Rule License 1.1: https://github.com/SigmaHQ/Detection-Rule-License"] + [str(x) for x in (y.get("references") or [])[:5]],
+    rule = {"title": title, "id": str(uuid.uuid5(uuid.NAMESPACE_URL, "sigma:" + rule_id)), "status": "experimental", "description": text, "author": str(y.get("author") or "SigmaHQ"), "references": [link, "Sigma rule " + rule_id, license_text] + [str(x) for x in (y.get("references") or [])[:5]],
              "level": y["level"], "enabled": True, "logsource": {"product": "wazuh4-on-" + integration}, "detection": dict(detection, condition=cond), "tags": ["sigma." + rule_id] + [str(x) for x in y.get("tags") or []]}
     return dict(id=rule_id, title=title, level=y["level"], status=y.get("status"), kind=dataset, codes=codes, rule=rule, path=path, iso_date=iso_date(y.get("date")), source=(y.get("logsource") or {}).get("category") or (y.get("logsource") or {}).get("service"))
 
@@ -343,10 +343,10 @@ def api_form(r):
             "level": g["level"], "status": g["status"], "enabled": True, "logsource": g["logsource"], "detection": g["detection"], "tags": [x for x in g["tags"] if re.fullmatch(r"[a-z0-9_-]+\.[a-z0-9_.-]+", x)]}
 
 
-def write_download(converted, skipped, total, commit, target):
-    """Writes the public download. Contains nothing but converted SigmaHQ rules."""
+def write_download(converted, skipped, total, commit, target, drivers, drivers_commit):
+    """Writes the public download. Contains nothing but converted rules of SigmaHQ and LOLDrivers."""
     shutil.rmtree(target, ignore_errors=True); os.makedirs(target); here = os.path.dirname(os.path.abspath(__file__)); files = {}
-    for n, q in (("README.md", "SIGMA-README.md"), ("LICENSE.md", "LICENSE-SIGMA.md")):
+    for n, q in (("README.md", "SIGMA-README.md"), ("LICENSE.md", "LICENSE-SIGMA.md"), ("LICENSE-LOLDRIVERS.md", "LICENSE-LOLDRIVERS.md")):
         with open(os.path.join(here, q), encoding="utf-8") as f: files[n] = f.read()
     table = io.StringIO(); c = csv.writer(table, lineterminator="\n"); c.writerow(["level", "log source", "title", "author", "sigma id", "file", "original"])
     for r in sorted(converted, key=lambda r: (LEVELS.index(r["level"]), r["source"] or "", r["title"], r["id"])):
@@ -358,27 +358,28 @@ def write_download(converted, skipped, total, commit, target):
     levels = ", ".join("%d %s" % (sum(r["level"] == x for r in converted), x) for x in LEVELS); win = sum(r["rule"]["logsource"]["product"].endswith("windows") for r in converted)
     write_text(os.path.join(target, "notes.md"), """**[Download sigma-rules-wazuh5.zip](https://github.com/%s/releases/download/sigma-rules/sigma-rules-wazuh5.zip)**
 
-%d detection rules from [SigmaHQ](https://github.com/SigmaHQ/sigma), converted for Wazuh 5 (%s; %d for Windows and %d for Linux). Updated automatically when SigmaHQ changes.
+%d detection rules, converted for Wazuh 5 (%s; %d for Windows and %d for Linux). %d come from [SigmaHQ](https://github.com/SigmaHQ/sigma) and %d from [LOLDrivers](https://github.com/magicsword-io/LOLDrivers), a list of drivers that attackers abuse. Updated automatically when one of them changes.
 
 Test the rules before you rely on them. How to use them is explained in the README inside the zip.
 
-Based on SigmaHQ commit [%s](https://github.com/SigmaHQ/sigma/tree/%s). %d rules were checked. Not converted:
+Based on LOLDrivers commit [%s](https://github.com/magicsword-io/LOLDrivers/tree/%s) and SigmaHQ commit [%s](https://github.com/SigmaHQ/sigma/tree/%s). %d SigmaHQ rules were checked. Not converted:
 
 | Reason | Rules |
 |---|---|
 %s
 
-The rules belong to their authors and are licensed under the [Detection Rule License 1.1](https://github.com/SigmaHQ/Detection-Rule-License). Each rule names its author and links to the original. They were modified by this converter. This is not a project of SigmaHQ or Wazuh Inc.
-""" % (os.environ.get("GITHUB_REPOSITORY") or "juergen2025sys/Rule-Converter", len(converted), levels, win, len(converted) - win, commit[:7], commit, total, "\n".join("| %s | %d |" % (g, n) for g, n in sorted(skipped.items(), key=lambda t: -t[1]))))
+The rules belong to their authors. SigmaHQ rules are licensed under the [Detection Rule License 1.1](https://github.com/SigmaHQ/Detection-Rule-License), the LOLDrivers lists under the [Apache License 2.0](https://github.com/magicsword-io/LOLDrivers/blob/main/LICENSE). Each rule names its author and links to the original. They were modified by this converter. This is not a project of SigmaHQ, LOLDrivers or Wazuh Inc.
+""" % (os.environ.get("GITHUB_REPOSITORY") or "juergen2025sys/Rule-Converter", len(converted), levels, win, len(converted) - win, len(converted) - drivers, drivers, drivers_commit[:7], drivers_commit, commit[:7], commit, total, "\n".join("| %s | %d |" % (g, n) for g, n in sorted(skipped.items(), key=lambda t: -t[1]))))
 
 
-def run(commit, target):
-    """Writes the download and notes.md to target. -> (number of all rules, {level: converted rules}, converted rules for Windows)"""
+def run(commit, target, drivers, drivers_commit):
+    """Writes the download and notes.md to target. drivers: converted rules of LOLDrivers. -> (number of all rules, {level: converted rules}, converted rules for Windows)"""
     converted, skipped, total = convert_all(download(commit))
     if total < 1000 or len(converted) < 1500: raise ValueError("SigmaHQ looks different than expected: %d rules, %d converted" % (total, len(converted)))
+    converted += drivers
     for r in converted: r["text"] = yaml_text(r["rule"]) + "\n"; r["name"] = file_name(r["title"])[:60] + "-" + r["id"][:8] + ".yml"
-    write_download(converted, skipped, total, commit, target)
-    return total, {x: sum(r["level"] == x for r in converted) for x in LEVELS}, sum(r["rule"]["logsource"]["product"].endswith("windows") for r in converted)
+    write_download(converted, skipped, total, commit, target, len(drivers), drivers_commit)
+    return total + len(drivers), {x: sum(r["level"] == x for r in converted) for x in LEVELS}, sum(r["rule"]["logsource"]["product"].endswith("windows") for r in converted)
 
 
 def write_text(p, t):
