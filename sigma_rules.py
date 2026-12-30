@@ -373,11 +373,12 @@ The rules belong to their authors and are licensed under the [Detection Rule Lic
 
 
 def run(commit, target):
-    """Writes the download and notes.md to target. -> (number of all rules, number of converted rules)"""
+    """Writes the download and notes.md to target. -> (number of all rules, {level: converted rules}, converted rules for Windows)"""
     converted, skipped, total = convert_all(download(commit))
     if total < 1000 or len(converted) < 1500: raise ValueError("SigmaHQ looks different than expected: %d rules, %d converted" % (total, len(converted)))
     for r in converted: r["text"] = yaml_text(r["rule"]) + "\n"; r["name"] = file_name(r["title"])[:60] + "-" + r["id"][:8] + ".yml"
-    write_download(converted, skipped, total, commit, target); return total, len(converted)
+    write_download(converted, skipped, total, commit, target)
+    return total, {x: sum(r["level"] == x for r in converted) for x in LEVELS}, sum(r["rule"]["logsource"]["product"].endswith("windows") for r in converted)
 
 
 def write_text(p, t):

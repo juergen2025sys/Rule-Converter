@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Converts the current SigmaHQ rules for Wazuh 5.
 
-Writes public/sigma-rules-wazuh5.zip, public/notes.md and state.json. Nothing is sent to a Wazuh server.
+Writes public/sigma-rules-wazuh5.zip, public/notes.md, assets/stats.svg and state.json. Nothing is sent to a Wazuh server.
 """
 import json, os, re, sys, tempfile, time, urllib.request, zipfile
 
@@ -9,6 +9,7 @@ sys.dont_write_bytecode = True
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import sigma_rules  # noqa: E402
+import stats_image  # noqa: E402
 
 
 def latest_commit():
@@ -34,7 +35,8 @@ def main():
     with tempfile.TemporaryDirectory(prefix="rmig") as tmp:
         with zipfile.ZipFile(os.path.join(HERE, "tools", "rmig-1.3.0.zip")) as x: x.extractall(tmp)
         sys.path.insert(0, tmp); commit = sys.argv[1] if len(sys.argv) > 1 else latest_commit()
-        total, converted = sigma_rules.run(commit, os.path.join(HERE, "public"))
+        total, levels, windows = sigma_rules.run(commit, os.path.join(HERE, "public")); converted = sum(levels.values())
+    stats_image.draw(os.path.join(HERE, "assets", "stats.svg"), total, levels, windows)
     print("SigmaHQ %s: %d rules checked, %d converted" % (commit[:7], total, converted))
     save_state(dict(commit=commit, checked=total, converted=converted))
     if os.environ.get("GITHUB_STEP_SUMMARY"):

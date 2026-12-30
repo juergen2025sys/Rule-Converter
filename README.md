@@ -1,21 +1,22 @@
-# Rule Converter
+<h1 align="center"><img src="assets/banner.svg" alt="Rule Converter: Sigma rules for Wazuh 5" width="100%"></h1>
 
-[SigmaHQ](https://github.com/SigmaHQ/sigma) detection rules, converted automatically for Wazuh 5.
+<p align="center">
+  <a href="https://github.com/juergen2025sys/Rule-Converter/releases/download/sigma-rules/sigma-rules-wazuh5.zip"><img src="assets/download.svg" alt="Download the rules" height="54"></a>
+</p>
 
-**[Download the Sigma rules for Wazuh 5](https://github.com/juergen2025sys/Rule-Converter/releases/download/sigma-rules/sigma-rules-wazuh5.zip)** (free, no account needed)
+<p align="center">
+  Free, no account needed. The <a href="https://github.com/juergen2025sys/Rule-Converter/releases/tag/sigma-rules">release page</a> lists why some rules are missing.
+</p>
 
-The [release page](https://github.com/juergen2025sys/Rule-Converter/releases/tag/sigma-rules) shows how many rules are included and why others are missing.
+<p align="center"><img src="assets/stats.svg" alt="Number of converted rules by level, also listed on the release page" width="100%"></p>
 
-## What it does
+## How it works
 
-- Checks SigmaHQ three times a day and updates the download when the rules have changed.
-- Converts every Windows and Linux rule that Wazuh 5 can express, at all levels.
-- Leaves out a rule instead of guessing. Rules that need a missing field, an unsupported log source or an event correlation are counted with the reason.
-- Keeps the author, the link to the original and the license in every rule.
+<p align="center"><img src="assets/how-it-works.svg" alt="Fetch the latest rules, convert them, check them, publish the download" width="100%"></p>
 
-## Use the Sigma rules
+This runs three times a day. The converter reads every [SigmaHQ](https://github.com/SigmaHQ/sigma) rule for Windows and Linux, at all levels. Each converted rule keeps its author, its license and the link to the original.
 
-The zip contains:
+## What is in the zip
 
 | File | Content |
 |---|---|
@@ -25,9 +26,10 @@ The zip contains:
 | `README.md` | How to load the rules |
 | `LICENSE.md` | Detection Rule License 1.1 |
 
-Start with a few rules, not with all of them. By default, Wazuh 5 allows only 200 custom rules.
+> [!TIP]
+> Start with a few rules, not with all of them. By default, Wazuh 5 allows only 200 custom rules.
 
-## Limits
+## Good to know
 
 - "Converted" means that the converter has checked the rule. A sample was accepted by a Wazuh 5.0 server, but most rules have not been tested on real events.
 - Rules can cause false alarms. Test them before you connect them to automatic blocking.
