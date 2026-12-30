@@ -1,5 +1,8 @@
 {
  "_lauf": "30.12.2026",
+ "_sigma": {
+  "commit": "7e5653f48a85fd2e12f79f2ead7451776e49dce0"
+ },
  "socfortress_Wazuh-Rules": {
   "am": "30.12.2026",
   "commit": "79cdc6d3ae1e4cd3ba0129eddc9afda1540be1d6",
