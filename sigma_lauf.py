@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Wandelt Regeln von SigmaHQ in Regeln fuer Wazuh 5 um und sucht mit meins.json heraus, was auf ein System passt.
 
-Genommen werden Regeln fuer Windows und Linux, Stufe hoch oder kritisch, Status stable oder test.
+Genommen werden alle Regeln fuer Windows und Linux. Fuer die Auswahl mit meins.json zaehlen nur Stufe hoch und kritisch, Status stable oder test.
 Die Feldnamen folgen den Decodern, die Wazuh 5.0 mitbringt. Was sich nicht genau uebertragen laesst, wird nicht
 umgewandelt, sondern mit Grund gezaehlt. Zusaetzliche Angaben in meins.json (nur im Release-Entwurf):
   arten  {Datensatz: [Ereignisnummer, ...]}      was am System wirklich ankommt
@@ -253,6 +253,10 @@ def ordne(y):
     raise Nicht("Datenquelle kommt in Wazuh 5 nicht passend an")
 
 
+def datum(x):
+    m = re.match(r"(\d{4})[-/](\d{2})[-/](\d{2})", str(x)); return "%s-%s-%sT00:00:00Z" % m.groups() if m else "2026-01-01T00:00:00Z"
+
+
 def wandle(pfad, y):
     """-> dict(id, titel, stufe, art, codes, regel, positiv) oder Nicht"""
     from rmig.translate import sigma as S
@@ -271,11 +275,11 @@ def wandle(pfad, y):
     if S._masse(S.simplify(n)) > 1 and S._masse(S._klammern(S.simplify(n))) > 1: raise Nicht("Regel ist zu groß für Wazuh 5")
     kenn = str(y.get("id")); titel = str(y.get("title") or kenn); link = "https://github.com/SigmaHQ/sigma/blob/master/" + pfad
     text = str(y.get("description") or "").strip()[:900]
-    if w.fehlt: text += "\nBeim Umwandeln weggelassen, weil es das Feld in Wazuh 5 nicht gibt: " + ", ".join(sorted(w.fehlt))
+    if w.fehlt: text += "\nDropped during conversion because Wazuh 5 has no such field: " + ", ".join(sorted(w.fehlt))
     cond = erk.pop("condition")
     regel = {"title": titel, "id": str(uuid.uuid5(uuid.NAMESPACE_URL, "sigma:" + kenn)), "status": "experimental", "description": text, "author": str(y.get("author") or "SigmaHQ"), "references": [link, "Sigma rule " + kenn, "Detection Rule License 1.1: https://github.com/SigmaHQ/Detection-Rule-License"] + [str(x) for x in (y.get("references") or [])[:5]],
              "level": y["level"], "enabled": True, "logsource": {"product": "wazuh4-on-" + integration}, "detection": dict(erk, condition=cond), "tags": ["sigma." + kenn] + [str(x) for x in y.get("tags") or []]}
-    return dict(id=kenn, titel=titel, stufe=y["level"], art=satz, codes=codes, regel=regel, positiv=w.positiv, pfad=pfad, quelle=(y.get("logsource") or {}).get("category") or (y.get("logsource") or {}).get("service"), worte=worte(y["detection"], w.positiv))
+    return dict(id=kenn, titel=titel, stufe=y["level"], status=y.get("status"), art=satz, codes=codes, regel=regel, positiv=w.positiv, pfad=pfad, datum=datum(y.get("date")), quelle=(y.get("logsource") or {}).get("category") or (y.get("logsource") or {}).get("service"), worte=worte(y["detection"], w.positiv))
 
 
 # ---------------------------------------------------------------- Woerter zum Vergleich mit vorhandenen Regeln
@@ -317,10 +321,13 @@ def lies(daten):
     with zipfile.ZipFile(io.BytesIO(daten)) as z:
         for n in z.infolist():
             p = n.filename.split("/", 1)[-1]
-            if re.fullmatch(r"rules(-emerging-threats|-threat-hunting)?/.+\.yml", p) and n.file_size < MB:
+            if re.fullmatch(r"rules(-emerging-threats|-threat-hunting|-compliance|-dfir)?/.+\.yml", p) and n.file_size < MB:
                 try: l = [y for y in yaml.safe_load_all(z.read(n)) if y]
                 except yaml.YAMLError: l = []
                 yield p, l
+
+
+STUFEN = ("critical", "high", "medium", "low", "informational")
 
 
 def alles(daten):
@@ -332,8 +339,8 @@ def alles(daten):
         if len(l) != 1 or not isinstance(l[0], dict) or not isinstance(l[0].get("detection"), dict): raus("Zählt oder verknüpft mehrere Ereignisse"); continue
         y = l[0]
         if (y.get("logsource") or {}).get("product") not in ("windows", "linux"): raus("Nicht für Windows oder Linux"); continue
-        if y.get("level") not in ("high", "critical"): raus("Stufe niedriger als hoch"); continue
-        if y.get("status") not in ("stable", "test"): raus("Versuchsregel oder veraltet"); continue
+        if y.get("level") not in STUFEN: raus("Ohne Stufe"); continue
+        if y.get("status") in ("deprecated", "unsupported"): raus("Von Sigma zurückgezogen"); continue
         try: fertig.append(wandle(p, y))
         except Nicht as f: raus(re.sub(r"^Feld .* gibt es in Wazuh 5 nicht$", "Braucht ein Feld, das es in Wazuh 5 nicht gibt", str(f)))
     return fertig, weg, zahl
@@ -348,6 +355,7 @@ def waehle(fertig, m):
     def raus(g): weg[g] = weg.get(g, 0) + 1
     for r in fertig:
         if r["id"] in drin and drin[r["id"]] == summe(r): raus("Schon eingebaut"); continue
+        if r["stufe"] not in ("high", "critical") or r["status"] not in ("stable", "test"): raus("Stufe niedriger als hoch oder Versuchsregel"); continue
         if "sigma " + r["id"] in nicht: raus("Schon angesehen und nicht gewollt"); continue
         if not set(r["codes"]) & arten.get(r["art"], set()): raus("Solche Ereignisse zeichnet dein System nicht auf"); continue
         if r["positiv"] and r["positiv"] <= NUR_NAME: raus("Hängt nur an einem Programmnamen"); continue
@@ -360,11 +368,65 @@ def waehle(fertig, m):
 def als_yaml(kern, regel): return kern.yaml(regel) + "\n"
 
 
-def lauf(kern, commit, erg, ziel, meins, md):
+# ---------------------------------------------------------------- Public download
+ENGLISCH = {
+    "Zählt oder verknüpft mehrere Ereignisse": "Counts or correlates several events", "Nicht für Windows oder Linux": "Not for Windows or Linux",
+    "Ohne Stufe": "No level", "Von Sigma zurückgezogen": "Deprecated or unsupported by Sigma", "Adresse oder Port nur als Textstück gesucht": "Matches an address or port as a text fragment",
+    "Ereignisnummer ungewöhnlich benutzt": "Unusual use of the event ID", "Prüfsumme in ungewöhnlicher Form": "Hash in an unusual form", "Richtung ungewöhnlich benutzt": "Unusual use of the connection direction",
+    "Signatur ungewöhnlich benutzt": "Unusual use of the signature", "Sonderzeichen im Suchtext": "Special characters in the search text", "Suchmuster zu verwickelt": "Search pattern too complex",
+    "Sucht im ganzen Text statt in einem Feld": "Searches the whole event instead of a field", "Suchtext zu lang": "Search text too long",
+    "Braucht ein Feld, das es in Wazuh 5 nicht gibt": "Needs a field that Wazuh 5 does not have", "Datenquelle kommt in Wazuh 5 nicht passend an": "Log source does not reach Wazuh 5 in a usable form",
+    "Sucht im PowerShell-Text, das kann Wazuh 5 nur Wort für Wort": "Searches PowerShell script text, which Wazuh 5 only matches word by word", "Bedingung nicht lesbar": "Condition could not be parsed",
+    "Bedingung trifft immer zu": "Condition would always match", "Ohne Ereignisnummer": "No event ID", "Regel ist zu groß für Wazuh 5": "Rule is too large for Wazuh 5",
+}
+
+
+def englisch(g):
+    m = re.match(r"Suchart (.+) wird nicht unterstützt", g); return "Modifier %s is not supported" % m[1].replace("|", "/") if m else ENGLISCH.get(g, "Other")
+
+
+def api_form(r):
+    """The rule as the Wazuh 5 Content Manager API expects it"""
+    g = r["regel"]
+    return {"metadata": {"title": g["title"], "author": g["author"][:250], "date": r["datum"], "modified": r["datum"], "description": g["description"], "references": g["references"], "documentation": "", "supports": []},
+            "level": g["level"], "status": g["status"], "enabled": True, "logsource": g["logsource"], "detection": g["detection"], "tags": [x for x in g["tags"] if re.fullmatch(r"[a-z0-9_-]+\.[a-z0-9_.-]+", x)]}
+
+
+def oeffentlich(fertig, weg, zahl, commit, ziel):
+    """Writes the public download. Contains nothing but converted SigmaHQ rules, never anything from meins.json."""
+    shutil.rmtree(ziel, ignore_errors=True); os.makedirs(ziel); hier = os.path.dirname(os.path.abspath(__file__)); dateien = {}
+    for n, q in (("README.md", "SIGMA-README.md"), ("LICENSE.md", "LICENSE-SIGMA.md")):
+        with open(os.path.join(hier, q), encoding="utf-8") as f: dateien[n] = f.read()
+    tab = io.StringIO(); c = csv.writer(tab, lineterminator="\n"); c.writerow(["level", "log source", "title", "author", "sigma id", "file", "original"])
+    for r in sorted(fertig, key=lambda r: (STUFEN.index(r["stufe"]), r["quelle"] or "", r["titel"], r["id"])):
+        dateien["rules/" + r["name"]] = r["text"]; dateien["api/" + r["name"][:-4] + ".json"] = json.dumps(api_form(r), ensure_ascii=False, indent=1) + "\n"
+        c.writerow(["'" + x if x[:1] in "=+-@" and x else x for x in (r["stufe"], r["quelle"] or "", r["titel"], r["regel"]["author"], r["id"], r["name"], r["regel"]["references"][0])])
+    dateien["rules.csv"] = tab.getvalue()
+    with zipfile.ZipFile(os.path.join(ziel, "sigma-rules-wazuh5.zip"), "w", zipfile.ZIP_DEFLATED) as a:      # fixed dates: same rules, same file
+        for n in sorted(dateien): i = zipfile.ZipInfo("sigma-rules-wazuh5/" + n, (2026, 1, 1, 0, 0, 0)); i.compress_type = zipfile.ZIP_DEFLATED; i.external_attr = 0o644 << 16; a.writestr(i, dateien[n].encode("utf-8"))
+    stufen = ", ".join("%d %s" % (sum(r["stufe"] == x for r in fertig), x) for x in STUFEN); win = sum(r["regel"]["logsource"]["product"].endswith("windows") for r in fertig)
+    schreib(os.path.join(ziel, "notes.md"), """**[Download sigma-rules-wazuh5.zip](https://github.com/%s/releases/download/sigma-rules/sigma-rules-wazuh5.zip)**
+
+%d detection rules from [SigmaHQ](https://github.com/SigmaHQ/sigma), converted for Wazuh 5 (%s; %d for Windows and %d for Linux). Updated automatically when SigmaHQ changes.
+
+Test the rules before you rely on them. How to use them is explained in the README inside the zip.
+
+Based on SigmaHQ commit [%s](https://github.com/SigmaHQ/sigma/tree/%s). %d rules were checked. Not converted:
+
+| Reason | Rules |
+|---|---|
+%s
+
+The rules belong to their authors and are licensed under the [Detection Rule License 1.1](https://github.com/SigmaHQ/Detection-Rule-License). Each rule names its author and links to the original. They were modified by this converter. This is not a project of SigmaHQ or Wazuh Inc.
+""" % (os.environ.get("GITHUB_REPOSITORY") or "juergen2025sys/Rule-Converter", len(fertig), stufen, win, len(fertig) - win, commit[:7], commit, zahl, "\n".join("| %s | %d |" % (englisch(g), n) for g, n in sorted(weg.items(), key=lambda t: -t[1]))))
+
+
+def lauf(kern, commit, erg, ziel, meins, md, offen):
     """Schreibt ergebnis/SigmaHQ und, wenn es meins.json gibt, neu-fuer-dich/Sigma. -> (oeffentlicher Text, privater Text)"""
     fertig, weg, zahl = alles(lade(commit)); o = os.path.join(erg, NAME); shutil.rmtree(o, ignore_errors=True); os.makedirs(os.path.join(o, "Regeln"))
     if zahl < 1000: raise ValueError("SigmaHQ sieht anders aus als erwartet, nur %d Regeln gefunden" % zahl)
     for r in fertig: r["text"] = als_yaml(kern, r["regel"]); r["name"] = kern.dateiname(r["titel"])[:60] + "-" + r["id"][:8] + ".yml"; schreib(os.path.join(o, "Regeln", r["name"]), r["text"])
+    oeffentlich(fertig, weg, zahl, commit, offen)
     kopf = "\n## Sigma\n\n%d Regeln von SigmaHQ geprüft, %d umgewandelt.\n\n" % (zahl, len(fertig)); liste = "\n".join("- %s: %d" % (md(g), n) for g, n in sorted(weg.items(), key=lambda t: -t[1])) + "\n"
     if not (meins and os.path.exists(meins)): return kopf + liste, ""
     with open(meins, encoding="utf-8") as f: m = json.load(f)

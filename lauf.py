@@ -18,6 +18,7 @@ import sigma_lauf  # noqa: E402
 
 SIGMA = dict(wem="SigmaHQ", was="sigma", rest=[])
 ZEIT = 25 * 60      # hoechstens 25 Minuten je Repo
+EN = {"gruen": "ready", "gelb": "manual work", "rot": "not possible", "grau": "not needed"}
 NAMEN = {"gruen": "Fertig", "gelb": "Handarbeit", "rot": "Geht nicht", "grau": "Nicht nötig"}
 
 
@@ -54,12 +55,12 @@ def summe_kern():
     for n in sorted(os.listdir(KERN)):
         p = os.path.join(KERN, n)
         if os.path.isfile(p): h.update(n.encode() + open(p, "rb").read())
-    return h.hexdigest()[:16]
+    return h.hexdigest()[:16] + "-alle"
 
 
 def wandle(r, tmp, zeug, stock):
     ziel = os.path.join(tmp, "z_" + r["name"]); umg = {k: v for k, v in os.environ.items() if "TOKEN" not in k.upper() and "SECRET" not in k.upper()}; umg.update(PYTHONPATH=zeug, PYTHONUTF8="1")
-    try: p = subprocess.run([sys.executable, "-B", os.path.join(KERN, "kern.py"), "alles", "--url", r["url"], "--arbeit", os.path.join(tmp, "a_" + r["name"]), "--stock", stock, "--ziel", ziel],
+    try: p = subprocess.run([sys.executable, "-B", os.path.join(KERN, "kern.py"), "alles", "--alle", "--url", r["url"], "--arbeit", os.path.join(tmp, "a_" + r["name"]), "--stock", stock, "--ziel", ziel],
                             capture_output=True, text=True, encoding="utf-8", timeout=ZEIT, env=umg)
     except subprocess.TimeoutExpired: raise kern.Fehler("Hat länger als 25 Minuten gedauert und wurde abgebrochen.")
     m = [json.loads(z) for z in p.stdout.splitlines() if z.startswith("{")]
@@ -91,10 +92,22 @@ def aufzaehlung(kopf, nummern, texte, w):
     w.append("\n</details>")
 
 
+def summary(en, falsch, fehler):
+    """Public page of the run: numbers only, no rule titles"""
+    z = ["# Rule Converter", "", "| Repository | Status | " + " | ".join(x.capitalize() for x in EN.values()) + " |", "|" + "---|" * (len(EN) + 2)]
+    z += ["| %s/%s | %s | %s |" % (md(r["wem"]), md(r["was"]), was, " | ".join(str((zahl or {}).get(x, "")) for x in EN)) for r, zahl, was in en]
+    if falsch: z += ["", "%d line(s) in repos.txt are not valid GitHub addresses." % len(falsch)]
+    if fehler: z += ["", "%d error(s). Details are in the report of the draft release." % fehler]
+    p = os.path.join(HIER, "public", "notes.md")
+    if os.path.exists(p):
+        with open(p, encoding="utf-8") as f: z += ["", "## Sigma", "", f.read()]
+    return "\n".join(z) + "\n"
+
+
 def main():
     meins, neu_dir, sig_dir, sig_text = os.path.join(HIER, "meins.json"), os.path.join(HIER, "neu-fuer-dich"), os.path.join(HIER, "neu-sigma"), ""
     neu = "--neu" in sys.argv[1:]; repos, falsch = liste(); alt = json.load(open(STAND, encoding="utf-8")) if os.path.exists(STAND) else {}
-    k = summe_kern(); stand, w, fehler, geaendert = {}, [], len(falsch), 0; os.makedirs(ERG, exist_ok=True)
+    k = summe_kern(); stand, w, en, fehler, geaendert = {}, [], [], len(falsch), 0; os.makedirs(ERG, exist_ok=True)
     for z, f in falsch: w.append("\n## ⚠️ %s\n\n%s Bitte die Zeile in repos.txt ändern." % (md(z), md(f)))
     with tempfile.TemporaryDirectory(prefix="wandler") as tmp:
         zeug, stock = os.path.join(tmp, "werkzeug"), os.path.join(tmp, "stock")
@@ -104,7 +117,7 @@ def main():
             n = r["name"]; a = alt.get(n) or {}; ziel = os.path.join(ERG, n); print("==", r["url"], flush=True); w.append("\n## %s/%s\n" % (md(r["wem"]), md(r["was"])))
             try:
                 c = fassung(r)
-                if not neu and a.get("commit") == c and a.get("kern") == k and os.path.isdir(ziel): stand[n] = a; w.append("Seit dem letzten Umwandeln am %s hat sich nichts geändert." % a.get("am")); print("unveraendert"); continue
+                if not neu and a.get("commit") == c and a.get("kern") == k and os.path.isdir(ziel): stand[n] = a; w.append("Seit dem letzten Umwandeln am %s hat sich nichts geändert." % a.get("am")); print("unchanged"); en.append((r, stand[n].get("zahl"), "unchanged")); continue
                 da = wandle(r, tmp, zeug, stock); vor, nach = regeln(ziel), regeln(da)
                 e = json.load(open(os.path.join(da, "ergebnis.json"), encoding="utf-8")); zahl = e["zahl"]
                 weg = os.path.join(tmp, "alt_" + n)
@@ -121,13 +134,13 @@ def main():
                     if not (p or m or u): w.append("\nDie fertigen Regeln sind gleich geblieben.")
                     aufzaehlung("Neue Regeln", p, nach, w); aufzaehlung("Geänderte Regeln", u, nach, w); aufzaehlung("Weggefallene Regeln", m, vor, w)
                 else: w.append("\nZum ersten Mal umgewandelt.")
-                w.append("\nErgebnis: Ordner %s in ergebnis.zip" % md(n)); print("fertig", zahl)
+                w.append("\nErgebnis: Ordner %s in ergebnis.zip" % md(n)); print("done", {EN[x]: zahl[x] for x in EN}); en.append((r, zahl, "converted"))
             except (kern.Fehler, OSError, subprocess.SubprocessError, ValueError) as f:
-                fehler += 1; w.append("⚠️ Hat nicht geklappt: %s%s" % (md(f), " Das alte Ergebnis bleibt stehen." if os.path.isdir(ziel) else "")); print("FEHLER", f)
+                fehler += 1; w.append("⚠️ Hat nicht geklappt: %s%s" % (md(f), " Das alte Ergebnis bleibt stehen." if os.path.isdir(ziel) else "")); print("ERROR, details are in the report of the draft release"); en.append((r, None, "failed"))
                 if a: stand[n] = a
         sys.path.insert(0, zeug); shutil.rmtree(sig_dir, ignore_errors=True); print("== Sigma", flush=True)      # Sigma dauert nur Sekunden, deshalb jedes Mal
-        try: c = fassung(SIGMA); offen, sig_text = sigma_lauf.lauf(kern, c, ERG, sig_dir, meins, md); w.append(offen); stand["_sigma"] = dict(commit=c); print("fertig")
-        except Exception as f: fehler += 1; w.append("\n## ⚠️ Sigma\n\nHat nicht geklappt: %s" % md(type(f).__name__)); print("FEHLER bei Sigma", type(f).__name__); stand.update({"_sigma": alt["_sigma"]} if "_sigma" in alt else {})
+        try: c = fassung(SIGMA); offen, sig_text = sigma_lauf.lauf(kern, c, ERG, sig_dir, meins, md, os.path.join(HIER, "public")); w.append(offen); stand["_sigma"] = dict(commit=c); print("done")
+        except Exception as f: fehler += 1; w.append("\n## ⚠️ Sigma\n\nHat nicht geklappt: %s" % md(type(f).__name__)); print("ERROR in Sigma:", type(f).__name__); shutil.rmtree(os.path.join(HIER, "public"), ignore_errors=True); stand.update({"_sigma": alt["_sigma"]} if "_sigma" in alt else {})
     for n in sorted(os.listdir(ERG)):
         if n != sigma_lauf.NAME and os.path.isdir(os.path.join(ERG, n)) and n not in {r["name"] for r in repos}:
             if falsch or not repos: w.append("\n## %s\n\nSteht nicht mehr richtig in repos.txt. Das alte Ergebnis bleibt vorerst liegen." % md(n))   # vielleicht nur vertippt
@@ -139,7 +152,7 @@ def main():
     if len(t) > 60000: t = kurz + "\nDie Listen waren zu lang für diese Seite, siehe Regeln.csv in ergebnis.zip.\n"
     if os.path.exists(meins):      # nur in den Entwurf, nie in kurz oder ins oeffentliche Protokoll
         try: text = auswahl.lauf(ERG, neu_dir, meins, [r["name"] for r in repos], md); i = t.find("\n## "); i = len(t) if i < 0 else i; t = t[:i] + (text if len(text) < 60000 else text[:text.find("\n### ")] + "\nDie Liste ist zu lang für diese Seite, siehe Liste.csv in neu-fuer-dich.zip.\n") + t[i:]
-        except Exception as f: fehler += 1; shutil.rmtree(neu_dir, ignore_errors=True); t += "\n## ⚠️ Auswahl\n\nDie Auswahl für dein System hat nicht geklappt: %s\n" % md(repr(f)); print("FEHLER bei der Auswahl")
+        except Exception as f: fehler += 1; shutil.rmtree(neu_dir, ignore_errors=True); t += "\n## ⚠️ Auswahl\n\nDie Auswahl für dein System hat nicht geklappt: %s\n" % md(repr(f)); print("ERROR in the selection")
     if sig_text:      # ebenfalls nur in den Entwurf
         os.makedirs(neu_dir, exist_ok=True); shutil.move(os.path.join(sig_dir, "Sigma"), os.path.join(neu_dir, "Sigma"))
         if len(t) + len(sig_text) > 120000: sig_text = sigma_lauf.ohne_liste(sig_text)      # GitHub nimmt hoechstens 125.000 Zeichen
@@ -149,7 +162,7 @@ def main():
     for p, x in ((os.path.join(HIER, "BERICHT.md"), t), (STAND, json.dumps(stand, ensure_ascii=False, indent=1, sort_keys=True) + "\n")):
         with open(p, "w", encoding="utf-8", newline="\n") as f: f.write(x)
     if os.environ.get("GITHUB_STEP_SUMMARY"):
-        with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as f: f.write(kurz[:900000])
+        with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as f: f.write(summary(en, falsch, fehler))
     return 1 if fehler else 0      # rot in GitHub, damit du eine Mail bekommst; gespeichert wird trotzdem
 
 

@@ -1,30 +1,30 @@
-name: Wazuh-Regeln umwandeln
+name: Convert rules
 
 on:
   schedule:
-    - cron: '17 5 * * 1'      # jeden Montag um 05:17 UTC
+    - cron: '17 5 * * 1'      # every Monday at 05:17 UTC
   workflow_dispatch:
     inputs:
       neu:
-        description: "Alles neu umwandeln, auch wenn sich nichts geändert hat"
+        description: "Convert everything again, even if nothing has changed"
         type: boolean
         default: false
   push:
     branches: [main]
-    paths: [repos.txt]        # sobald du die Liste änderst
+    paths: [repos.txt]        # when the list changes
 
 permissions:
-  contents: write             # für den Release-Entwurf und stand.json
+  contents: write             # for the releases and stand.json
 
 concurrency:
-  group: umwandeln
+  group: convert
   cancel-in-progress: false
 
 env:
-  ENTWURF: converted-rules    # Entwürfe sieht nur, wer in diesem Repo schreiben darf
+  ENTWURF: converted-rules    # drafts are visible only to people with write access
 
 jobs:
-  umwandeln:
+  convert:
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
@@ -32,7 +32,7 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Altes Ergebnis holen
+      - name: Get the last result
         id: alt
         env:
           GH_TOKEN: ${{ github.token }}
@@ -48,17 +48,17 @@ jobs:
           done
           if [ -f ergebnis.zip ]; then python3 -m zipfile -e ergebnis.zip . ; rm ergebnis.zip; fi
 
-      - name: YAML-Leser bereitstellen
+      - name: Prepare the YAML reader
         run: python3 -c "import yaml" 2>/dev/null || { sudo apt-get update -qq; sudo apt-get install -y -qq python3-yaml; }
 
-      - name: Umwandeln
+      - name: Convert
         id: lauf
         continue-on-error: true
         env:
           NEU: ${{ inputs.neu && '--neu' || '' }}
         run: python3 -B lauf.py $NEU
 
-      - name: Regeln als Entwurf ablegen
+      - name: Save the private draft
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
@@ -72,25 +72,41 @@ jobs:
             dateien="ergebnis.zip neu-fuer-dich.zip"
           fi
           if [ "$DA" = "0" ]; then
-            gh release create "$ENTWURF" $dateien --draft --title "Umgewandelte Regeln" --notes-file BERICHT.md > /dev/null
+            gh release create "$ENTWURF" $dateien --draft --title "Converted rules (private draft)" --notes-file BERICHT.md > /dev/null
           else
             gh release upload "$ENTWURF" $dateien --clobber
-            gh release edit "$ENTWURF" --notes-file BERICHT.md > /dev/null
+            gh release edit "$ENTWURF" --title "Converted rules (private draft)" --notes-file BERICHT.md > /dev/null
           fi
 
-      - name: Stand speichern
+      - name: Publish the Sigma rules
+        if: hashFiles('public/sigma-rules-wazuh5.zip') != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          datei=public/sigma-rules-wazuh5.zip
+          if ! alt=$(gh release view sigma-rules --json assets --jq '.assets[] | select(.name == "sigma-rules-wazuh5.zip") | .digest' 2>/dev/null); then
+            gh release create sigma-rules "$datei" --target "$GITHUB_SHA" --latest --title "Sigma rules for Wazuh 5" --notes-file public/notes.md
+          elif [ "$alt" = "sha256:$(sha256sum "$datei" | cut -d' ' -f1)" ]; then
+            echo "The rules have not changed"
+          else
+            gh release upload sigma-rules "$datei" --clobber
+            gh release edit sigma-rules --notes-file public/notes.md
+          fi
+
+      - name: Save the state
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add stand.json
-          if git diff --cached --quiet; then echo "Nichts zu speichern"; exit 0; fi
-          git commit -q -m "Stand gespeichert"
+          if git diff --cached --quiet; then echo "Nothing to save"; exit 0; fi
+          git commit -q -m "Save state"
           git -c credential.helper='!f() { echo username=x-access-token; echo "password=$GH_TOKEN"; }; f' push -q origin "HEAD:${GITHUB_REF_NAME}"
 
-      - name: Fehler melden
+      - name: Report errors
         if: steps.lauf.outcome == 'failure'
         run: |
-          echo "::error::Mindestens ein Repo hat nicht geklappt. Näheres steht im Entwurf unter Releases."
+          echo "::error::At least one repository failed. Details are in the draft under Releases."
           exit 1

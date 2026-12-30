@@ -1,22 +1,56 @@
-# rule-converter
+# Rule Converter
 
-Wandelt Wazuh-4-Regeln aus anderen GitHub-Repos von selbst in Regeln für Wazuh 5 um, jeden Montag und nach jeder Änderung an `repos.txt`.
+Detection rules for Wazuh 5, converted automatically from [SigmaHQ](https://github.com/SigmaHQ/sigma) and from Wazuh 4 rule repositories.
 
-- **Repo hinzufügen:** Adresse als neue Zeile in `repos.txt` eintragen und speichern.
-- **Ergebnis:** liegt als Entwurf „Umgewandelte Regeln“ unter Releases, mit Bericht und `ergebnis.zip`. Entwürfe sieht nur, wer in diesem Repo schreiben darf.
-- **Eigene Auswahl (freiwillig):** Liegt im Entwurf eine `meins.json`, sucht der Lauf die Regeln heraus, die auf dein System passen und dort noch fehlen. Aufbau siehe `auswahl.py`.
-- **Sigma:** Zusätzlich holt jeder Lauf die Regeln von [SigmaHQ](https://github.com/SigmaHQ/sigma) (Windows und Linux, Stufe hoch oder kritisch, keine Versuchsregeln) und schreibt sie für Wazuh 5 um, siehe `sigma_lauf.py`. Sie liegen in `ergebnis.zip` unter `SigmaHQ`.
-- **Von Hand starten:** Actions → „Wazuh-Regeln umwandeln“ → Run workflow.
+**[Download the Sigma rules for Wazuh 5](https://github.com/juergen2025sys/Rule-Converter/releases/download/sigma-rules/sigma-rules-wazuh5.zip)** (free, no account needed)
 
-Den Entwurf nicht veröffentlichen: Die Regeln gehören ihren Autoren, und viele Regel-Repos haben keine Lizenz, die das Weitergeben erlaubt.
+The [release page](https://github.com/juergen2025sys/Rule-Converter/releases/tag/sigma-rules) shows how many rules are included and why others are missing.
 
-„Fertig“ heißt: umgewandelt und vom Programm geprüft. Ob ein Wazuh-Server die Regel annimmt, zeigt erst ein Test auf dem Server. Auf einen Server wird nichts eingespielt.
+## What it does
 
-## Lizenz
+- Checks SigmaHQ every Monday and updates the download when the rules have changed.
+- Converts every Windows and Linux rule that Wazuh 5 can express, at all levels.
+- Leaves out a rule instead of guessing. Rules that need a missing field, an unsupported log source or an event correlation are counted with the reason.
+- Keeps the author, the link to the original and the license in every rule.
 
-Die Regeln von SigmaHQ stehen unter der [Detection Rule License 1.1](https://github.com/SigmaHQ/Detection-Rule-License). Autor und Quelle stehen in jeder umgewandelten Regel.
+## Use the Sigma rules
 
-Dieses Projekt steht unter der GNU AGPL 3.0, siehe `LICENSE`. Es ist kein Projekt von Wazuh Inc.
+The zip contains:
 
-- `kern/werkzeug.zip`: `rmig` 1.3.0 aus [wazuh/intelligence-data](https://github.com/wazuh/intelligence-data) von Wazuh Inc., AGPL 3.0. Im Dezember 2026 geändert: zu lange Regeln und Suchmuster werden gekürzt, damit sie unter den Grenzen von Wazuh 5 bleiben. Weitere Hinweise in der Datei `NOTICE` im Zip.
-- `kern/standardregeln-4.14.12.zip`: Regeln, Decoder und Listen aus [wazuh/wazuh](https://github.com/wazuh/wazuh) v4.14.12, unverändert, GPL 2, siehe `kern/WAZUH-LICENSE.txt`.
+| File | Content |
+|---|---|
+| `api/*.json` | One rule per file, in the form the Wazuh 5 Content Manager API accepts |
+| `rules/*.yml` | The same rules, easier to read |
+| `rules.csv` | List with level, log source, title, author and original |
+| `README.md` | How to load the rules |
+| `LICENSE.md` | Detection Rule License 1.1 |
+
+Start with a few rules, not with all of them. By default, Wazuh 5 allows only 200 custom rules.
+
+## Convert Wazuh 4 rules
+
+Many Wazuh 4 rule repositories have no license that allows sharing, so their converted rules are not offered here. You can convert them yourself:
+
+1. Fork this repository and enable workflows in the **Actions** tab.
+2. Add the address of the rule repository as a new line in `repos.txt`.
+3. Open **Actions**, choose **Convert rules** and select **Run workflow**.
+4. Download `ergebnis.zip` from the draft under **Releases**. Only people with write access to your fork can see it.
+
+The report in the draft and the code comments are in German.
+
+## Limits
+
+- "Converted" means that the converter has checked the rule. A sample was accepted by a Wazuh 5.0 server, but most rules have not been tested on real events.
+- Rules can cause false alarms. Test them before you connect them to automatic blocking.
+- Some Wazuh 4 rules still need manual work, for example rules that count events over time.
+- Updates only change the download. Nothing is installed on your server, and your own rules are never touched.
+
+Found a wrong rule? Please [open an issue](https://github.com/juergen2025sys/Rule-Converter/issues) and include the rule title.
+
+## License
+
+The converter is licensed under the GNU AGPL 3.0, see [LICENSE](LICENSE). It is not a project of Wazuh Inc. or SigmaHQ.
+
+- **Sigma rules:** [Detection Rule License 1.1](LICENSE-SIGMA.md). The rules belong to their authors and were modified by this converter.
+- **`kern/werkzeug.zip`:** `rmig` 1.3.0 from [wazuh/intelligence-data](https://github.com/wazuh/intelligence-data) by Wazuh Inc., AGPL 3.0. Changed in December 2026: rules and search patterns that are too long are shortened to stay within the limits of Wazuh 5. See the `NOTICE` file in the zip.
+- **`kern/standardregeln-4.14.12.zip`:** rules, decoders and lists from [wazuh/wazuh](https://github.com/wazuh/wazuh) v4.14.12, unchanged, GPL 2. See [kern/WAZUH-LICENSE.txt](kern/WAZUH-LICENSE.txt).
