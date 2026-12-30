@@ -14,7 +14,9 @@ sys.path.insert(0, KERN)
 import kern  # noqa: E402
 sys.path.insert(0, HIER)
 import auswahl  # noqa: E402
+import sigma_lauf  # noqa: E402
 
+SIGMA = dict(wem="SigmaHQ", was="sigma", rest=[])
 ZEIT = 25 * 60      # hoechstens 25 Minuten je Repo
 NAMEN = {"gruen": "Fertig", "gelb": "Handarbeit", "rot": "Geht nicht", "grau": "Nicht nötig"}
 
@@ -90,6 +92,7 @@ def aufzaehlung(kopf, nummern, texte, w):
 
 
 def main():
+    meins, neu_dir, sig_dir, sig_text = os.path.join(HIER, "meins.json"), os.path.join(HIER, "neu-fuer-dich"), os.path.join(HIER, "neu-sigma"), ""
     neu = "--neu" in sys.argv[1:]; repos, falsch = liste(); alt = json.load(open(STAND, encoding="utf-8")) if os.path.exists(STAND) else {}
     k = summe_kern(); stand, w, fehler, geaendert = {}, [], len(falsch), 0; os.makedirs(ERG, exist_ok=True)
     for z, f in falsch: w.append("\n## ⚠️ %s\n\n%s Bitte die Zeile in repos.txt ändern." % (md(z), md(f)))
@@ -122,8 +125,11 @@ def main():
             except (kern.Fehler, OSError, subprocess.SubprocessError, ValueError) as f:
                 fehler += 1; w.append("⚠️ Hat nicht geklappt: %s%s" % (md(f), " Das alte Ergebnis bleibt stehen." if os.path.isdir(ziel) else "")); print("FEHLER", f)
                 if a: stand[n] = a
+        sys.path.insert(0, zeug); shutil.rmtree(sig_dir, ignore_errors=True); print("== Sigma", flush=True)      # Sigma dauert nur Sekunden, deshalb jedes Mal
+        try: c = fassung(SIGMA); offen, sig_text = sigma_lauf.lauf(kern, c, ERG, sig_dir, meins, md); w.append(offen); stand["_sigma"] = dict(commit=c); print("fertig")
+        except Exception as f: fehler += 1; w.append("\n## ⚠️ Sigma\n\nHat nicht geklappt: %s" % md(type(f).__name__)); print("FEHLER bei Sigma", type(f).__name__); stand.update({"_sigma": alt["_sigma"]} if "_sigma" in alt else {})
     for n in sorted(os.listdir(ERG)):
-        if os.path.isdir(os.path.join(ERG, n)) and n not in {r["name"] for r in repos}:
+        if n != sigma_lauf.NAME and os.path.isdir(os.path.join(ERG, n)) and n not in {r["name"] for r in repos}:
             if falsch or not repos: w.append("\n## %s\n\nSteht nicht mehr richtig in repos.txt. Das alte Ergebnis bleibt vorerst liegen." % md(n))   # vielleicht nur vertippt
             else: shutil.rmtree(os.path.join(ERG, n)); w.append("\n## %s\n\nSteht nicht mehr in repos.txt, das Ergebnis wurde entfernt." % md(n))
     kopf = "# Bericht vom %s\n\n%d Repos geprüft, %d neu umgewandelt, %d mit Fehler.\n\n„Fertig“ heißt: umgewandelt und vom Programm geprüft. Ob ein Wazuh-Server die Regel annimmt, zeigt erst ein Test auf dem Server." % (time.strftime("%d.%m.%Y %H:%M UTC", time.gmtime()), len(repos), geaendert, fehler)
@@ -131,10 +137,14 @@ def main():
     t = kopf + "\n" + "\n".join(w) + "\n"
     kurz = re.sub(r"\n<details><summary>(.*?)</summary>.*?</details>", r"\n- \1", t, flags=re.S)      # ohne Regel-Titel, fuer die oeffentliche Seite des Laufs
     if len(t) > 60000: t = kurz + "\nDie Listen waren zu lang für diese Seite, siehe Regeln.csv in ergebnis.zip.\n"
-    meins, neu_dir = os.path.join(HIER, "meins.json"), os.path.join(HIER, "neu-fuer-dich")
     if os.path.exists(meins):      # nur in den Entwurf, nie in kurz oder ins oeffentliche Protokoll
         try: text = auswahl.lauf(ERG, neu_dir, meins, [r["name"] for r in repos], md); i = t.find("\n## "); i = len(t) if i < 0 else i; t = t[:i] + (text if len(text) < 60000 else text[:text.find("\n### ")] + "\nDie Liste ist zu lang für diese Seite, siehe Liste.csv in neu-fuer-dich.zip.\n") + t[i:]
         except Exception as f: fehler += 1; shutil.rmtree(neu_dir, ignore_errors=True); t += "\n## ⚠️ Auswahl\n\nDie Auswahl für dein System hat nicht geklappt: %s\n" % md(repr(f)); print("FEHLER bei der Auswahl")
+    if sig_text:      # ebenfalls nur in den Entwurf
+        os.makedirs(neu_dir, exist_ok=True); shutil.move(os.path.join(sig_dir, "Sigma"), os.path.join(neu_dir, "Sigma"))
+        if len(t) + len(sig_text) > 120000: sig_text = sigma_lauf.ohne_liste(sig_text)      # GitHub nimmt hoechstens 125.000 Zeichen
+        i = t.find("\n## "); i = len(t) if i < 0 else i; t = t[:i] + sig_text + t[i:]
+    shutil.rmtree(sig_dir, ignore_errors=True)
     stand["_lauf"] = time.strftime("%d.%m.%Y")      # so gibt es jede Woche eine Aenderung, sonst schaltet GitHub den Zeitplan nach 60 Tagen ab
     for p, x in ((os.path.join(HIER, "BERICHT.md"), t), (STAND, json.dumps(stand, ensure_ascii=False, indent=1, sort_keys=True) + "\n")):
         with open(p, "w", encoding="utf-8", newline="\n") as f: f.write(x)
