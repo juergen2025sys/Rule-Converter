@@ -7,7 +7,7 @@ Grundlage ist meins.json. Die Datei liegt nur im Release-Entwurf, nie im Repo:
   quellen    Muster fuer Datenquellen, die es dort gibt
   dateien    Muster fuer Ordner oder Dateien, die zusaetzlich passen
   ohne       Muster fuer Ordner, Dateien oder Quellen, die nie passen
-  nicht      [Regelnummer, ...]                           schon angesehen und nicht gewollt
+  nicht      ["Regelnummer Kurzsumme des Titels", ...]   schon angesehen und nicht gewollt
 """
 import csv, glob, hashlib, json, os, re, shutil
 
@@ -47,7 +47,7 @@ def waehle(ordner, m):
         elif e and e <= bekannt: weg("Hast du schon unter einer anderen Nummer")
         elif not passt or (muster["ohne"] and muster["ohne"].search(datei + " " + (z.get("quelle") or ""))): weg("Dafür liefert dein System keine Daten")
         elif z.get("stufe5") == "Info": weg("Nur Info, meldet nichts Wichtiges")
-        elif nr in nicht: weg("Schon angesehen und nicht gewollt")
+        elif "%s %s" % (nr, titel_summe(z["titel"])) in nicht: weg("Schon angesehen und nicht gewollt")
         elif nr in da: aus["belegt"].append(z)
         else: aus["neu"].append(z)
     return aus
