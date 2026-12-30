@@ -1,10 +1,11 @@
 {
  "commit": "7421f5e4ffa9edc630c54fcd7dd34c57203ac1c8",
- "checked": 3782,
- "converted": 2271,
+ "loldrivers": "59c904e1c3f7b6cc4bc600e96950f980a91bd8c5",
+ "checked": 3792,
+ "converted": 2281,
+ "rules": "10de85bd9cc767c829dbf6ccada82598bded2569c8893bd74c93923175d887f3",
+ "changed": "2026-12-30T19:52:39Z",
+ "what": "10 new",
  "week": "2026-W53",
- "saved": "2026-12-30",
- "rules": "98577a63da3819930037e9f1d59d4611e874f4aee10fa9738c41da53a8f4ff9d",
- "changed": "2026-12-30T12:15:30Z",
- "what": "Changed: HackTool - CrackMapExec Execution"
+ "saved": "2026-12-30"
 }
