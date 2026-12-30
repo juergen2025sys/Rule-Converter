@@ -40,13 +40,13 @@ jobs:
         run: |
           gh api "repos/$GH_REPO/releases?per_page=100" > releases.json
           da=$(jq -r '[.[] | select(.draft and .tag_name == env.ENTWURF)] | length' releases.json)
-          zip=$(jq -r '[.[] | select(.draft and .tag_name == env.ENTWURF) | .assets[] | select(.name == "ergebnis.zip")] | length' releases.json)
           echo "da=$da" >> "$GITHUB_OUTPUT"
-          if [ "$zip" != "0" ]; then
-            gh release download "$ENTWURF" --pattern ergebnis.zip
-            python3 -m zipfile -e ergebnis.zip .
-            rm ergebnis.zip
-          fi
+          for datei in ergebnis.zip meins.json; do
+            export datei
+            n=$(jq -r '[.[] | select(.draft and .tag_name == env.ENTWURF) | .assets[] | select(.name == env.datei)] | length' releases.json)
+            if [ "$n" != "0" ]; then gh release download "$ENTWURF" --pattern "$datei"; fi
+          done
+          if [ -f ergebnis.zip ]; then python3 -m zipfile -e ergebnis.zip . ; rm ergebnis.zip; fi
 
       - name: Umwandeln
         id: lauf
@@ -63,10 +63,15 @@ jobs:
         run: |
           test -f BERICHT.md
           python3 -c "import shutil; shutil.make_archive('ergebnis', 'zip', '.', 'ergebnis')"
+          dateien="ergebnis.zip"
+          if [ -d neu-fuer-dich ]; then
+            python3 -c "import shutil; shutil.make_archive('neu-fuer-dich', 'zip', '.', 'neu-fuer-dich')"
+            dateien="ergebnis.zip neu-fuer-dich.zip"
+          fi
           if [ "$DA" = "0" ]; then
-            gh release create "$ENTWURF" ergebnis.zip --draft --title "Umgewandelte Regeln" --notes-file BERICHT.md > /dev/null
+            gh release create "$ENTWURF" $dateien --draft --title "Umgewandelte Regeln" --notes-file BERICHT.md > /dev/null
           else
-            gh release upload "$ENTWURF" ergebnis.zip --clobber
+            gh release upload "$ENTWURF" $dateien --clobber
             gh release edit "$ENTWURF" --notes-file BERICHT.md > /dev/null
           fi
 

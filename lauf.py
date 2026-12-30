@@ -12,6 +12,8 @@ sys.dont_write_bytecode = True
 HIER = os.path.dirname(os.path.abspath(__file__)); KERN = os.path.join(HIER, "kern"); ERG = os.path.join(HIER, "ergebnis"); STAND = os.path.join(HIER, "stand.json")
 sys.path.insert(0, KERN)
 import kern  # noqa: E402
+sys.path.insert(0, HIER)
+import auswahl  # noqa: E402
 
 ZEIT = 25 * 60      # hoechstens 25 Minuten je Repo
 NAMEN = {"gruen": "Fertig", "gelb": "Handarbeit", "rot": "Geht nicht", "grau": "Nicht nötig"}
@@ -128,7 +130,11 @@ def main():
     if not repos: kopf += "\n\nIn repos.txt steht noch kein Repo."
     t = kopf + "\n" + "\n".join(w) + "\n"
     kurz = re.sub(r"\n<details><summary>(.*?)</summary>.*?</details>", r"\n- \1", t, flags=re.S)      # ohne Regel-Titel, fuer die oeffentliche Seite des Laufs
-    if len(t) > 100000: t = kurz + "\nDie Listen waren zu lang für diese Seite, siehe Regeln.csv in ergebnis.zip.\n"
+    if len(t) > 60000: t = kurz + "\nDie Listen waren zu lang für diese Seite, siehe Regeln.csv in ergebnis.zip.\n"
+    meins, neu_dir = os.path.join(HIER, "meins.json"), os.path.join(HIER, "neu-fuer-dich")
+    if os.path.exists(meins):      # nur in den Entwurf, nie in kurz oder ins oeffentliche Protokoll
+        try: text = auswahl.lauf(ERG, neu_dir, meins, [r["name"] for r in repos], md); i = t.find("\n## "); i = len(t) if i < 0 else i; t = t[:i] + (text if len(text) < 60000 else text[:text.find("\n### ")] + "\nDie Liste ist zu lang für diese Seite, siehe Liste.csv in neu-fuer-dich.zip.\n") + t[i:]
+        except Exception as f: fehler += 1; shutil.rmtree(neu_dir, ignore_errors=True); t += "\n## ⚠️ Auswahl\n\nDie Auswahl für dein System hat nicht geklappt: %s\n" % md(repr(f)); print("FEHLER bei der Auswahl")
     stand["_lauf"] = time.strftime("%d.%m.%Y")      # so gibt es jede Woche eine Aenderung, sonst schaltet GitHub den Zeitplan nach 60 Tagen ab
     for p, x in ((os.path.join(HIER, "BERICHT.md"), t), (STAND, json.dumps(stand, ensure_ascii=False, indent=1, sort_keys=True) + "\n")):
         with open(p, "w", encoding="utf-8", newline="\n") as f: f.write(x)

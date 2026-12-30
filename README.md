@@ -4,6 +4,7 @@ Wandelt Wazuh-4-Regeln aus anderen GitHub-Repos von selbst in Regeln für Wazuh 
 
 - **Repo hinzufügen:** Adresse als neue Zeile in `repos.txt` eintragen und speichern.
 - **Ergebnis:** liegt als Entwurf „Umgewandelte Regeln“ unter Releases, mit Bericht und `ergebnis.zip`. Entwürfe sieht nur, wer in diesem Repo schreiben darf.
+- **Eigene Auswahl (freiwillig):** Liegt im Entwurf eine `meins.json`, sucht der Lauf die Regeln heraus, die auf dein System passen und dort noch fehlen. Aufbau siehe `auswahl.py`.
 - **Von Hand starten:** Actions → „Wazuh-Regeln umwandeln“ → Run workflow.
 
 Den Entwurf nicht veröffentlichen: Die Regeln gehören ihren Autoren, und viele Regel-Repos haben keine Lizenz, die das Weitergeben erlaubt.
