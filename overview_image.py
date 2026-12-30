@@ -1,5 +1,7 @@
 # -*- coding: utf-8 -*-
 """Draws assets/overview.svg: how the SigmaHQ rules flow into the download, with the numbers of the current run."""
+import datetime, zoneinfo
+
 COLORS = {"critical": "#ff6b6b", "high": "#ff9f5a", "medium": "#f4cf65", "low": "#58c4f5", "informational": "#9db0c8"}
 FIELDS = [("Image", "process.executable"), ("CommandLine", "process.command_line"), ("TargetFilename", "file.path"), ("DestinationIp", "destination.ip")]
 TOP, HEIGHT = 262, 240             # the stream of all checked rules
@@ -12,7 +14,13 @@ def band(x1, a1, b1, x2, a2, b2):
     return "M%.1f %.1fC%.1f %.1f %.1f %.1f %.1f %.1fV%.1fC%.1f %.1f %.1f %.1f %.1f %.1fZ" % (x1, a1, m, a1, m, a2, x2, a2, b2, m, b2, m, b1, x1, b1)
 
 
-def draw(path, total, levels, windows):
+def german_time(utc):
+    """2026-12-30T12:15:30Z -> 30 Dec 2026, 13:15"""
+    t = datetime.datetime.strptime(utc, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=datetime.timezone.utc).astimezone(zoneinfo.ZoneInfo("Europe/Berlin"))
+    return "%d %s" % (t.day, t.strftime("%b %Y, %H:%M"))
+
+
+def draw(path, total, levels, windows, changed):
     """levels = {level: number of rules}"""
     count = sum(levels.values()); n = lambda x: format(x, ","); scale = HEIGHT / total; middle = TOP + count * scale; o = []
     # everything that is read, and the part that is left out
@@ -39,6 +47,7 @@ def draw(path, total, levels, windows):
 <text x="100" y="69" font-size="20" font-weight="600" class="t">Rule Converter</text>
 <text x="46" y="142" font-size="46" font-weight="700" letter-spacing="-1" class="t">Sigma rules <tspan fill="#8ddcff">for Wazuh 5</tspan></text>
 <text x="48" y="178" font-size="18" fill="#a9bad0">Converted automatically, three times a day.</text>
+<text x="48" y="208" font-size="16" fill="#d5e3f2">Last rule change: <tspan font-weight="600" fill="#eef4fb">%s</tspan> (German time)</text>
 <text x="912" y="98" font-size="60" font-weight="700" letter-spacing="-1.500" text-anchor="end" class="t">%s</text>
 <text x="912" y="126" font-size="17" text-anchor="end" class="t">rules converted</text>
 <text x="912" y="150" class="s" text-anchor="end">%s Windows, %s Linux</text>
@@ -51,4 +60,4 @@ def draw(path, total, levels, windows):
 <text x="84" y="%.1f" class="n">%s left out</text>
 <text x="84" y="%.1f" class="s">Other platforms, missing fields or no exact match</text>
 </svg>
-""" % (label, n(count), n(windows), n(count - windows), "\n".join(o + dots), CARD, CARD_END - CARD, "\n".join(card), n(total), middle + 52, n(total - count), middle + 76))
+""" % (label, german_time(changed), n(count), n(windows), n(count - windows), "\n".join(o + dots), CARD, CARD_END - CARD, "\n".join(card), n(total), middle + 52, n(total - count), middle + 76))
