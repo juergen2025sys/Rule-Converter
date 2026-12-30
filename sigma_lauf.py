@@ -7,6 +7,7 @@ umgewandelt, sondern mit Grund gezaehlt. Zusaetzliche Angaben in meins.json (nur
   arten  {Datensatz: [Ereignisnummer, ...]}      was am System wirklich ankommt
   worte  {Regelnummer: [Kurzsumme, ...]}         Suchwoerter der vorhandenen Regeln
   nicht  ["sigma <Kennung>", ...]                schon angesehen und nicht gewollt
+  drin   {Kennung: Kurzsumme der Erkennung}      schon eingebaut; aendert Sigma die Regel, erscheint sie wieder
 """
 import base64, csv, hashlib, io, json, os, re, shutil, sys, urllib.request, uuid, zipfile
 
@@ -338,17 +339,21 @@ def alles(daten):
     return fertig, weg, zahl
 
 
+def summe(r): return hashlib.sha1(json.dumps(r["regel"]["detection"], sort_keys=True).encode()).hexdigest()[:12]
+
+
 def waehle(fertig, m):
-    arten = {k: set(v) for k, v in (m.get("arten") or {}).items()}; nicht = set(m.get("nicht") or []); vorhanden = {n: set(w) for n, w in (m.get("worte") or {}).items()}
+    arten = {k: set(v) for k, v in (m.get("arten") or {}).items()}; nicht = set(m.get("nicht") or []); drin = m.get("drin") or {}; vorhanden = {n: set(w) for n, w in (m.get("worte") or {}).items()}
     neu, aehnlich, weg = [], [], {}
     def raus(g): weg[g] = weg.get(g, 0) + 1
     for r in fertig:
+        if r["id"] in drin and drin[r["id"]] == summe(r): raus("Schon eingebaut"); continue
         if "sigma " + r["id"] in nicht: raus("Schon angesehen und nicht gewollt"); continue
         if not set(r["codes"]) & arten.get(r["art"], set()): raus("Solche Ereignisse zeichnet dein System nicht auf"); continue
         if r["positiv"] and r["positiv"] <= NUR_NAME: raus("Hängt nur an einem Programmnamen"); continue
         w = {kurz(x) for x in r["worte"]}; best = max(((len(w & v) / len(w), n) for n, v in vorhanden.items()), default=(0, "")) if w else (0, "")
         r["wie"], r["regel_nr"] = best
-        (aehnlich if best[0] >= 0.8 else neu).append(r)
+        r["ersatz"] = r["id"] in drin; (aehnlich if best[0] >= 0.8 and not r["ersatz"] else neu).append(r)
     return neu, aehnlich, weg
 
 
@@ -367,7 +372,7 @@ def lauf(kern, commit, erg, ziel, meins, md):
     neu, aehnlich, raus = waehle(fertig, m); merk = os.path.join(erg, "neu-sigma.json"); alt = None
     if os.path.exists(merk):
         with open(merk, encoding="utf-8") as f: alt = json.load(f)
-    for r in neu + aehnlich: r["summe"] = hashlib.sha1(json.dumps(r["regel"]["detection"], sort_keys=True).encode()).hexdigest()[:12]; r["zeichen"] = "" if alt is None else "🆕 " if r["id"] not in alt else "🔧 " if alt[r["id"]] != r["summe"] else ""
+    for r in neu + aehnlich: r["summe"] = summe(r); r["zeichen"] = "🔧 " if r["ersatz"] else "" if alt is None else "🆕 " if r["id"] not in alt else "🔧 " if alt[r["id"]] != r["summe"] else ""
     d = os.path.join(ziel, "Sigma"); shutil.rmtree(d, ignore_errors=True); tab = []
     for name, l in (("neu", neu), ("vermutlich schon da", aehnlich)):
         os.makedirs(os.path.join(d, name))
@@ -379,7 +384,7 @@ def lauf(kern, commit, erg, ziel, meins, md):
     schreib(merk, json.dumps({r["id"]: r["summe"] for r in neu + aehnlich}, sort_keys=True))
     gruppen = {}
     for r in neu: gruppen.setdefault(r["quelle"], []).append(r)
-    p = ["\n## Neu für dich – Sigma: %d Regeln\n\nDie Dateien dazu liegen in neu-fuer-dich.zip im Ordner Sigma.%s Noch nicht an deinen Ereignissen durchgerechnet.\n" % (len(neu), "" if alt is None else " Seit dem letzten Lauf: %d dazugekommen (🆕), %d von Sigma korrigiert (🔧)." % tuple(sum(r["zeichen"] == x for r in neu) for x in ("🆕 ", "🔧 "))),
+    p = ["\n## Neu für dich – Sigma: %d Regeln\n\nDie Dateien dazu liegen in neu-fuer-dich.zip im Ordner Sigma.%s Noch nicht an deinen Ereignissen durchgerechnet.\n" % (len(neu), "" if alt is None else " Seit dem letzten Lauf: %d dazugekommen (🆕), %d von Sigma korrigiert (🔧, auch schon eingebaute)." % tuple(sum(r["zeichen"] == x for r in neu) for x in ("🆕 ", "🔧 "))),
          "- Vermutlich schon da (eine eigene Regel hat fast dieselben Suchwörter): %d" % len(aehnlich)] + ["- %s: %d" % (g, n) for g, n in sorted(raus.items(), key=lambda t: -t[1])]
     for g, l in sorted(gruppen.items(), key=lambda t: -len(t[1])):
         p.append("\n<details><summary>%s: %d</summary>\n" % (md(g), len(l))); p += ["- %s%s (%s)" % (r["zeichen"], md(r["titel"]), md(r["stufe"])) for r in l]; p.append("\n</details>")
