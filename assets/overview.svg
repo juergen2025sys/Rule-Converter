@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 556" role="img" aria-label="Sigma rules for Wazuh 5: 3,782 rules checked, 2,271 converted, 1,511 left out. 102 critical, 1,094 high, 898 medium, 165 low, 12 informational">
+<style>text{font-family:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif}.t{fill:#eef4fb}.s{font-size:15px;fill:#a9bad0}.n{font-size:19px;font-weight:600;fill:#eef4fb}.m{font-family:ui-monospace,Consolas,"SF Mono",Menlo,monospace;font-size:13px}.d{animation:d 6.5s linear infinite}@keyframes d{0%{offset-distance:0%;opacity:0}6%{opacity:.9}94%{opacity:.9}100%{offset-distance:100%;opacity:0}}@media (prefers-reduced-motion:reduce){.d{display:none}}</style>
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b1626"/><stop offset="1" stop-color="#11294a"/></linearGradient>
+<linearGradient id="in"><stop offset="0" stop-color="#58c4f5" stop-opacity=".5"/><stop offset="1" stop-color="#58c4f5" stop-opacity=".28"/></linearGradient>
+<linearGradient id="out"><stop offset="0" stop-color="#8b9db5" stop-opacity=".42"/><stop offset="1" stop-color="#8b9db5" stop-opacity="0"/></linearGradient></defs>
+<rect x=".5" y=".5" width="959" height="555" rx="16" fill="url(#bg)" stroke="#24364f"/>
+<g transform="translate(46 40)"><path d="M20 0 38 7v14c0 11-7.500 19-18 23C9.500 40 2 32 2 21V7Z" fill="#58c4f5"/><path d="M12 14h16M12 21h16M12 28h9" stroke="#0b1626" stroke-width="3.200" stroke-linecap="round"/></g>
+<text x="100" y="69" font-size="20" font-weight="600" class="t">Rule Converter</text>
+<text x="46" y="142" font-size="46" font-weight="700" letter-spacing="-1" class="t">Sigma rules <tspan fill="#8ddcff">for Wazuh 5</tspan></text>
+<text x="48" y="178" font-size="18" fill="#a9bad0">Converted automatically, three times a day.</text>
+<text x="912" y="98" font-size="60" font-weight="700" letter-spacing="-1.500" text-anchor="end" class="t">2,271</text>
+<text x="912" y="126" font-size="17" text-anchor="end" class="t">rules converted</text>
+<text x="912" y="150" class="s" text-anchor="end">2,147 Windows, 124 Linux</text>
+<path d="M62.0 262.0C191.0 262.0 191.0 262.0 320.0 262.0V406.1C191.0 406.1 191.0 406.1 62.0 406.1Z" fill="url(#in)"/>
+<path d="M62.0 406.1C342.0 406.1 342.0 448.1 622.0 448.1V524.0C342.0 524.0 342.0 502.0 62.0 502.0Z" fill="url(#out)"/>
+<rect x="48" y="262" width="14" height="240" rx="4" fill="#8ddcff"/>
+<path d="M622.0 262.0C684.0 262.0 684.0 236.0 746.0 236.0V242.5C684.0 242.5 684.0 268.5 622.0 268.5Z" fill="#ff6b6b" fill-opacity=".62"/><rect x="746" y="236.0" width="10" height="6.5" rx="3.0" fill="#ff6b6b"/>
+<text x="767" y="246.2" class="n">102</text><text x="823" y="245.2" class="s">critical</text>
+<path d="M622.0 268.5C684.0 268.5 684.0 256.5 746.0 256.5V325.9C684.0 325.9 684.0 337.9 622.0 337.9Z" fill="#ff9f5a" fill-opacity=".62"/><rect x="746" y="256.5" width="10" height="69.4" rx="3.0" fill="#ff9f5a"/>
+<text x="767" y="298.2" class="n">1,094</text><text x="823" y="297.2" class="s">high</text>
+<path d="M622.0 337.9C684.0 337.9 684.0 339.9 746.0 339.9V396.9C684.0 396.9 684.0 394.9 622.0 394.9Z" fill="#f4cf65" fill-opacity=".62"/><rect x="746" y="339.9" width="10" height="57.0" rx="3.0" fill="#f4cf65"/>
+<text x="767" y="375.4" class="n">898</text><text x="823" y="374.4" class="s">medium</text>
+<path d="M622.0 394.9C684.0 394.9 684.0 410.9 746.0 410.9V421.4C684.0 421.4 684.0 405.4 622.0 405.4Z" fill="#58c4f5" fill-opacity=".62"/><rect x="746" y="410.9" width="10" height="10.5" rx="3.0" fill="#58c4f5"/>
+<text x="767" y="423.1" class="n">165</text><text x="823" y="422.1" class="s">low</text>
+<path d="M622.0 405.4C684.0 405.4 684.0 454.6 746.0 454.6V457.6C684.0 457.6 684.0 406.4 622.0 406.4Z" fill="#9db0c8" fill-opacity=".62"/><rect x="746" y="454.6" width="10" height="3.0" rx="1.5" fill="#9db0c8"/>
+<text x="767" y="463.1" class="n">12</text><text x="823" y="462.1" class="s">informational</text>
+<circle r="3.2" fill="#fff" class="d" style="offset-path:path('M62 265.2L320 265.2L622 265.2C684 265.2 684 239.2 746 239.2');animation-delay:0.0s"/>
+<circle r="3.2" fill="#fff" class="d" style="offset-path:path('M62 303.2L320 303.2L622 303.2C684 303.2 684 291.2 746 291.2');animation-delay:-1.3s"/>
+<circle r="3.2" fill="#fff" class="d" style="offset-path:path('M62 366.4L320 366.4L622 366.4C684 366.4 684 368.4 746 368.4');animation-delay:-2.6s"/>
+<circle r="3.2" fill="#fff" class="d" style="offset-path:path('M62 400.1L320 400.1L622 400.1C684 400.1 684 416.1 746 416.1');animation-delay:-3.9s"/>
+<circle r="3.2" fill="#fff" class="d" style="offset-path:path('M62 405.7L320 405.7L622 405.7C684 405.7 684 456.1 746 456.1');animation-delay:-5.2s"/>
+<rect x="320" y="246" width="302" height="174" rx="12" fill="#0b1626" stroke="#2f5f86"/>
+<text x="338" y="278" font-size="17" font-weight="600" class="t">Sigma</text><text x="468" y="278" font-size="17" font-weight="600" class="t">Wazuh 5</text>
+<text x="338" y="316" class="m" fill="#ffc27a">Image</text><path d="M446 312h12m-4-4 4 4-4 4" stroke="#6f8bad" stroke-width="1.5" fill="none"/><text x="468" y="316" class="m" fill="#8ddcff">process.executable</text>
+<text x="338" y="343" class="m" fill="#ffc27a">CommandLine</text><path d="M446 339h12m-4-4 4 4-4 4" stroke="#6f8bad" stroke-width="1.5" fill="none"/><text x="468" y="343" class="m" fill="#8ddcff">process.command_line</text>
+<text x="338" y="370" class="m" fill="#ffc27a">TargetFilename</text><path d="M446 366h12m-4-4 4 4-4 4" stroke="#6f8bad" stroke-width="1.5" fill="none"/><text x="468" y="370" class="m" fill="#8ddcff">file.path</text>
+<text x="338" y="397" class="m" fill="#ffc27a">DestinationIp</text><path d="M446 393h12m-4-4 4 4-4 4" stroke="#6f8bad" stroke-width="1.5" fill="none"/><text x="468" y="397" class="m" fill="#8ddcff">destination.ip</text>
+<text x="84" y="322" font-size="40" font-weight="700" letter-spacing="-1" class="t">3,782</text>
+<text x="86" y="347" class="s" style="fill:#d5e3f2">SigmaHQ rules checked</text>
+<text x="84" y="458.1" class="n">1,511 left out</text>
+<text x="84" y="482.1" class="s">Other platforms, missing fields or no exact match</text>
+</svg>

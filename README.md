@@ -1,20 +1,15 @@
-<h1 align="center"><img src="assets/banner.svg" alt="Rule Converter: Sigma rules for Wazuh 5" width="100%"></h1>
+<p align="center"><img src="assets/overview.svg" alt="Sigma rules for Wazuh 5: how many SigmaHQ rules are checked, converted and left out" width="100%"></p>
 
-<p align="center">
-  <a href="https://github.com/juergen2025sys/Rule-Converter/releases/download/sigma-rules/sigma-rules-wazuh5.zip"><img src="assets/download.svg" alt="Download the rules" height="54"></a>
-</p>
-
-<p align="center">
-  Free, no account needed. The <a href="https://github.com/juergen2025sys/Rule-Converter/releases/tag/sigma-rules">release page</a> lists why some rules are missing.
-</p>
-
-<p align="center"><img src="assets/stats.svg" alt="Number of converted rules by level, also listed on the release page" width="100%"></p>
+**[Download the Sigma rules for Wazuh 5](https://github.com/juergen2025sys/Rule-Converter/releases/download/sigma-rules/sigma-rules-wazuh5.zip)** (free, no account needed). The [release page](https://github.com/juergen2025sys/Rule-Converter/releases/tag/sigma-rules) lists why some rules are missing.
 
 ## How it works
 
-<p align="center"><img src="assets/how-it-works.svg" alt="Fetch the latest rules, convert them, check them, publish the download" width="100%"></p>
+1. **Fetch:** three times a day the converter reads every [SigmaHQ](https://github.com/SigmaHQ/sigma) rule for Windows and Linux, at all levels.
+2. **Convert:** field names and search patterns are translated for Wazuh 5.
+3. **Check:** a rule that cannot be converted exactly is left out and counted with the reason.
+4. **Publish:** the download is updated when rules have changed.
 
-This runs three times a day. The converter reads every [SigmaHQ](https://github.com/SigmaHQ/sigma) rule for Windows and Linux, at all levels. Each converted rule keeps its author, its license and the link to the original.
+Each converted rule keeps its author, its license and the link to the original.
 
 ## What is in the zip
 
