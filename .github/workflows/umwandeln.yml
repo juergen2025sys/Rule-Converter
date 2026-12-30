@@ -1,0 +1,88 @@
+name: Wazuh-Regeln umwandeln
+
+on:
+  schedule:
+    - cron: '17 5 * * 1'      # jeden Montag um 05:17 UTC
+  workflow_dispatch:
+    inputs:
+      neu:
+        description: "Alles neu umwandeln, auch wenn sich nichts geändert hat"
+        type: boolean
+        default: false
+  push:
+    branches: [main]
+    paths: [repos.txt]        # sobald du die Liste änderst
+
+permissions:
+  contents: write             # für den Release-Entwurf und stand.json
+
+concurrency:
+  group: umwandeln
+  cancel-in-progress: false
+
+env:
+  ENTWURF: converted-rules    # Entwürfe sieht nur, wer in diesem Repo schreiben darf
+
+jobs:
+  umwandeln:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Altes Ergebnis holen
+        id: alt
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh api "repos/$GH_REPO/releases?per_page=100" > releases.json
+          da=$(jq -r '[.[] | select(.draft and .tag_name == env.ENTWURF)] | length' releases.json)
+          zip=$(jq -r '[.[] | select(.draft and .tag_name == env.ENTWURF) | .assets[] | select(.name == "ergebnis.zip")] | length' releases.json)
+          echo "da=$da" >> "$GITHUB_OUTPUT"
+          if [ "$zip" != "0" ]; then
+            gh release download "$ENTWURF" --pattern ergebnis.zip
+            python3 -m zipfile -e ergebnis.zip .
+            rm ergebnis.zip
+          fi
+
+      - name: Umwandeln
+        id: lauf
+        continue-on-error: true
+        env:
+          NEU: ${{ inputs.neu && '--neu' || '' }}
+        run: python3 -B lauf.py $NEU
+
+      - name: Regeln als Entwurf ablegen
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          DA: ${{ steps.alt.outputs.da }}
+        run: |
+          test -f BERICHT.md
+          python3 -c "import shutil; shutil.make_archive('ergebnis', 'zip', '.', 'ergebnis')"
+          if [ "$DA" = "0" ]; then
+            gh release create "$ENTWURF" ergebnis.zip --draft --title "Umgewandelte Regeln" --notes-file BERICHT.md > /dev/null
+          else
+            gh release upload "$ENTWURF" ergebnis.zip --clobber
+            gh release edit "$ENTWURF" --notes-file BERICHT.md > /dev/null
+          fi
+
+      - name: Stand speichern
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add stand.json
+          if git diff --cached --quiet; then echo "Nichts zu speichern"; exit 0; fi
+          git commit -q -m "Stand gespeichert"
+          git -c credential.helper='!f() { echo username=x-access-token; echo "password=$GH_TOKEN"; }; f' push -q origin "HEAD:${GITHUB_REF_NAME}"
+
+      - name: Fehler melden
+        if: steps.lauf.outcome == 'failure'
+        run: |
+          echo "::error::Mindestens ein Repo hat nicht geklappt. Näheres steht im Entwurf unter Releases."
+          exit 1
