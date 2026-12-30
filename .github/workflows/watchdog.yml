@@ -2,7 +2,7 @@ name: Watchdog
 
 on:
   schedule:
-    - cron: '11,41 * * * *'      # every 30 minutes
+    - cron: '8,23,38,53 * * * *'      # every 15 minutes
   workflow_dispatch:
     inputs:
       force:
