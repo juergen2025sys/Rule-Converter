@@ -3,7 +3,7 @@
 
 Writes public/sigma-rules-wazuh5.zip, public/notes.md, assets/overview.svg and state.json. Nothing is sent to a Wazuh server.
 """
-import hashlib, json, os, re, sys, tempfile, time, urllib.request, zipfile
+import hashlib, io, json, os, re, sys, tempfile, time, urllib.request, zipfile
 
 sys.dont_write_bytecode = True
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -27,6 +27,36 @@ def read_state():
     with open(path, encoding="utf-8") as f: return json.load(f)
 
 
+PUBLISHED = "https://github.com/%s/releases/download/sigma-rules/sigma-rules-wazuh5.zip" % (os.environ.get("GITHUB_REPOSITORY") or "juergen2025sys/Rule-Converter")
+
+
+def rules_in(source):
+    """{Sigma ID: (title, content)}"""
+    out = {}
+    with zipfile.ZipFile(source) as z:
+        for name in z.namelist():
+            if "/api/" in name and name.endswith(".json"):
+                raw = z.read(name); rule = json.loads(raw); out[next(t for t in rule["tags"] if t.startswith("sigma."))] = (rule["metadata"]["title"], raw)
+    return out
+
+
+def what_changed(old, new):
+    """Short text for the picture: the title if it is a single rule, otherwise the numbers"""
+    groups = [("new", [k for k in new if k not in old]), ("changed", [k for k in new if k in old and new[k][1] != old[k][1]]), ("removed", [k for k in old if k not in new])]
+    groups = [(name, keys) for name, keys in groups if keys]
+    if sum(len(keys) for _, keys in groups) == 1:
+        name, (key,) = groups[0]; title = re.sub(r"[^\w .,()/-]+", " ", (new.get(key) or old[key])[0]).strip()
+        return "%s: %s" % (name.capitalize(), title if len(title) <= 60 else title[:57].rstrip() + "...")
+    return ", ".join("%s %s" % (format(len(keys), ","), name) for name, keys in groups)
+
+
+def published_rules():
+    """Rules of the current download, or None if it cannot be read"""
+    try:
+        with urllib.request.urlopen(urllib.request.Request(PUBLISHED, headers={"User-Agent": "rule-converter"}), timeout=60) as x: return rules_in(io.BytesIO(x.read(50 << 20)))
+    except (OSError, ValueError, KeyError, StopIteration, zipfile.BadZipFile) as e: print("The current download could not be compared:", type(e).__name__)
+
+
 def rules_hash(path):
     """Hash of the rules themselves, so a new README or date in the zip does not count as a change"""
     h = hashlib.sha256()
@@ -35,9 +65,11 @@ def rules_hash(path):
     return h.hexdigest()
 
 
-def last_change(old, rules):
-    """Time of the last run that really changed a rule (UTC)"""
-    return old["changed"] if old.get("rules") == rules and old.get("changed") else time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+def last_change(old, rules, path):
+    """-> (time of the last run that really changed a rule in UTC, what changed)"""
+    if old.get("rules") == rules and old.get("changed"): return old["changed"], old.get("what", "")
+    before = published_rules()
+    return time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), what_changed(before, rules_in(path)) if before else ""
 
 
 def save_state(new):
@@ -53,10 +85,10 @@ def main():
         with zipfile.ZipFile(os.path.join(HERE, "tools", "rmig-1.3.0.zip")) as x: x.extractall(tmp)
         sys.path.insert(0, tmp); commit = sys.argv[1] if len(sys.argv) > 1 else latest_commit()
         total, levels, windows = sigma_rules.run(commit, os.path.join(HERE, "public")); converted = sum(levels.values())
-    rules = rules_hash(os.path.join(HERE, "public", "sigma-rules-wazuh5.zip")); changed = last_change(read_state(), rules)
-    overview_image.draw(os.path.join(HERE, "assets", "overview.svg"), total, levels, windows, changed)
+    path = os.path.join(HERE, "public", "sigma-rules-wazuh5.zip"); rules = rules_hash(path); changed, what = last_change(read_state(), rules, path)
+    overview_image.draw(os.path.join(HERE, "assets", "overview.svg"), total, levels, windows, changed, what)
     print("SigmaHQ %s: %d rules checked, %d converted" % (commit[:7], total, converted))
-    save_state(dict(commit=commit, checked=total, converted=converted, rules=rules, changed=changed))
+    save_state(dict(commit=commit, checked=total, converted=converted, rules=rules, changed=changed, what=what))
     if os.environ.get("GITHUB_STEP_SUMMARY"):
         with open(os.path.join(HERE, "public", "notes.md"), encoding="utf-8") as q, open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as f: f.write("# Sigma rules for Wazuh 5\n\n" + q.read())
 
