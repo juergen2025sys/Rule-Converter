@@ -1,0 +1,5 @@
+# Welche Wazuh-4-Repos sollen umgewandelt werden? Eine Adresse je Zeile.
+# Auch ein Unterordner geht: https://github.com/name/repo/tree/main/rules
+# Alles hinter einem # zählt nicht.
+
+https://github.com/socfortress/Wazuh-Rules
