@@ -1,5 +1,0 @@
-# Which Wazuh 4 rule repositories should be converted? One address per line.
-# A subfolder works too: https://github.com/name/repo/tree/main/rules
-# Everything after a # is ignored.
-
-https://github.com/socfortress/Wazuh-Rules
