@@ -2,10 +2,10 @@
  "commit": "a75d8c60219e454740c88a104b2526ad94bb03ba",
  "loldrivers": "59c904e1c3f7b6cc4bc600e96950f980a91bd8c5",
  "checked": 3792,
- "converted": 2285,
- "rules": "82966aebb643f35bec3269468595334c1064007ea8892fef44930036f1dead78",
- "changed": "2026-12-31T13:14:01Z",
- "what": "Changed: Potential System DLL Sideloading From Non System Locations",
+ "converted": 2378,
+ "rules": "0b1b9e60185b33cb4a47000369ef2d443faef35ddbe160ed03c2b8d565aa325e",
+ "changed": "2026-12-31T19:29:37Z",
+ "what": "93 new, 2 changed",
  "week": "2026-W53",
  "saved": "2026-12-31"
 }
