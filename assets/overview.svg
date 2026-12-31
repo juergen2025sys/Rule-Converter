@@ -8,8 +8,8 @@
 <text x="100" y="69" font-size="20" font-weight="600" class="t">Rule Converter</text>
 <text x="46" y="142" font-size="46" font-weight="700" letter-spacing="-1" class="t">Sigma rules <tspan fill="#8ddcff">for Wazuh 5</tspan></text>
 <text x="48" y="172" font-size="17" fill="#a9bad0">From SigmaHQ, LOLDrivers and smaller GitHub collections.</text>
-<text x="48" y="201" font-size="16" fill="#d5e3f2">Last rule change: <tspan font-weight="600" fill="#eef4fb">30 Dec 2026, 20:52</tspan> (German time)</text>
-<text x="48" y="224" class="s">10 new</text>
+<text x="48" y="201" font-size="16" fill="#d5e3f2">Last rule change: <tspan font-weight="600" fill="#eef4fb">31 Dec 2026, 11:55</tspan> (German time)</text>
+<text x="48" y="224" class="s">Community: 331 new, 15 removed</text>
 <text x="912" y="98" font-size="60" font-weight="700" letter-spacing="-1.500" text-anchor="end" class="t">3,077</text>
 <text x="912" y="126" font-size="17" text-anchor="end" class="t">rules converted</text>
 <text x="912" y="150" class="s" text-anchor="end">2,953 Windows, 124 Linux</text>
