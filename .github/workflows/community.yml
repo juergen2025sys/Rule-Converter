@@ -12,6 +12,25 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # Starts the other workflows if GitHub skipped them. Runs on its own and never stops this workflow
+  wake:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    continue-on-error: true
+    permissions:
+      contents: read
+      actions: write             # to start the other workflows
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Start missed runs of the other workflows
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: python3 -B src/watchdog.py
+
   # Reads files written by strangers, so this job cannot write anything here
   find:
     runs-on: ubuntu-latest
