@@ -25,6 +25,19 @@ Each converted rule keeps its author, its license and the link to the original.
 > [!TIP]
 > Start with a few rules, not with all of them. By default, Wazuh 5 allows only 200 custom rules.
 
+## Community rules
+
+There is a second, separate download: **[Community rules for Wazuh 5](https://github.com/juergen2025sys/Rule-Converter/releases/tag/community-rules)**. Once a week the converter searches GitHub for Sigma rules for Windows that SigmaHQ does not have, and puts them through its own filter:
+
+- only level high and critical, and only for normal Windows computers, not for company servers
+- no copies, and no rules that detect the same thing as a SigmaHQ rule
+- no rules that match normal Windows activity, and no plain address lists
+- only rules with a license that allows passing them on
+- a rule must stay unchanged for a week before it is added
+
+Nobody has reviewed these rules by hand. Only use them for alerts, never for automatic blocking.
+
+<sub>The rules belong to their authors. Author, source and license are in each rule, the license texts are in the zip.</sub>
 ## Good to know
 
 - The LOLDrivers rules detect vulnerable and malicious drivers by their SHA256 hash. Sysmon has to record SHA256. Some of these drivers also belong to normal programs, for example hardware tools.
