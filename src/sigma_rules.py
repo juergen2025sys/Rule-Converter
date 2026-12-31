@@ -92,6 +92,134 @@ def regex_patterns(v, ignore_case):
     return out
 
 
+# Second way for search patterns the converter of Wazuh gives up on: word boundaries, [\\\\/] and "start or space" at the edges
+_WORD = frozenset(c for c in range(33, 127) if chr(c).isalnum() or c == 95); _ALL = frozenset(range(33, 127)); _GAP = -1      # _GAP: space, control characters and everything outside ASCII
+_PLAIN = frozenset(c for c in range(33, 127) if chr(c) not in '/\\$^"[]')                                           # these characters may stand in a class or at the end of a range
+
+
+def _runs(chars):
+    """Ranges for a class -> (text, characters that could not be written)"""
+    out, lost, l = [], set(), sorted(chars)
+    while l:
+        run = [l.pop(0)]
+        while l and l[0] == run[-1] + 1: run.append(l.pop(0))
+        while run and run[0] not in _PLAIN: lost.add(run.pop(0))
+        while run and run[-1] not in _PLAIN: lost.add(run.pop())
+        if len(run) > 1 and run[0] == 45: out.insert(0, "-"); run = run[1:]
+        if len(run) > 1 and run[-1] == 45: out.insert(0, "-"); run = run[:-1]
+        while run and run[0] not in _PLAIN: lost.add(run.pop(0))
+        if run == [45]: out.insert(0, "-")
+        elif run: out.append(chr(run[0]) if len(run) == 1 else "%s-%s" % (chr(run[0]), chr(run[-1])) if len(run) > 2 else chr(run[0]) + chr(run[1]))
+    return "".join(out), lost
+
+
+def _class(s):
+    if len(s) == 1 and next(iter(s)) in _PLAIN: return char_pattern(chr(next(iter(s))), False)
+    if _GAP not in s:
+        text, lost = _runs(s)
+        if not lost: return "[%s]" % text
+    text, lost = _runs(_ALL - s)
+    if not text or lost and len(s) > 40: raise NotConvertible("Search pattern too complex")          # lost: like NARROW, only the neighbors of the backslash match too
+    return "[^%s]" % text
+
+
+def _chars(op, arg, ci):
+    """Characters one element of a pattern stands for, or None if it is not a single character"""
+    import re._constants as K
+    if op is K.LITERAL:
+        if arg > 126: raise NotConvertible("Search pattern too complex")
+        s = {arg if arg > 32 else _GAP}
+    elif op is K.NOT_LITERAL: s = (_ALL | {_GAP}) - {arg}
+    elif op is K.RANGE:
+        if arg[0] < 33 or arg[1] > 126: raise NotConvertible("Search pattern too complex")
+        s = set(range(arg[0], arg[1] + 1))
+    elif op is K.CATEGORY:
+        s = {K.CATEGORY_DIGIT: set(range(48, 58)), K.CATEGORY_WORD: set(_WORD), K.CATEGORY_SPACE: {_GAP}, K.CATEGORY_NOT_DIGIT: (_ALL | {_GAP}) - set(range(48, 58)), K.CATEGORY_NOT_WORD: (_ALL | {_GAP}) - _WORD}.get(arg)
+        if s is None: raise NotConvertible("Search pattern too complex")
+    elif op is K.IN:
+        parts = [x for x in arg if x[0] is not K.NEGATE]; s = set().union(*(_chars(o, a, ci) for o, a in parts))
+        if ci: s |= {ord(chr(c).swapcase()) for c in s if c > 0}
+        if len(parts) < len(arg): s = (_ALL | {_GAP}) - s | (set() if any(x == (K.LITERAL, 32) or x == (K.CATEGORY, K.CATEGORY_SPACE) for x in parts) else {_GAP})      # [^\\n] still allows a space
+    else: return None
+    return s | {ord(chr(c).swapcase()) for c in s if c > 0} if ci else s
+
+
+def _edge(items, ci, last=False):
+    """-> (characters a part of a pattern can start or end with, can it be empty?)"""
+    import re._constants as K
+    out = set()
+    for op, arg in (reversed(items) if last else items):
+        if op is K.ANY: out |= _ALL | {_GAP}; return out, False
+        s = _chars(op, arg, ci)
+        if s is not None: return out | s, False
+        if op is K.SUBPATTERN: a, empty = _edge(list(arg[3]), ci or bool(arg[1] & re.I), last)
+        elif op is K.BRANCH: l = [_edge(list(x), ci, last) for x in arg[1]]; a, empty = set().union(*(x[0] for x in l)), any(x[1] for x in l)
+        elif op in (K.MAX_REPEAT, K.MIN_REPEAT): a, empty = _edge(list(arg[2]), ci, last); empty = empty or arg[0] == 0
+        else: raise NotConvertible("Search pattern too complex")
+        out |= a
+        if not empty: return out, False
+    return out, True
+
+
+def _write(items, ci):
+    import re._constants as K
+    out = []
+    for op, arg in items:
+        s = _chars(op, arg, ci)
+        if s is not None: out.append(_class(s))
+        elif op is K.ANY: out.append(".")
+        elif op is K.SUBPATTERN: out.append("(%s)" % _write(list(arg[3]), ci or bool(arg[1] & re.I)))
+        elif op is K.BRANCH: l = [_write(list(x), ci) for x in arg[1]]; out.append("(%s)%s" % ("|".join(x for x in l if x), "" if all(l) else "?"))
+        elif op in (K.MAX_REPEAT, K.MIN_REPEAT):
+            a, b, x = arg; x = list(x); body = _write(x, ci); body = body if len(x) == 1 else "(%s)" % body
+            out.append(body + ({(0, 1): "?", (0, K.MAXREPEAT): "*", (1, K.MAXREPEAT): "+"}.get((a, b)) or ("{%d,}" % a if b is K.MAXREPEAT else "{%d}" % a if a == b else "{%d,%d}" % (a, b))))
+        else: raise NotConvertible("Search pattern too complex")                                    # look-around, back references, anchors in the middle
+    return "".join(out)
+
+
+def _spread(items, last):
+    """Splits "start or space" at an edge into two patterns"""
+    import re._constants as K
+    if not items: return [items]
+    op, arg = items[-1 if last else 0]; rest = items[:-1] if last else items[1:]
+    if op is K.SUBPATTERN and not arg[1] and not arg[2]: inner = [list(arg[3])]
+    elif op is K.BRANCH: inner = [list(x) for x in arg[1]]
+    else: return [items]
+    if not any(o is K.AT for x in inner for o, _ in x) and not any(o in (K.BRANCH, K.SUBPATTERN) and "AT" in str(a) for x in inner for o, a in x): return [items]
+    return [y for x in inner for y in _spread(rest + x if last else x + rest, last)]
+
+
+def edge_patterns(v, ignore_case):
+    import re._constants as K, re._parser as Q
+    try: tree = Q.parse(v)
+    except Exception: raise NotConvertible("Search pattern too complex")
+    ci = ignore_case or bool(tree.state.flags & re.I); out = []; boundary = "[^0-9A-Za-z_]"
+    alts = [z for y in _spread(list(tree), False) for z in _spread(y, True)]
+    if len(alts) > 40: raise NotConvertible("Search pattern too complex")
+    for a in alts:
+        begin = end = [".*"]
+        if a and a[0] == (K.AT, K.AT_BEGINNING): a = a[1:]; begin = [""]
+        elif a and a[0] == (K.AT, K.AT_BOUNDARY):
+            a = a[1:]; s, empty = _edge(a, ci)
+            if empty or not s <= _WORD: raise NotConvertible("Search pattern too complex")
+            begin = ["", ".*" + boundary]
+        if a and a[-1] == (K.AT, K.AT_END): a = a[:-1]; end = [""]
+        elif a and a[-1] == (K.AT, K.AT_BOUNDARY):
+            a = a[:-1]; s, empty = _edge(a, ci, True)
+            if empty or not s <= _WORD: raise NotConvertible("Search pattern too complex")
+            end = ["", boundary + ".*"]
+        i = 0
+        while i < len(a):                                       # a boundary in the middle is only fine where it always holds
+            if a[i] == (K.AT, K.AT_BOUNDARY):
+                (l, e1), (r, e2) = _edge(a[:i], ci, True), _edge(a[i + 1:], ci)
+                if e1 or e2 or not (l <= _WORD and not r & _WORD or r <= _WORD and not l & _WORD): raise NotConvertible("Search pattern too complex")
+                a = a[:i] + a[i + 1:]
+            else: i += 1
+        if not a: raise NotConvertible("Search pattern too complex")
+        body = _write(a, ci); out += [re.sub(r"(?:\.\*){2,}", ".*", b + body + c) for b in begin for c in end]
+    return list(dict.fromkeys(out))
+
+
 def windash(v):
     m = re.search(r"(^|[\s\"'])([-/])(?=\w)", v)
     return [v] if not m else [v[:m.start(2)] + c + v[m.end(2):] for c in "-/\u2013\u2014\u2015"]
@@ -119,11 +247,16 @@ def negate(x): return FALSE if x == TRUE else TRUE if x == FALSE else ("not", x)
 
 
 class Converter:
-    def __init__(self, fields, hashes, by_event_id=False): self.fields, self.hashes, self.by_event_id, self.seen, self.missing = fields, hashes, by_event_id, set(), set()
+    def __init__(self, fields, hashes, by_event_id=False, codes=()):
+        self.fields, self.hashes, self.by_event_id, self.seen, self.missing = fields, hashes, by_event_id, set(), set()
+        self.codes = [c for c in codes or () if c.isdigit()]                         # event IDs of the category
 
     def item(self, key, value, negated):
-        field, *mod = key.split("|"); values = value if isinstance(value, list) else [value]; every = "all" in mod; mod = [m for m in mod if m != "all"]
+        field, *mod = key.split("|"); values = value if isinstance(value, list) else [value]; every = "all" in mod; mod = [m for m in mod if m not in ("all", "any")]
         if not field: raise NotConvertible("Searches the whole event instead of a field")
+        if field == "EventID" and self.codes and not mod:
+            mine = [c for c in self.codes if c in {"1" if str(x) == "4688" and self.codes == ["1"] else str(x) for x in values}]      # 4688 and Sysmon 1 both mean: a program was started
+            if mine: return TRUE if len(mine) == len(self.codes) else ("sel", {"event.code": mine if len(mine) > 1 else mine[0]})
         if field == "EventID":
             if not self.by_event_id or negated or mod: raise NotConvertible("Unusual use of the event ID")
             self.seen |= {str(x) for x in values}; return ("sel", {"event.code": [str(x) for x in values] if len(values) > 1 else str(values[0])})
@@ -171,7 +304,10 @@ class Converter:
         v = str(v)
         if mod and mod[0] == "re":
             if set(mod[1:]) - {"i"}: raise NotConvertible("Search pattern too complex")
-            m = regex_patterns(v, "i" in mod); return self.finish(target, m)
+            try: return self.finish(target, regex_patterns(v, "i" in mod))
+            except NotConvertible as problem:
+                try: return self.finish(target, edge_patterns(v, "i" in mod))
+                except NotConvertible: raise problem
         variants, narrow = [v], False
         if "windash" in mod: variants = windash(v); mod = [x for x in mod if x != "windash"]
         if mod[:1] == ["base64offset"]: variants = b64_offsets(v); mod = mod[1:]; narrow = True
@@ -236,9 +372,42 @@ class Converter:
         return n
 
 
+STARTS = dict(SYSMON["process_creation"][1], NewProcessName="process.executable", ParentProcessName="process.parent.executable", ProcessCommandLine="process.command_line")
+SYSMON["process_creation"] = (["1"], STARTS, _H_P)
+SAME_EVENT = {c: k for k in ("process_creation", "file_change", "network_connection", "driver_load", "image_load", "create_remote_thread", "raw_access_thread", "process_access", "file_event", "registry_event", "create_stream_hash", "pipe_created", "dns_query", "file_delete", "process_tampering") for c in SYSMON[k][0]}
+
+
+def event_category(y):
+    """Category of a rule that names the event by its ID, if every way to match it asks for that ID. Otherwise None."""
+    service, d = y["logsource"].get("service"), y.get("detection"); names = set()
+
+    def ids(b):
+        """All event IDs of a block, or None if a part of it has none"""
+        if isinstance(b, list): l = [ids(x) for x in b]; return None if not l or None in l else set().union(*l)
+        if not isinstance(b, dict): return None
+        names.update(str(k).split("|")[0] for k in b)
+        v = b.get("EventID"); return None if v is None else {str(x) for x in (v if isinstance(v, list) else [v])}
+    if not isinstance(d, dict): return None
+    blocks = {k: ids(v) for k, v in d.items() if k not in ("condition", "timeframe")}; found = set().union(*(v for v in blocks.values() if v))
+    if not found: return None
+    if service == "security": category = "process_creation" if found == {"4688"} and names & {"NewProcessName", "CommandLine", "ProcessCommandLine", "ParentProcessName"} else None
+    else: category = {SAME_EVENT.get(c) for c in found}; category = category.pop() if len(category) == 1 else None
+    if not category or not names & set(SYSMON[category][1]): return None
+    ok = ("sel", {"id": 1}); other = ("sel", {})
+
+    class Shape(Converter):
+        def block(self, b, negated): return ok if ids(b) else other
+
+    def asks(n): return n == ok or n[0] == "and" and any(asks(x) for x in n[1]) or n[0] == "or" and all(asks(x) for x in n[1])
+    try: return category if asks(Shape({}, {}).parse_condition(d)) else None
+    except NotConvertible: return None
+
+
 def map_source(y):
     """Log source -> (integration, dataset, event IDs or None, fields, hashes)"""
     q = y.get("logsource") or {}; k, d = q.get("category"), q.get("service")
+    if q.get("product") == "windows" and not k and d in ("sysmon", "security"): k, d = event_category(y), d; d = None if k else d
+    if k in SYSMON and d == "sysmon": d = None
     if q.get("product") == "linux":
         if k == "process_creation": return "auditd", "auditd", ["SYSCALL"], LINUX, {}
         raise NotConvertible("Log source does not reach Wazuh 5 in a usable form")
@@ -255,7 +424,7 @@ def iso_date(x):
 def convert(path, y, link=None, license_text="Detection Rule License 1.1: https://github.com/SigmaHQ/Detection-Rule-License"):
     """-> dict(id, title, level, kind, codes, rule) or NotConvertible"""
     from rmig.translate import sigma as S
-    integration, dataset, codes, fields, hashes = map_source(y); w = Converter(fields, hashes, codes is None)
+    integration, dataset, codes, fields, hashes = map_source(y); w = Converter(fields, hashes, codes is None, codes)
     n = w.parse_condition(y["detection"])
     if n == FALSE: raise NotConvertible(NO_FIELD)
     if n == TRUE: raise NotConvertible("Condition would always match")

@@ -9,7 +9,7 @@ import calendar, json, os, subprocess, sys, time
 HOUR = 3600
 PLAN = {                                        # first planned time of the day (UTC) and distance, same as in the workflow files
     "convert.yml": (5 * HOUR + 17 * 60, 8 * HOUR),
-    "community.yml": (9 * HOUR + 43 * 60, 24 * HOUR),
+    "community.yml": (1 * HOUR + 43 * 60, 8 * HOUR),
 }
 WATCHDOG, QUIET = "watchdog.yml", HOUR          # the watchdog is planned every 15 minutes, after one hour without a run it is started
 GRACE = 15 * 60                                 # GitHub is often a few minutes late

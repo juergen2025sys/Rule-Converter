@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Normal Windows activity, made up from typical home and office computers. A rule that matches one of these events is too broad."""
+"""Normal activity, made up from typical home and office computers and small Linux servers. A rule that matches one of these events is too broad."""
 import ipaddress, re
 
 S32, PF, PF86, U = "C:\\Windows\\System32\\", "C:\\Program Files\\", "C:\\Program Files (x86)\\", "C:\\Users\\user\\"
@@ -83,6 +83,19 @@ EVENTS = {
     "file_delete": [{"process.executable": p, "file.path": f, "process.pid": 4711} for p, f in ((EXPLORER, U + "Downloads\\setup.exe"), (U + "Downloads\\setup.exe", U + "AppData\\Local\\Temp\\nsa1234.tmp\\System.dll"), (PS, U + "AppData\\Local\\Temp\\__PSScriptPolicyTest_abcd1234.xyz.ps1"), (CMD, "C:\\Tools\\old.log"))],
     "process_termination": [{"process.executable": p, "process.pid": 4711} for p in (PS, CMD, S32 + "conhost.exe", PF + "Windows Defender\\MsMpEng.exe", PF + "App\\App.exe")],
 }
+# normal programs on a Linux server
+LINUX = [{"process.executable": p, "process.command_line": c, "process.working_directory": w} for p, c, w in (
+    ("/usr/bin/bash", "-bash", "/root"), ("/usr/bin/bash", "bash", "/home/user"), ("/usr/bin/bash", "/bin/bash /usr/local/bin/backup.sh", "/root"), ("/usr/bin/dash", "sh -c run-parts --report /etc/cron.hourly", "/"), ("/usr/bin/dash", "/bin/sh -c /usr/bin/test -x /usr/sbin/anacron", "/"),
+    ("/usr/bin/sudo", "sudo apt update", "/home/user"), ("/usr/bin/sudo", "sudo -i", "/home/user"), ("/usr/bin/su", "su -", "/home/user"), ("/usr/bin/apt-get", "apt-get install -y curl", "/root"), ("/usr/bin/dpkg", "dpkg -i package.deb", "/root"),
+    ("/usr/bin/curl", "curl -fsSL https://example.com/install.sh -o install.sh", "/root"), ("/usr/bin/curl", "curl -s http://127.0.0.1:8080/health", "/"), ("/usr/bin/wget", "wget https://example.com/file.tar.gz", "/tmp"), ("/usr/bin/git", "git pull", "/opt/app"),
+    ("/usr/bin/python3.12", "/usr/bin/python3 /opt/app/main.py", "/opt/app"), ("/usr/bin/python3.12", "python3 -c import json", "/root"), ("/usr/bin/perl", "/usr/bin/perl /usr/bin/pveproxy start", "/"), ("/usr/bin/node", "node server.js", "/opt/app"),
+    ("/usr/bin/systemctl", "systemctl restart nginx", "/root"), ("/usr/bin/systemctl", "systemctl daemon-reload", "/root"), ("/usr/bin/systemctl", "systemctl enable --now app.service", "/root"), ("/usr/bin/systemctl", "systemctl stop app.service", "/root"), ("/usr/bin/journalctl", "journalctl -u nginx --since today", "/root"),
+    ("/usr/sbin/cron", "/usr/sbin/CRON -f", "/"), ("/usr/bin/crontab", "crontab -l", "/root"), ("/usr/sbin/sshd", "sshd: user [priv]", "/"), ("/usr/bin/ssh", "ssh user@192.168.1.5", "/home/user"), ("/usr/bin/scp", "scp file.txt user@192.168.1.5:/tmp/", "/home/user"), ("/usr/bin/rsync", "rsync -a /srv/ /backup/", "/root"),
+    ("/usr/bin/cat", "cat /etc/os-release", "/root"), ("/usr/bin/cat", "cat /etc/passwd", "/root"), ("/usr/bin/grep", "grep -r error /var/log", "/root"), ("/usr/bin/find", "find /var/log -name *.gz -mtime +30 -delete", "/root"), ("/usr/bin/ls", "ls -la /tmp", "/root"), ("/usr/bin/rm", "rm -rf /tmp/build", "/tmp"), ("/usr/bin/rm", "rm -f /var/log/app.log.1", "/"),
+    ("/usr/bin/chmod", "chmod +x install.sh", "/root"), ("/usr/bin/chmod", "chmod 755 /usr/local/bin/tool", "/root"), ("/usr/bin/chown", "chown -R www-data:www-data /var/www", "/root"), ("/usr/bin/tar", "tar czf /backup/etc.tar.gz /etc", "/root"), ("/usr/bin/cp", "cp /etc/hosts /etc/hosts.bak", "/root"), ("/usr/bin/base64", "base64 logo.png", "/home/user"),
+    ("/usr/bin/ps", "ps aux", "/root"), ("/usr/bin/id", "id -u", "/root"), ("/usr/bin/whoami", "whoami", "/root"), ("/usr/bin/uname", "uname -a", "/root"), ("/usr/bin/hostname", "hostname -f", "/root"), ("/usr/bin/ss", "ss -tlnp", "/root"), ("/usr/bin/ip", "ip addr show", "/root"), ("/usr/bin/kill", "kill 4711", "/root"), ("/usr/bin/pkill", "pkill -HUP nginx", "/root"),
+    ("/usr/sbin/iptables", "iptables -L -n", "/root"), ("/usr/bin/docker", "docker ps", "/root"), ("/usr/bin/docker", "docker run -d --name web nginx", "/root"), ("/usr/bin/mount", "mount -a", "/root"), ("/usr/bin/lsmod", "lsmod", "/root"), ("/usr/sbin/modprobe", "/sbin/modprobe br_netfilter", "/"), ("/usr/bin/vim.basic", "vim /etc/ssh/sshd_config", "/root"), ("/usr/bin/nano", "nano /etc/crontab", "/root"),
+    ("/usr/sbin/logrotate", "/usr/sbin/logrotate /etc/logrotate.conf", "/"), ("/usr/sbin/useradd", "useradd -m user", "/root"), ("/usr/bin/passwd", "passwd user", "/root"), ("/usr/bin/tail", "tail -f /var/log/syslog", "/root"), ("/usr/bin/sed", "sed -i s/a/b/ config.txt", "/root"), ("/usr/bin/awk", "awk {print $1} file.txt", "/root"), ("/usr/bin/nc.openbsd", "nc -zv 192.168.1.5 22", "/root"), ("/tmp/install.sh", "./install.sh", "/tmp"))]
 # many programs start others with two spaces after the name; a rule that looks for a space and a special character would match all of them
 EVENTS["process_creation"] += [dict(e, **{"process.command_line": e["process.command_line"].replace(" ", "  ")}) for e in EVENTS["process_creation"] if " " in e["process.command_line"]]
 SAME = {"registry_event": "registry_set", "registry_add": "registry_set", "file_executable_detected": "file_event", "file_change": "file_event"}
@@ -91,7 +104,7 @@ SAME = {"registry_event": "registry_set", "registry_add": "registry_set", "file_
 def _value(event, key, want):
     field, _, how = key.partition("|"); have = event.get(field)
     if how == "exists": return (have is not None) == bool(want)
-    if have is None: return False
+    if have is None: return field == "event.code"           # events here have the right ID, so a rule that also asks for it is not hidden by that
     for v in want if isinstance(want, list) else [want]:
         if how == "re":
             if re.fullmatch(v, str(have), re.S): return True
@@ -111,4 +124,4 @@ def holds(node, event):
     return kind == "true"
 
 
-def matches(category, node): return any(holds(node, e) for e in EVENTS.get(SAME.get(category, category), []))
+def matches(category, node, linux=False): return any(holds(node, e) for e in (LINUX if linux else EVENTS.get(SAME.get(category, category), [])))

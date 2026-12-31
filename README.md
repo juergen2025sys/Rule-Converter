@@ -27,11 +27,19 @@ Each converted rule keeps its author, its license and the link to the original.
 
 ## Community rules
 
-There is a second, separate download: **[Community rules for Wazuh 5](https://github.com/juergen2025sys/Rule-Converter/releases/tag/community-rules)**. Once a day the converter searches GitHub for Sigma rules for Windows that SigmaHQ does not have, and puts them through its own filter:
+There are three more downloads with rules that SigmaHQ does not have. Pick the ones that fit your computers:
 
-- only level high and critical, and only for normal Windows computers, not for company servers
+| Download | For |
+|---|---|
+| **[Windows](https://github.com/juergen2025sys/Rule-Converter/releases/download/community-rules/community-rules-wazuh5.zip)** | Windows PCs |
+| **[Windows Server](https://github.com/juergen2025sys/Rule-Converter/releases/download/community-rules/community-rules-server-wazuh5.zip)** | Windows servers, for example Active Directory, Exchange and IIS. Use it together with the Windows list |
+| **[Linux](https://github.com/juergen2025sys/Rule-Converter/releases/download/community-rules/community-rules-linux-wazuh5.zip)** | Linux servers and PCs. The rules look at started programs, so auditd has to record them |
+
+The [release page](https://github.com/juergen2025sys/Rule-Converter/releases/tag/community-rules) shows how many rules are in each list. Three times a day the converter searches GitHub for Sigma rules and puts them through its own filter:
+
+- only level high and critical
 - no copies, and no rules that detect the same thing as a SigmaHQ rule
-- no rules that match normal Windows activity, and no plain address lists
+- no rules that match normal activity, and no plain address lists
 - only rules with a license that allows passing them on
 - a rule must stay unchanged for a week before it is added
 

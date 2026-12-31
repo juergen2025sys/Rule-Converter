@@ -44,6 +44,7 @@ def draw(path, total, levels, windows, changed, what, community=None):
         y += h; last, below = mid, top + thick
     card = ['<text x="338" y="%d" class="m" fill="#ffc27a">%s</text><path d="M446 %dh12m-4-4 4 4-4 4" stroke="#6f8bad" stroke-width="1.5" fill="none"/><text x="468" y="%d" class="m" fill="#8ddcff">%s</text>' % (319 + i * 29, a, 315 + i * 29, 319 + i * 29, b) for i, (a, b) in enumerate(FIELDS)]
     label = "Sigma rules for Wazuh 5: %s rules checked, %s converted, %s left out. %s" % (n(checked), n(count), n(checked - count), ", ".join("%s %s" % (n(x), k) for k, x in levels.items()))
+    lists = community["lists"] if community else {"server": 0, "linux": 0}; server = " %s Server," % n(lists["server"]) if lists["server"] else ""
     reasons = ("Other platforms, duplicates, missing fields,", "no license" + (" or still waiting (%s)" % n(community["waiting"]) if community["waiting"] else "")) if community else ("Other platforms, missing fields", "or no exact match")
     with open(path, "w", encoding="utf-8", newline="\n") as f: f.write("""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 556" role="img" aria-label="%s">
 <style>text{font-family:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif}.t{fill:#eef4fb}.s{font-size:15px;fill:#a9bad0}.n{font-size:19px;font-weight:600;fill:#eef4fb}.m{font-family:ui-monospace,Consolas,"SF Mono",Menlo,monospace;font-size:13px}.d{animation:d 6.5s linear infinite}@keyframes d{0%%{offset-distance:0%%;opacity:0}6%%{opacity:.9}94%%{opacity:.9}100%%{offset-distance:100%%;opacity:0}}@media (prefers-reduced-motion:reduce){.d{display:none}}</style>
@@ -59,7 +60,7 @@ def draw(path, total, levels, windows, changed, what, community=None):
 <text x="48" y="224" class="s">%s</text>
 <text x="912" y="98" font-size="60" font-weight="700" letter-spacing="-1.500" text-anchor="end" class="t">%s</text>
 <text x="912" y="126" font-size="17" text-anchor="end" class="t">rules converted</text>
-<text x="912" y="150" class="s" text-anchor="end">%s Windows, %s Linux</text>
+<text x="912" y="150" class="s" text-anchor="end">%s Windows,%s %s Linux</text>
 %s
 <rect x="%d" y="246" width="%d" height="198" rx="12" fill="#0b1626" stroke="#2f5f86"/>
 <text x="338" y="278" font-size="17" font-weight="600" class="t">Sigma</text><text x="468" y="278" font-size="17" font-weight="600" class="t">Wazuh 5</text>
@@ -68,4 +69,4 @@ def draw(path, total, levels, windows, changed, what, community=None):
 <text x="352" y="507" class="s">%s</text>
 <text x="352" y="527" class="s">%s</text>
 </svg>
-""" % (label, "From SigmaHQ, LOLDrivers and smaller GitHub collections." if community else "From SigmaHQ and LOLDrivers, converted three times a day.", german_time(changed), html.escape(what), n(count), n(windows + extra), n(main - windows), "\n".join(o + dots), CARD, CARD_END - CARD, "\n".join(card), n(checked - count), *reasons))
+""" % (label, "From SigmaHQ, LOLDrivers and smaller GitHub collections." if community else "From SigmaHQ and LOLDrivers, converted three times a day.", german_time(changed), html.escape(what), n(count), n(windows + extra - sum(lists.values())), server, n(main - windows + lists["linux"]), "\n".join(o + dots), CARD, CARD_END - CARD, "\n".join(card), n(checked - count), *reasons))

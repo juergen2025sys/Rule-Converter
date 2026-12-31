@@ -85,7 +85,7 @@ def community():
     """Numbers of the last community run, for the picture"""
     try:
         with open(os.path.join(HERE, "data", "community.json"), encoding="utf-8") as f: x = json.load(f)
-        r = dict(changed=str(x.get("changed") or ""), what=re.sub(r"[^\w .,:]+", " ", str(x.get("what") or ""))[:80], collections=int(x["collections"]), read=int(x["read"]), waiting=int(x["waiting"]), levels={k: int(x["levels"][k]) for k in ("critical", "high")})
+        r = dict(changed=str(x.get("changed") or ""), what=re.sub(r"[^\w .,:]+", " ", str(x.get("what") or ""))[:80], collections=int(x["collections"]), read=int(x["read"]), waiting=int(x["waiting"]), lists={k: int((x.get("lists") or {}).get(k, 0)) for k in ("server", "linux")}, levels={k: int(x["levels"][k]) for k in ("critical", "high")})
         return r if sum(r["levels"].values()) else None
     except (OSError, ValueError, KeyError, TypeError) as e: print("No numbers of the community rules:", type(e).__name__)
 

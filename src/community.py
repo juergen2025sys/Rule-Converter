@@ -1,10 +1,10 @@
 # -*- coding: utf-8 -*-
-"""Finds Sigma rules for Windows outside of SigmaHQ, filters them strictly and converts the rest for Wazuh 5.
+"""Finds Sigma rules for Windows, Windows Server and Linux outside of SigmaHQ, filters them strictly and converts the rest for Wazuh 5.
 
-Writes public/community-rules-wazuh5.zip, public/community-notes.md and data/community.json. Everything read here was written by strangers:
+Writes one zip per list (see LISTS) and the page of the release: public/community-rules*.zip, public/community-notes.md and data/community.json. Everything read here was written by strangers:
 it is only parsed, never executed, and every text is cleaned before it is written anywhere.
 """
-import calendar, collections, concurrent.futures, csv, datetime, hashlib, http.client, io, json, math, os, re, sys, tempfile, threading, time, unicodedata
+import base64, calendar, collections, concurrent.futures, copy, csv, datetime, hashlib, http.client, io, json, math, os, re, sys, tempfile, threading, time, unicodedata
 import urllib.error, urllib.parse, urllib.request, uuid, zipfile
 
 sys.dont_write_bytecode = True
@@ -18,7 +18,7 @@ MAX_SECONDS, MAX_REPOS, MAX_FILES, MAX_BYTES = 2400, 750, 2000, 200000       # p
 MANY_FILES, MAX_ARCHIVE, MAX_REPO_SECONDS = 40, 60 << 20, 300       # from this many files on, a repository is read as one archive; largest archive; longest time for one repository
 WAIT_DAYS = 6.5            # a rule has to be unchanged for a week. GitHub's own time of the last push to its collection counts too.
 KEEP_DAYS = 45             # how long a rule that disappeared is remembered
-NAME = "community-rules-wazuh5"
+LISTS = {"windows": ("community-rules-wazuh5", "Windows", "Windows PCs"), "server": ("community-rules-server-wazuh5", "Windows Server", "Windows servers, for example Active Directory, Exchange and IIS. Use them together with the Windows list"), "linux": ("community-rules-linux-wazuh5", "Linux", "Linux, based on started programs (auditd)")}      # list: (file, name, what for)
 SINCE = (datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(days=730)).strftime("%Y-%m-%d")
 SEARCHES = ["topic:sigma-rules", "topic:sigma-rule", '"sigma rules" in:name,description', '"sigma-rules" in:name', '"sigma rule" in:description',
             "sigma detection in:name,description", "sigma sysmon in:name,description,topics", "sigma hunting in:name,description,topics",
@@ -38,6 +38,7 @@ SERVER = re.compile(r"\b(exchange|proxy(logon|shell)|sharepoint|toolshell|iis|w3
 SERVER_PROGRAM = re.compile(r"(w3wp|sqlservr|umworkerprocess|msexchange\w*|php-cgi|httpd|nginx|tomcat\d*|dns|ntdsutil|vmms|ccmexec|smsexec)\.exe$", re.I)
 READS = re.compile(r"\b(access(es|ed|ing)?|reads?|reading|steal(s|ing|er)?|infostealer|harvest\w*)\b", re.I)
 WRITES = re.compile(r"\b(creat\w*|writ\w*|wrote|drop\w*|plant\w*|stag(ed|ing)|modif\w*|saved?)\b", re.I)
+LEFT = ["?"]                # requests GitHub still allows in this hour
 LOCK, NOTES, ARCHIVES, COUNT = threading.Lock(), [], threading.Semaphore(3), collections.Counter()      # only three archives in memory at the same time
 
 
@@ -74,7 +75,9 @@ def fetch(url, limit=20 << 20):
             head.update({"Accept": "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28"})
             if os.environ.get("GH_TOKEN"): head["Authorization"] = "Bearer " + os.environ["GH_TOKEN"]
         try:
-            with OPENER.open(urllib.request.Request(url, headers=head), timeout=20) as r: data = r.read(limit + 1)
+            with OPENER.open(urllib.request.Request(url, headers=head), timeout=20) as r:
+                data = r.read(limit + 1)
+                if api and "/search/" not in url: LEFT[0] = r.headers.get("X-RateLimit-Remaining", "?")
             return data if len(data) <= limit else None
         except urllib.error.HTTPError as e:
             if e.code in (403, 429):
@@ -229,16 +232,17 @@ def read_repo(name, known_files, info=None):
         except Exception: continue
         if len(docs) == 1 and is_rule(docs[0]): rules.append((p, docs[0]))
     if not rules: return None
+    terms = min((x["path"] for x in tree["tree"] if x.get("type") == "blob" and re.fullmatch(r"(licen[cs]e|copying)(\.(md|txt|rst))?", str(x.get("path")), re.I)), default=None)
     lic = info.get("license") if isinstance(info.get("license"), dict) else {}
-    return dict(name=name, branch=branch, pushed=calendar.timegm(time.strptime(str(info["pushed_at"]), "%Y-%m-%dT%H:%M:%SZ")), created=str(info.get("created_at"))[:10], license=str(lic.get("spdx_id") or ""), stars=int(info.get("stargazers_count") or 0), rules=rules)
+    return dict(name=name, branch=branch, sha=tree["sha"], terms=terms, pushed=calendar.timegm(time.strptime(str(info["pushed_at"]), "%Y-%m-%dT%H:%M:%SZ")), created=str(info.get("created_at"))[:10], license=str(lic.get("spdx_id") or ""), stars=int(info.get("stargazers_count") or 0), rules=rules)
 
 
 def license_of(repo):
     """-> (name, text) if the rules may be passed on, else None"""
     if repo["license"] not in FREE | {"NOASSERTION"}: return None
-    d = api("/repos/%s/license" % repo["name"])
+    raw = fetch("%s/%s/%s/%s" % (RAW, repo["name"], repo["sha"], urllib.parse.quote(repo["terms"])), MAX_BYTES) if repo.get("terms") else None      # does not count as a request to the API
+    d = {"content": base64.b64encode(raw)} if raw else api("/repos/%s/license" % repo["name"])
     try:
-        import base64
         text = base64.b64decode(d["content"]).decode("utf-8", "replace")[:40000]
     except (TypeError, KeyError, ValueError): return None
     text = "\n".join(clean(x, 500) for x in text.splitlines())
@@ -250,14 +254,20 @@ def license_of(repo):
 def reject_early(path, y):
     """Reason why a rule does not fit at all, or None"""
     source, title = y["logsource"], y["title"]
-    if str(source.get("product")).lower() != "windows": return "Not for Windows"
+    if str(source.get("product")).lower() not in ("windows", "linux"): return "Not for Windows or Linux"
     if str(y.get("level")).lower() not in ("high", "critical"): return "Level below high"
     if re.match(r"\W*(template|example|sample|test|demo)\b", title, re.I): return "Only a template or a test"
     if str(y.get("status")).lower() in ("deprecated", "unsupported"): return "Withdrawn by its author"
+
+
+def list_of(path, y):
+    """Which download a rule belongs to: linux, server or windows"""
+    source = y["logsource"]
+    if str(source.get("product")).lower() == "linux": return "linux"
     parents = [str(x) for v in y["detection"].values() for b in (v if isinstance(v, list) else [v]) if isinstance(b, dict)
                for k, w in b.items() if str(k).split("|")[0] == "ParentImage" for x in (w if isinstance(w, list) else [w])]
-    words = re.sub(r"[_\-./]+", " ", "%s %s %s" % (title, path, source.get("service") or ""))
-    if SERVER.search(words) or parents and all(SERVER_PROGRAM.search(x) for x in parents): return "Only for company servers"
+    words = re.sub(r"[_\-./]+", " ", "%s %s %s" % (y["title"], path, source.get("service") or ""))
+    return "server" if SERVER.search(words) or parents and all(SERVER_PROGRAM.search(x) for x in parents) else "windows"
 
 
 def identity(path, y):
@@ -276,15 +286,15 @@ def positive(node, negated=False):
 
 def reject_quality(y):
     """Reason why a rule is not built well enough, or None. Works on the converted condition, the way Wazuh sees it."""
-    _, _, codes, fields, hashes = sigma_rules.map_source(y); w = sigma_rules.Converter(fields, hashes, codes is None); n = w.parse_condition(y["detection"])
+    _, _, codes, fields, hashes = sigma_rules.map_source(y); w = sigma_rules.Converter(fields, hashes, codes is None, codes); n = w.parse_condition(y["detection"])
     if w.missing: return sigma_rules.NO_FIELD
     if n in (sigma_rules.TRUE, sigma_rules.FALSE): return "Condition can never or always match"
-    category, found = str(y["logsource"].get("category") or y["logsource"].get("service")), positive(n)
+    category, found = str(y["logsource"].get("category") or sigma_rules.event_category(y) or y["logsource"].get("service")), positive(n)
     if not found: return "Too broad: only has exceptions"
     if found <= {"destination.ip", "destination.domain", "destination.port", "dns.question.name", "source.ip"}: return "Only lists addresses, which change quickly"
     text = "%s %s" % (y["title"], y.get("description") or "")
     if category.startswith("file_event") and READS.search(y["title"]) and not WRITES.search(text): return "Wants to see files being read, but the event only shows new files"
-    if normal_events.matches(category, n): return "Too broad: matches normal Windows activity"
+    if normal_events.matches(category, n, y["logsource"].get("product") == "linux"): return "Too broad: matches normal activity"
 
 
 def own_id(repo, path, y): return str(uuid.uuid5(uuid.NAMESPACE_URL, "community:%s:%s" % (repo["name"].lower(), identity(path, y))))
@@ -297,7 +307,7 @@ def prepare(repo, path, y, license_name):
                                               tags=[t for t in (y.get("tags") if isinstance(y.get("tags"), list) else []) if re.fullmatch(r"attack\.[a-z0-9_.-]{2,40}", str(t))][:15])
     link = "https://github.com/%s/blob/%s/%s" % (repo["name"], urllib.parse.quote(repo["branch"], safe="/"), urllib.parse.quote(path))
     r = sigma_rules.convert(path, y, link, "License: " + license_name); r["rule"]["references"][1] = "Original Sigma rule " + (original if not original.startswith("path:") else "without an ID")
-    return dict(r, repo=repo["name"], license=license_name)
+    return dict(r, repo=repo["name"], license=license_name, list=list_of(path, y))
 
 
 def fingerprint(y): return hashlib.sha256(json.dumps(y, sort_keys=True, default=str, ensure_ascii=True).encode()).hexdigest()[:24]
@@ -309,17 +319,20 @@ def sift(repos, known, seen, now, released=None):
 
     def turn(x):
         """Rules that are already in the download come first, so a copy found later never pushes them out. Then the ones that waited long enough."""
-        repo, path, y = x
+        repo, path, y = x; group = 0
         try:
+            group = list(LISTS).index(list_of(path, y))                                 # Windows first, so a server or Linux rule never takes the place of a Windows rule
             i = own_id(repo, path, y); old = seen.get(i)
-            if old and now - min(old[0], repo["pushed"]) >= WAIT_DAYS * 86400 and old[1] == fingerprint(y): return released.get(i, now)
+            if old and now - min(old[0], repo["pushed"]) >= WAIT_DAYS * 86400 and old[1] == fingerprint(y): return group, released.get(i, now)
         except Exception: pass
-        return now + 1
+        return group, now + 1
+    linux = copy.deepcopy(known)                                                        # Linux rules are only compared with SigmaHQ and with each other
     todo = [(repo, path, y) for repo in sorted(repos, key=lambda r: (r["created"], r["name"])) for path, y in repo["rules"]]             # copies count for the oldest repository
     for repo, path, y in sorted(todo, key=turn):
             terms = all_terms.get(repo["name"], False)
             try:
-                reason = reject_early(path, y) or ("Already in SigmaHQ or found twice" if known.has(y) else None)
+                reason = reject_early(path, y); same = linux if not reason and list_of(path, y) == "linux" else known
+                reason = reason or ("Already in SigmaHQ or found twice" if same.has(y) else None)
                 if not reason:
                     if terms is False: terms = all_terms[repo["name"]] = license_of(repo)
                     own = str(y.get("license") or "")
@@ -329,7 +342,7 @@ def sift(repos, known, seen, now, released=None):
             except sigma_rules.NotConvertible as e: reason = str(e)
             except Exception: reason = "Could not be read"                        # content of a stranger must never stop the run
             if reason: out[reason] += 1; continue
-            known.add(y); mark = fingerprint(y); old = seen.get(r["id"])
+            same.add(y); mark = fingerprint(y); old = seen.get(r["id"])
             if not old or old[1] != mark: old = [now, mark, now]
             seen[r["id"]] = old = [min(old[0], repo["pushed"]), mark, now]; licenses[repo["name"]] = terms
             (ready if now - old[0] >= WAIT_DAYS * 86400 else waiting).append(r)
@@ -345,7 +358,7 @@ def md(text, limit=160):
 
 ZIP_README = """# Community rules for Wazuh 5
 
-Sigma rules for Windows from smaller GitHub collections, converted for Wazuh 5. They are NOT from SigmaHQ and nobody has reviewed them by hand.
+Sigma rules for %s from smaller GitHub collections, converted for Wazuh 5. They are NOT from SigmaHQ and nobody has reviewed them by hand.
 A filter removed rules that are too broad, that SigmaHQ already has, or that have no suitable license.
 
 - `api/*.json`: one rule per file, in the form the Wazuh 5 Content Manager API accepts
@@ -358,8 +371,14 @@ All rules were modified by the converter. Only use them for alerts and never con
 
 
 def write(ready, waiting, out, licenses, checked, target):
-    os.makedirs(target, exist_ok=True); files = {"README.md": ZIP_README}; table = io.StringIO(); c = csv.writer(table, lineterminator="\n")
-    c.writerow(["level", "log source", "title", "author", "license", "file", "original"]); order = lambda r: (sigma_rules.LEVELS.index(r["level"]), r["title"].lower(), r["id"])
+    os.makedirs(target, exist_ok=True); order = lambda r: (sigma_rules.LEVELS.index(r["level"]), r["title"].lower(), r["id"])
+    for name, (_, title, _) in LISTS.items(): write_zip([r for r in ready if r["list"] == name], name, title, licenses, order, target)
+    write_notes(ready, waiting, out, checked, order, target)
+
+
+def write_zip(ready, kind, title, licenses, order, target):
+    NAME = LISTS[kind][0]; files = {"README.md": ZIP_README % title}; table = io.StringIO(); c = csv.writer(table, lineterminator="\n")
+    c.writerow(["level", "log source", "title", "author", "license", "file", "original"])
     for r in sorted(ready, key=order):
         name = sigma_rules.file_name(r["title"])[:60] + "-" + r["id"][:8]
         files["rules/%s.yml" % name] = sigma_rules.yaml_text(r["rule"]) + "\n"; files["api/%s.json" % name] = json.dumps(sigma_rules.api_form(r), ensure_ascii=False, indent=1) + "\n"
@@ -369,14 +388,18 @@ def write(ready, waiting, out, licenses, checked, target):
     with zipfile.ZipFile(os.path.join(target, NAME + ".zip"), "w", zipfile.ZIP_DEFLATED) as a:           # fixed dates: same rules, same file
         for n in sorted(files): i = zipfile.ZipInfo(NAME + "/" + n, (2026, 1, 1, 0, 0, 0)); i.compress_type = zipfile.ZIP_DEFLATED; i.external_attr = 0o644 << 16; a.writestr(i, files[n].encode("utf-8"))
 
-    def rows(rules):
+
+def write_notes(ready, waiting, out, checked, order, target):
+    def rows(rules, most):
         l = sorted(rules, key=order); t = "| Level | Rule |\n|---|---|\n" + "".join(
-            "| %s | %s<br><sub>[%s](%s), %s</sub> |\n" % (r["level"], md(r["title"]), md(r["repo"]), r["rule"]["references"][0].replace("(", "%28").replace(")", "%29"), md(r["license"])) for r in l[:150])
-        return t + ("\n%d more are not shown here.\n" % (len(l) - 150) if len(l) > 150 else "")
-    text = "A collection of Sigma rules for Windows, put together, filtered and converted for Wazuh 5 by the Rule-Converter once a day. **The rules come from smaller GitHub collections, not from SigmaHQ, and nobody has reviewed them by hand.** Only use them for alerts and never connect them to automatic blocking without testing.\n\n"
-    text += "%d rules are in the download, %d are waiting. A rule is only added if it has not changed for a week.\n\n" % (len(ready), len(waiting))
-    if ready: text += "## In the download\n\n" + rows(ready) + "\n"
-    if waiting: text += "## Waiting\n\n" + rows(waiting) + "\n"
+            "| %s | %s<br><sub>[%s](%s), %s</sub> |\n" % (r["level"], md(r["title"]), md(r["repo"]), r["rule"]["references"][0].replace("(", "%28").replace(")", "%29"), md(r["license"])) for r in l[:most])
+        return t + ("\n%d more are not shown here, `rules.csv` in the zip lists all of them.\n" % (len(l) - most) if len(l) > most else "")
+    text = "A collection of Sigma rules for Windows, Windows Server and Linux, put together, filtered and converted for Wazuh 5 by the Rule-Converter three times a day. **The rules come from smaller GitHub collections, not from SigmaHQ, and nobody has reviewed them by hand.** Only use them for alerts and never connect them to automatic blocking without testing.\n\n"
+    count = lambda rules, name: sum(r["list"] == name for r in rules)
+    text += "| Download | For | Rules | Waiting |\n|---|---|---|---|\n" + "".join("| [%s.zip](https://github.com/%s/releases/download/community-rules/%s.zip) | %s | %d | %d |\n" % (f, os.environ.get("GITHUB_REPOSITORY") or "juergen2025sys/Rule-Converter", f, use, count(ready, n), count(waiting, n)) for n, (f, _, use) in LISTS.items())
+    text += "\nA rule is only added if it has not changed for a week. Then it moves from waiting to the download.\n\n"
+    for (name, (_, title, _)), most in zip(LISTS.items(), (120, 45, 45)):
+        if count(ready, name): text += "## %s\n\n" % title + rows([r for r in ready if r["list"] == name], most) + "\n"
     text += "## Filter\n\n%d collections with Sigma rules were read in the last run. Left out:\n\n| Reason | Rules |\n|---|---|\n" % checked + "".join("| %s | %d |\n" % (md(g), n) for g, n in out.most_common())
     if NOTES: text += "\n" + "".join("- %s\n" % md(x) for x in NOTES[:15])
     text += "\n<sub>The search, the filter and the conversion are part of the Rule-Converter. The rules belong to their authors and were modified. Author, source and license are in each rule, the license texts are in the zip. This is not a project of SigmaHQ or Wazuh Inc.</sub>\n"
@@ -416,11 +439,12 @@ def main():
                     shown, last = i * 20 // len(batch), time.time()
                     progress("Step 3 of 4: %d %%, %d of %d repositories read, %d files, %d Sigma rules found" % (i * 100 // len(batch), i, len(batch), COUNT["files"], sum(len(r["rules"]) for r in repos)))
         for n in batch: checked[n] = now
+        progress("Requests GitHub still allows in this hour: %s" % LEFT[0])
         progress("Step 4 of 4: filtering and converting %d rules" % sum(len(r["rules"]) for r in repos)); ready, waiting, out, licenses = sift(repos, known, seen, now, released); write(ready, waiting, out, licenses, len(repos), os.path.join(HERE, "public"))
     levels = collections.Counter(r["level"] for r in ready)
     released = dict({k: v for k, v in released.items() if k in seen}, **{r["id"]: released.get(r["id"], now) for r in ready})
     current = {r["id"]: seen[r["id"]][1] for r in ready}; changed, what = last_change(state, current, int(time.time()))
-    new = dict(current=current, changed=changed, what=what, released=released, published=len(ready), waiting=len(waiting), collections=len(repos), read=sum(len(r["rules"]) for r in repos), levels={k: levels[k] for k in ("critical", "high")}, sources=sorted({r["repo"] for r in ready + waiting})[:600], seen=seen, checked={k: v for k, v in checked.items() if now - v < 120 * 86400})
+    new = dict(current=current, changed=changed, what=what, released=released, published=len(ready), waiting=len(waiting), collections=len(repos), read=sum(len(r["rules"]) for r in repos), levels={k: levels[k] for k in ("critical", "high")}, sources=sorted({r["repo"] for r in ready + waiting})[:650], lists={n: sum(r["list"] == n for r in ready) for n in LISTS}, seen=seen, checked={k: v for k, v in checked.items() if now - v < 120 * 86400})
     sigma_rules.write_text(path, json.dumps(new, indent=0, sort_keys=True) + "\n")
     progress("Done: %d collections with rules, %d rules in the download, %d waiting. Left out:" % (len(repos), len(ready), len(waiting))); [print("  %5d  %s" % (n, g)) for g, n in out.most_common()]
 
