@@ -2,7 +2,7 @@ name: Find community rules
 
 on:
   schedule:
-    - cron: '43 9 * * 0'            # Sundays (UTC), far away from the runs of convert.yml
+    - cron: '43 9 * * *'            # every day (UTC), far away from the runs of convert.yml
   workflow_dispatch:
 
 permissions: {}
@@ -15,7 +15,7 @@ jobs:
   # Reads files written by strangers, so this job cannot write anything here
   find:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 55
     permissions:
       contents: read
     steps:

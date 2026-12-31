@@ -14,14 +14,17 @@ import normal_events  # noqa: E402
 import sigma_rules  # noqa: E402
 
 API, RAW, START = "https://api.github.com", "https://raw.githubusercontent.com", time.time()
-MAX_SECONDS, MAX_REPOS, MAX_FILES, MAX_BYTES = 840, 300, 300, 200000       # per run, per run, per repository, per file
+MAX_SECONDS, MAX_REPOS, MAX_FILES, MAX_BYTES = 2400, 750, 2000, 200000       # per run, per run, per repository, per file
 WAIT_DAYS = 6.5            # a rule has to be unchanged for a week. GitHub's own time of the last push to its collection counts too.
 KEEP_DAYS = 45             # how long a rule that disappeared is remembered
 NAME = "community-rules-wazuh5"
-SINCE = (datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(days=150)).strftime("%Y-%m-%d")
+SINCE = (datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(days=730)).strftime("%Y-%m-%d")
 SEARCHES = ["topic:sigma-rules", "topic:sigma-rule", '"sigma rules" in:name,description', '"sigma-rules" in:name', '"sigma rule" in:description',
             "sigma detection in:name,description", "sigma sysmon in:name,description,topics", "sigma hunting in:name,description,topics",
-            "topic:detection-engineering sigma", "topic:detection-as-code sigma", "topic:threat-hunting sigma"]
+            "topic:detection-engineering sigma", "topic:detection-as-code sigma", "topic:threat-hunting sigma",
+            '"sigma-detection" in:name', '"detection-rules" in:name', '"detection rules" sigma in:name,description,readme', "sigma windows malware in:name,description,topics", "sigma ransomware in:name,description,topics",
+            "sigma mitre attack in:name,description,topics", "sigma siem rules in:name,description,topics", "sigma edr in:name,description,topics", "sigma yara in:name,description,topics", "sigma lolbas in:name,description,topics",
+            "topic:sysmon sigma", "topic:blue-team sigma", "topic:dfir sigma", "topic:mitre-attack sigma"]
 DONE_ELSEWHERE = {"sigmahq", "magicsword-io"}      # already part of the main download
 FREE = {"MIT", "Apache-2.0", "BSD-2-Clause", "BSD-3-Clause", "ISC", "CC0-1.0", "Unlicense", "0BSD"}
 DRL = "Detection Rule License"
@@ -92,18 +95,18 @@ def api(path):
 
 
 def search():
-    """-> repositories that could contain Sigma rules"""
-    found, own = [], (os.environ.get("GITHUB_REPOSITORY_OWNER") or "").lower()
+    """-> {repository: what GitHub knows about it} for everything that could contain Sigma rules"""
+    found, own = {}, (os.environ.get("GITHUB_REPOSITORY_OWNER") or "").lower()
     for i, q in enumerate(SEARCHES, 1):
         progress("Step 2 of 4: search %d of %d, %d repositories so far" % (i, len(SEARCHES), len(found)))
-        for page in (1, 2, 3):
+        for page in range(1, 6):
             if late(480): note("The time ran short, not every search was made"); return found
             d = api("/search/repositories?per_page=100&sort=updated&page=%d&q=%s" % (page, urllib.parse.quote("%s pushed:>%s" % (q, SINCE))))
             items = d.get("items") if isinstance(d, dict) else None
             if not isinstance(items, list): note("A search gave no answer"); break
             for x in items:
                 n = x.get("full_name")
-                if isinstance(n, str) and re.fullmatch(r"[\w.-]+/[\w.-]+", n) and n.split("/")[0].lower() not in DONE_ELSEWHERE | {own} and not x.get("archived") and n not in found: found.append(n)
+                if isinstance(n, str) and re.fullmatch(r"[\w.-]+/[\w.-]+", n) and n.split("/")[0].lower() not in DONE_ELSEWHERE | {own} and not x.get("archived"): found.setdefault(n, x)
             time.sleep(2.2)
             if len(items) < 100: break
     return found
@@ -152,12 +155,12 @@ class Known:
     def weight(self, features): return sum(math.log(1 + (len(self.rules) + 1) / (len(self.index.get(x, ())) + 1)) for x in features)
 
     def add(self, y):
-        f = set(features(y["detection"])); self.ids.add(str(y.get("id")).lower()); self.titles.add(y["title"].strip().lower())
+        f = set(features(y["detection"])); self.ids.add(identity("", y)); self.titles.add(y["title"].strip().lower())
         for x in f: self.index[x].append(len(self.rules))
         self.rules.append(f)
 
     def has(self, y):
-        if str(y.get("id")).lower() in self.ids or y["title"].strip().lower() in self.titles: return True
+        if identity("", y) in self.ids - {"path:"} or y["title"].strip().lower() in self.titles: return True
         f = set(features(y["detection"])); n = collections.Counter(i for x in f for i in self.index.get(x, ()))
         mine = self.weight(f)
         for i in n:
@@ -181,10 +184,10 @@ def read_sigmahq(data):
     return known
 
 
-def read_repo(name, known_files):
+def read_repo(name, known_files, info=None):
     """-> dict with all Sigma rules of a repository, or None"""
     if late(150): note("The time ran out, not every repository was read"); return None
-    info = api("/repos/" + name)
+    info = info or api("/repos/" + name)             # the search already delivers the same data, that saves half of the requests
     if not isinstance(info, dict) or info.get("private") or info.get("archived") or info.get("fork") or not info.get("size") or str(info.get("pushed_at"))[:10] < SINCE: return None
     name, branch = str(info.get("full_name")), str(info.get("default_branch"))
     if not re.fullmatch(r"[\w.-]+/[\w.-]+", name): return None
@@ -232,8 +235,12 @@ def reject_early(path, y):
                for k, w in b.items() if str(k).split("|")[0] == "ParentImage" for x in (w if isinstance(w, list) else [w])]
     words = re.sub(r"[_\-./]+", " ", "%s %s %s" % (title, path, source.get("service") or ""))
     if SERVER.search(words) or parents and all(SERVER_PROGRAM.search(x) for x in parents): return "Only for company servers"
-    try: uuid.UUID(str(y.get("id")))
-    except ValueError: return "No valid ID"
+
+
+def identity(path, y):
+    """The ID of the author, or one made from the path. Rules without a valid ID are otherwise fine."""
+    try: return str(uuid.UUID(str(y.get("id"))))
+    except ValueError: return "path:" + path
 
 
 def positive(node, negated=False):
@@ -259,11 +266,11 @@ def reject_quality(y):
 
 def prepare(repo, path, y, license_name):
     """-> converted rule. The ID is new, so a stranger can never replace a rule of SigmaHQ."""
-    original = str(y["id"]).lower(); y = dict(y, id=str(uuid.uuid5(uuid.NAMESPACE_URL, "community:%s:%s" % (repo["name"].lower(), original))), title=clean(y["title"], 200), level=str(y["level"]).lower(),
+    original = identity(path, y); y = dict(y, id=str(uuid.uuid5(uuid.NAMESPACE_URL, "community:%s:%s" % (repo["name"].lower(), original))), title=clean(y["title"], 200), level=str(y["level"]).lower(),
                                               description=clean(y.get("description") or "", 700), author=clean(y.get("author") or repo["name"], 200), references=[],
                                               tags=[t for t in (y.get("tags") if isinstance(y.get("tags"), list) else []) if re.fullmatch(r"attack\.[a-z0-9_.-]{2,40}", str(t))][:15])
     link = "https://github.com/%s/blob/%s/%s" % (repo["name"], urllib.parse.quote(repo["branch"], safe="/"), urllib.parse.quote(path))
-    r = sigma_rules.convert(path, y, link, "License: " + license_name); r["rule"]["references"][1] = "Original Sigma rule " + original
+    r = sigma_rules.convert(path, y, link, "License: " + license_name); r["rule"]["references"][1] = "Original Sigma rule " + (original if not original.startswith("path:") else "without an ID")
     return dict(r, repo=repo["name"], license=license_name)
 
 
@@ -331,7 +338,7 @@ def write(ready, waiting, out, licenses, checked, target):
         l = sorted(rules, key=order); t = "| Level | Rule |\n|---|---|\n" + "".join(
             "| %s | %s<br><sub>[%s](%s), %s</sub> |\n" % (r["level"], md(r["title"]), md(r["repo"]), r["rule"]["references"][0].replace("(", "%28").replace(")", "%29"), md(r["license"])) for r in l[:150])
         return t + ("\n%d more are not shown here.\n" % (len(l) - 150) if len(l) > 150 else "")
-    text = "A collection of Sigma rules for Windows, put together, filtered and converted for Wazuh 5 by the Rule-Converter once a week. **The rules come from smaller GitHub collections, not from SigmaHQ, and nobody has reviewed them by hand.** Only use them for alerts and never connect them to automatic blocking without testing.\n\n"
+    text = "A collection of Sigma rules for Windows, put together, filtered and converted for Wazuh 5 by the Rule-Converter once a day. **The rules come from smaller GitHub collections, not from SigmaHQ, and nobody has reviewed them by hand.** Only use them for alerts and never connect them to automatic blocking without testing.\n\n"
     text += "%d rules are in the download, %d are waiting. A rule is only added if it has not changed for a week.\n\n" % (len(ready), len(waiting))
     if ready: text += "## In the download\n\n" + rows(ready) + "\n"
     if waiting: text += "## Waiting\n\n" + rows(waiting) + "\n"
@@ -350,24 +357,25 @@ def main():
     with tempfile.TemporaryDirectory(prefix="rmig") as tmp:
         with zipfile.ZipFile(os.path.join(HERE, "tools", "rmig-1.3.0.zip")) as x: x.extractall(tmp)
         sys.path.insert(0, tmp); progress("Step 1 of 4: reading SigmaHQ for comparison"); known = read_sigmahq(sigma_rules.download(convert.latest_commit("SigmaHQ/sigma")))
-        names = search()
-        if len(names) < 50: raise ValueError("The search found only %d repositories" % len(names))
-        names = list(dict.fromkeys(state.get("sources", []) + names)); useful = set(state.get("sources", []))
+        found = search()
+        if len(found) < 50: raise ValueError("The search found only %d repositories" % len(found))
+        names = list(dict.fromkeys(state.get("sources", []) + list(found))); useful = set(state.get("sources", []))
         names.sort(key=lambda n: (n not in useful, checked.get(n, 0)))             # known sources first, then those that were not read for the longest time
         batch, repos, shown = names[:MAX_REPOS], [], 0; progress("Step 3 of 4: %d repositories found, reading %d of them" % (len(names), len(batch)))
         with concurrent.futures.ThreadPoolExecutor(12) as pool:
-            for i, job in enumerate(concurrent.futures.as_completed([pool.submit(guarded, n, known.files) for n in batch]), 1):
+            for i, job in enumerate(concurrent.futures.as_completed([pool.submit(guarded, n, known.files, found.get(n)) for n in batch]), 1):
                 if job.result(): repos.append(job.result())
                 if i * 20 // len(batch) > shown: shown = i * 20 // len(batch); progress("Step 3 of 4: %d %%, %d of %d repositories read, %d Sigma rules found" % (shown * 5, i, len(batch), sum(len(r["rules"]) for r in repos)))
         for n in batch: checked[n] = now
         progress("Step 4 of 4: filtering and converting %d rules" % sum(len(r["rules"]) for r in repos)); ready, waiting, out, licenses = sift(repos, known, seen, now); write(ready, waiting, out, licenses, len(repos), os.path.join(HERE, "public"))
-    new = dict(published=len(ready), waiting=len(waiting), sources=sorted({r["repo"] for r in ready + waiting})[:200], seen=seen, checked={k: v for k, v in checked.items() if now - v < 120 * 86400})
+    levels = collections.Counter(r["level"] for r in ready)
+    new = dict(published=len(ready), waiting=len(waiting), collections=len(repos), read=sum(len(r["rules"]) for r in repos), levels={k: levels[k] for k in ("critical", "high")}, sources=sorted({r["repo"] for r in ready + waiting})[:600], seen=seen, checked={k: v for k, v in checked.items() if now - v < 120 * 86400})
     sigma_rules.write_text(path, json.dumps(new, indent=0, sort_keys=True) + "\n")
     progress("Done: %d collections with rules, %d rules in the download, %d waiting. Left out:" % (len(repos), len(ready), len(waiting))); [print("  %5d  %s" % (n, g)) for g, n in out.most_common()]
 
 
-def guarded(name, files):
-    try: return read_repo(name, files)
+def guarded(name, files, info=None):
+    try: return read_repo(name, files, info)
     except Exception as e: print("A repository could not be read:", type(e).__name__)      # content of a stranger must never stop the run
 
 

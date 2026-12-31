@@ -36,6 +36,7 @@ EVENTS = {
         _start(U + "AppData\\Local\\Programs\\Python\\Python314\\python.exe", "python.exe script.py", CMD), _start(PF + "Git\\cmd\\git.exe", "git.exe clone https://github.com/example/example.git", CMD),
         _start(S32 + "wscript.exe", '"wscript.exe" "C:\\Program Files\\App\\start.vbs"', EXPLORER), _start(S32 + "CompatTelRunner.exe", S32 + "compattelrunner.exe -m:aeinv.dll -f:UpdateSoftwareInventoryW invsvc", SVC),
         _start(PF86 + "Steam\\steam.exe", '"steam.exe" -silent', EXPLORER), _start(S32 + "consent.exe", "consent.exe 1234 300 0000012345", SVC), _start(S32 + "certutil.exe", "certutil.exe -hashfile setup.exe SHA256", CMD),
+        _start(U + "AppData\\Local\\Temp\\app\\setup.exe", "setup.exe -Path C:\\App --port 8080", U + "Downloads\\setup.exe"), _start(S32 + "net.exe", "net stop AppService", CMD),
         _start(S32 + "ipconfig.exe", "ipconfig /all", CMD), _start(S32 + "PING.EXE", "ping -n 3 127.0.0.1", CMD), _start(S32 + "whoami.exe", "whoami", CMD), _start(S32 + "systeminfo.exe", "systeminfo", CMD)],
     "network_connection": [
         dict({"process.executable": p, "destination.ip": ip, "destination.port": port, "source.ip": "192.168.1.20", "source.port": 51234, "network.transport": "tcp", "network.direction": "egress", "process.pid": 4711}, **({"destination.domain": h} if h else {}))
@@ -82,6 +83,8 @@ EVENTS = {
     "file_delete": [{"process.executable": p, "file.path": f, "process.pid": 4711} for p, f in ((EXPLORER, U + "Downloads\\setup.exe"), (U + "Downloads\\setup.exe", U + "AppData\\Local\\Temp\\nsa1234.tmp\\System.dll"), (PS, U + "AppData\\Local\\Temp\\__PSScriptPolicyTest_abcd1234.xyz.ps1"), (CMD, "C:\\Tools\\old.log"))],
     "process_termination": [{"process.executable": p, "process.pid": 4711} for p in (PS, CMD, S32 + "conhost.exe", PF + "Windows Defender\\MsMpEng.exe", PF + "App\\App.exe")],
 }
+# many programs start others with two spaces after the name; a rule that looks for a space and a special character would match all of them
+EVENTS["process_creation"] += [dict(e, **{"process.command_line": e["process.command_line"].replace(" ", "  ")}) for e in EVENTS["process_creation"] if " " in e["process.command_line"]]
 SAME = {"registry_event": "registry_set", "registry_add": "registry_set", "file_executable_detected": "file_event", "file_change": "file_event"}
 
 

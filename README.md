@@ -1,4 +1,4 @@
-<p align="center"><img src="assets/overview.svg" alt="Sigma rules for Wazuh 5: how many rules are checked, converted and left out" width="100%"></p>
+<p align="center"><img src="assets/overview.svg" alt="Sigma rules for Wazuh 5: how many rules come from SigmaHQ, LOLDrivers and the community, and how many are left out" width="100%"></p>
 
 **[Download the Sigma rules for Wazuh 5](https://github.com/juergen2025sys/Rule-Converter/releases/download/sigma-rules/sigma-rules-wazuh5.zip)** (free, no account needed). The [release page](https://github.com/juergen2025sys/Rule-Converter/releases/tag/sigma-rules) lists why some rules are missing.
 
@@ -27,7 +27,7 @@ Each converted rule keeps its author, its license and the link to the original.
 
 ## Community rules
 
-There is a second, separate download: **[Community rules for Wazuh 5](https://github.com/juergen2025sys/Rule-Converter/releases/tag/community-rules)**. Once a week the converter searches GitHub for Sigma rules for Windows that SigmaHQ does not have, and puts them through its own filter:
+There is a second, separate download: **[Community rules for Wazuh 5](https://github.com/juergen2025sys/Rule-Converter/releases/tag/community-rules)**. Once a day the converter searches GitHub for Sigma rules for Windows that SigmaHQ does not have, and puts them through its own filter:
 
 - only level high and critical, and only for normal Windows computers, not for company servers
 - no copies, and no rules that detect the same thing as a SigmaHQ rule
@@ -38,6 +38,7 @@ There is a second, separate download: **[Community rules for Wazuh 5](https://gi
 Nobody has reviewed these rules by hand. Only use them for alerts, never for automatic blocking.
 
 <sub>The rules belong to their authors. Author, source and license are in each rule, the license texts are in the zip.</sub>
+
 ## Good to know
 
 - The LOLDrivers rules detect vulnerable and malicious drivers by their SHA256 hash. Sysmon has to record SHA256. Some of these drivers also belong to normal programs, for example hardware tools.
