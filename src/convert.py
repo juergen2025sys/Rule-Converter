@@ -12,6 +12,8 @@ import loldrivers  # noqa: E402
 import sigma_rules  # noqa: E402
 import overview_image  # noqa: E402
 
+sigma_rules.MORE_FIELDS = True
+
 
 def latest_commit(repo):
     """Current commit of a repository, without downloading it"""

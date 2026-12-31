@@ -4,7 +4,7 @@
 All rules for Windows and Linux are read. The field names follow the decoders that ship with Wazuh 5.0.
 A rule that cannot be converted exactly is left out and counted with the reason.
 """
-import base64, csv, io, json, os, re, shutil, urllib.request, uuid, zipfile
+import base64, collections, csv, io, json, os, re, shutil, urllib.request, uuid, zipfile
 
 SOURCE = "https://codeload.github.com/SigmaHQ/sigma/zip/"; MB = 1 << 20
 
@@ -42,6 +42,19 @@ SERVICE = {      # service: (dataset, fields)
     "windefend": ("defender", {}), "bits-client": ("bits-client", {}), "taskscheduler": ("microsoft-windows-taskscheduler/operational", {}), "firewall-as": ("windows-firewall", {}), "sysmon": ("sysmon", {}),
 }
 LINUX = {"Image": "process.executable", "CommandLine": "process.command_line", "CurrentDirectory": "process.working_directory"}
+# Some values do not have a field of their own, Wazuh 5 writes them into the text of another one, for example "IntegrityLevel=High LogonId=0x3e7 ...".
+# text: how the value is written there, {} stands for the value. names: names Wazuh uses instead of the value. codes: event IDs that have it, None for all.
+Inside = collections.namedtuple("Inside", "field text names codes")
+LOGON_TYPE = {"2": "Interactive", "3": "Network", "4": "Batch", "5": "Service", "7": "Unlock", "8": "NetworkCleartext", "9": "NewCredentials", "10": "RemoteInteractive", "11": "CachedInteractive", "12": "CachedRemoteInteractive", "13": "CachedUnlock"}
+SOURCES = "Provider_Name"                # the source of an event in the system log is not kept; these event IDs belong to one source only
+SYSTEM_SOURCE = {"Service Control Manager": {"7000", "7009", "7023", "7034", "7036", "7040", "7045"}}
+MORE_FIELDS = False                      # convert.py switches this on. The community rules do not use it.
+MORE = {      # (dataset, event ID or None): fields
+    ("sysmon", "1"): {"IntegrityLevel": Inside("event.reason", "IntegrityLevel={}", None, None), "LogonId": Inside("event.reason", "* LogonId={}", None, None)},
+    ("sysmon", "15"): {"Contents": "event.reason", "Hash": "event.hash"},
+    ("security", None): {"ObjectName": ("file.path", "registry.path"), "LogonType": Inside("event.reason", "{}", LOGON_TYPE, {"4624"}), "AccessMask": Inside("event.reason", "*AccessMask={}", None, {"4661", "4662", "4663"})},
+    ("windows-firewall", None): {"ModifyingApplication": "process.executable"},
+}
 NUMERIC = {"destination.port", "source.port", "process.pid"}; IP = {"destination.ip", "source.ip"}
 
 
@@ -250,6 +263,7 @@ class Converter:
     def __init__(self, fields, hashes, by_event_id=False, codes=()):
         self.fields, self.hashes, self.by_event_id, self.seen, self.missing = fields, hashes, by_event_id, set(), set()
         self.codes = [c for c in codes or () if c.isdigit()]                         # event IDs of the category
+        self.here, self.open = None, []                                             # event IDs of the current block; fields that only some event IDs have
 
     def item(self, key, value, negated):
         field, *mod = key.split("|"); values = value if isinstance(value, list) else [value]; every = "all" in mod; mod = [m for m in mod if m not in ("all", "any")]
@@ -264,6 +278,10 @@ class Converter:
         if field.lower() in ("hashes", "imphash", "md5", "sha1", "sha256") and self.hashes: return self.hash_item(field, mod, values)
         if field == "User" and mod == ["contains"] and set(map(str, values)) <= {"AUTHORI", "AUTORI"}: target = "user.domain"
         else: target = self.fields.get(field)
+        if isinstance(target, Inside): target = self.inside(target, mod, values)
+        elif field == SOURCES and target: target = self.source(target, mod, values, negated)
+        if isinstance(target, tuple) and target and target[0] in ("sel", "or", "true"): return target
+        if isinstance(target, tuple) and target: return any_of([(all_of if every else any_of)([self.value(x, mod, v) for v in values]) for x in target])
         if not target:
             self.missing.add(field)
             if negated: raise NotConvertible(NO_FIELD)
@@ -275,6 +293,22 @@ class Converter:
             if t[0] == "sel" and len(t[1]) == 1: k, v = next(iter(t[1].items())); same.setdefault(k, []).extend(v if isinstance(v, list) else [v])
             else: rest.append(t)
         return any_of([("sel", {k: list(dict.fromkeys(v)) if len(set(v)) > 1 else v[0]}) for k, v in same.items()] + rest)
+
+    def only_for(self, codes):
+        """Does this event have the field? If the block does not name its event ID, all event IDs of the rule are checked at the end."""
+        if self.here is None: self.open.append(codes); return True
+        return self.here <= codes
+
+    def inside(self, target, mod, values):
+        """Whole value inside the text of another field, or None if the rule looks for a part of it"""
+        if mod or not all(isinstance(v, (str, int)) and not isinstance(v, bool) and re.fullmatch(r"[\w-]+", str(v)) for v in values): return None
+        if target.names and not all(str(v) in target.names for v in values) or target.codes and not self.only_for(target.codes): return None
+        found = [text_pattern(target.text.replace("{}", target.names[str(v)] if target.names else str(v))) + "([^!-~].*)?" for v in values]
+        return self.finish(target.field, found)
+
+    def source(self, known, mod, values, negated):
+        """The source of the event: nothing to check if the event ID already belongs to it"""
+        return TRUE if not mod and not negated and len(values) == 1 and values[0] in known and self.only_for(known[values[0]]) else None
 
     def hash_item(self, field, mod, values):
         out = {}
@@ -327,7 +361,9 @@ class Converter:
         return ("sel", {target + "|re": pattern if len(pattern) > 1 else pattern[0]})
 
     def block(self, b, negated):
-        if isinstance(b, dict): return all_of([self.item(k, v, negated) for k, v in b.items()])
+        if isinstance(b, dict):
+            v = b.get("EventID"); self.here = None if v is None else {str(x) for x in (v if isinstance(v, list) else [v])}
+            return all_of([self.item(k, v, negated) for k, v in b.items()])
         if isinstance(b, list) and b and all(isinstance(x, dict) for x in b): return any_of([self.block(x, negated) for x in b])
         raise NotConvertible("Searches the whole event instead of a field")
 
@@ -413,6 +449,7 @@ def map_source(y):
         raise NotConvertible("Log source does not reach Wazuh 5 in a usable form")
     if k in SYSMON and not d: c, f, s = SYSMON[k]; return "windows", "sysmon", c, f, s
     if (k or "").startswith("ps_") or (d or "").startswith("powershell"): raise NotConvertible("Searches PowerShell script text, which Wazuh 5 only matches word by word")
+    if MORE_FIELDS and d == "system" and not k: return "windows", "system", None, {"ImagePath": "process.executable", "ServiceName": "service.name", SOURCES: SYSTEM_SOURCE}, {}
     if d in SERVICE and not k: a, f = SERVICE[d]; return "windows", a, None, f, {}
     raise NotConvertible("Log source does not reach Wazuh 5 in a usable form")
 
@@ -424,7 +461,10 @@ def iso_date(x):
 def convert(path, y, link=None, license_text="Detection Rule License 1.1: https://github.com/SigmaHQ/Detection-Rule-License"):
     """-> dict(id, title, level, kind, codes, rule) or NotConvertible"""
     from rmig.translate import sigma as S
-    integration, dataset, codes, fields, hashes = map_source(y); w = Converter(fields, hashes, codes is None, codes)
+    integration, dataset, codes, fields, hashes = map_source(y)
+    more = MORE.get((dataset, codes[0] if codes and len(codes) == 1 else None)) if MORE_FIELDS else None
+    if more: fields = dict(fields, **more)
+    w = Converter(fields, hashes, codes is None, codes)
     n = w.parse_condition(y["detection"])
     if n == FALSE: raise NotConvertible(NO_FIELD)
     if n == TRUE: raise NotConvertible("Condition would always match")
@@ -433,6 +473,7 @@ def convert(path, y, link=None, license_text="Detection Rule License 1.1: https:
     if codes is None:
         if not w.seen: raise NotConvertible("No event ID")
         codes = sorted(w.seen)
+        if not all(w.seen <= x for x in w.open): raise NotConvertible(NO_FIELD)
     else: c = [x.split()[0] for x in codes]; fixed["event.code"] = c if len(c) > 1 else c[0]
     n = ("and", [("sel", fixed), n])
     detection = S.render(n)
