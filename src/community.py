@@ -4,7 +4,7 @@
 Writes public/community-rules-wazuh5.zip, public/community-notes.md and data/community.json. Everything read here was written by strangers:
 it is only parsed, never executed, and every text is cleaned before it is written anywhere.
 """
-import collections, concurrent.futures, csv, datetime, hashlib, http.client, io, json, math, os, re, sys, tempfile, threading, time, unicodedata
+import calendar, collections, concurrent.futures, csv, datetime, hashlib, http.client, io, json, math, os, re, sys, tempfile, threading, time, unicodedata
 import urllib.error, urllib.parse, urllib.request, uuid, zipfile
 
 sys.dont_write_bytecode = True
@@ -15,7 +15,7 @@ import sigma_rules  # noqa: E402
 
 API, RAW, START = "https://api.github.com", "https://raw.githubusercontent.com", time.time()
 MAX_SECONDS, MAX_REPOS, MAX_FILES, MAX_BYTES = 840, 300, 300, 200000       # per run, per run, per repository, per file
-WAIT_DAYS = 6.5            # a rule has to stay unchanged from one weekly run to the next
+WAIT_DAYS = 6.5            # a rule has to be unchanged for a week. GitHub's own time of the last push to its collection counts too.
 KEEP_DAYS = 45             # how long a rule that disappeared is remembered
 NAME = "community-rules-wazuh5"
 SINCE = (datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(days=150)).strftime("%Y-%m-%d")
@@ -204,7 +204,7 @@ def read_repo(name, known_files):
         if len(docs) == 1 and is_rule(docs[0]): rules.append((p, docs[0]))
     if not rules: return None
     lic = info.get("license") if isinstance(info.get("license"), dict) else {}
-    return dict(name=name, branch=branch, created=str(info.get("created_at"))[:10], license=str(lic.get("spdx_id") or ""), stars=int(info.get("stargazers_count") or 0), rules=rules)
+    return dict(name=name, branch=branch, pushed=calendar.timegm(time.strptime(str(info["pushed_at"]), "%Y-%m-%dT%H:%M:%SZ")), created=str(info.get("created_at"))[:10], license=str(lic.get("spdx_id") or ""), stars=int(info.get("stargazers_count") or 0), rules=rules)
 
 
 def license_of(repo):
@@ -289,7 +289,7 @@ def sift(repos, known, seen, now):
             if reason: out[reason] += 1; continue
             known.add(y); mark = fingerprint(y); old = seen.get(r["id"])
             if not old or old[1] != mark: old = [now, mark, now]
-            seen[r["id"]] = [old[0], mark, now]; licenses[repo["name"]] = terms
+            seen[r["id"]] = old = [min(old[0], repo["pushed"]), mark, now]; licenses[repo["name"]] = terms
             (ready if now - old[0] >= WAIT_DAYS * 86400 else waiting).append(r)
     for k in [k for k, v in seen.items() if now - v[2] > KEEP_DAYS * 86400]: del seen[k]
     return ready, waiting, out, licenses
@@ -332,7 +332,7 @@ def write(ready, waiting, out, licenses, checked, target):
             "| %s | %s<br><sub>[%s](%s), %s</sub> |\n" % (r["level"], md(r["title"]), md(r["repo"]), r["rule"]["references"][0].replace("(", "%28").replace(")", "%29"), md(r["license"])) for r in l[:150])
         return t + ("\n%d more are not shown here.\n" % (len(l) - 150) if len(l) > 150 else "")
     text = "A collection of Sigma rules for Windows, put together, filtered and converted for Wazuh 5 by the Rule-Converter once a week. **The rules come from smaller GitHub collections, not from SigmaHQ, and nobody has reviewed them by hand.** Only use them for alerts and never connect them to automatic blocking without testing.\n\n"
-    text += "%d rules are in the download, %d are waiting. A rule is only added if it has not changed since the last weekly run.\n\n" % (len(ready), len(waiting))
+    text += "%d rules are in the download, %d are waiting. A rule is only added if it has not changed for a week.\n\n" % (len(ready), len(waiting))
     if ready: text += "## In the download\n\n" + rows(ready) + "\n"
     if waiting: text += "## Waiting\n\n" + rows(waiting) + "\n"
     text += "## Filter\n\n%d collections with Sigma rules were read in the last run. Left out:\n\n| Reason | Rules |\n|---|---|\n" % checked + "".join("| %s | %d |\n" % (md(g), n) for g, n in out.most_common())
