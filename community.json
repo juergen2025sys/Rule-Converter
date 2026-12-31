@@ -1,0 +1,1369 @@
+{
+"checked": {
+"0x0SegFault/farero-detect": 1798709136,
+"0xAllow/Dirty-Frag-hunting": 1798709136,
+"0xNura/EvtxHunter": 1798709136,
+"0xSlayer/CyberSec-KB": 1798709136,
+"0xsabry/ThreatScopeX": 1798709136,
+"1MEshh/Talon": 1798709136,
+"2workly/ioc-reports": 1798709136,
+"4161726f6e/mirage": 1798709136,
+"AHMAD9ALKASAB/TraceMind": 1798709136,
+"AI-SIEM-logs-analyzer/ai-siem-logs-analyzer": 1798709136,
+"AfissDia/RedTeam-operation-gryphon": 1798709136,
+"Agent-Threat-Rule/agent-threat-rules": 1798709136,
+"AhmedAlAbdullah0/shopflow-api-purple-lab": 1798709136,
+"AltaySec/bythedocs": 1798709136,
+"AltaySec/tr-windows-tespit": 1798709136,
+"Ameya343/AI-Log-Analyzer": 1798709136,
+"AngelRolandoDelgado/threat-intel-malvertising-analysis": 1798709136,
+"Ashin-06/soc-copilot": 1798709136,
+"AsterSecurity/agentic-intrusion-hunts": 1798709136,
+"BackendCat/sigma-hits": 1798709136,
+"Bhavishraavi/SentinelEval-SIEM": 1798709136,
+"Bhavishraavi/detection-as-code-bench": 1798709136,
+"Bhavishraavi/persistence-autoruns-forensics": 1798709136,
+"Bhavishraavi/ransomware-entropy-tripwire": 1798709136,
+"Bouliw/vigie": 1798709136,
+"CS-Abuhelal/sentinel": 1798709136,
+"CS-Abuhelal/tracer": 1798709136,
+"CdxDebian/Linux-Bastion": 1798709136,
+"ChanduKomme/Detection-Engineering-SOC-Lab": 1798709136,
+"Cosmos0560/soc-home-lab": 1798709136,
+"Cosmos0560/web-security-lab": 1798709136,
+"CrimsonZ01/backfire": 1798709136,
+"Cyber-Threat-Hunting-Playground/ConvertSigmaRepo2SentinelOnePQ": 1798709136,
+"CyberThreatNet/hunt-lab": 1798709136,
+"Cybereason-Public/owLSM": 1798709136,
+"DAV0H/sigma-ssh-rules": 1798709136,
+"Darknode-Official/darknode-citadel": 1798709136,
+"Dubwaay/detection-as-code": 1798709136,
+"ER723/detection-as-code": 1798709136,
+"Eizi0/Threat-Hunting": 1798709136,
+"ElidioColonnaPXL/DetectionFoundry": 1798709136,
+"Forrest-Jones/mambashield": 1798709136,
+"FrankG65/K9": 1798709136,
+"Hatchepsoute/sigma-rules": 1798709136,
+"HeyImCA/threat-hunting": 1798709136,
+"Himanshu2800/GCP-Cloud-SIEM-Threat-Detection-Pipeline": 1798709136,
+"Ildosoft/detection-engineering-lab": 1798709136,
+"IsaacSs-Ss/soc-detection-lab-wazuh": 1798709136,
+"JMousqueton/sigmaLens": 1798709136,
+"John-Hanna-2005/home-soc-lab": 1798709136,
+"Johndenisnyagah/tripline": 1798709136,
+"KDN-07/sodamusic-sparkrat-analysis": 1798709136,
+"Kahshe-io/kahshe": 1798709136,
+"Keri0s/eldreda-soc-detection-soar": 1798709136,
+"Kraton17/ad-attack-to-detection": 1798709136,
+"KrishnenduOfficial/triagelens": 1798709136,
+"KyleSeen/ransomware-precursor-sigma": 1798709136,
+"LasCC/DFIRHub": 1798709136,
+"LyVuDue/SentinelLog": 1798709136,
+"Mangesh-Bhattacharya/Purple-Team-Automation-Framework": 1798709136,
+"Mannan55/soc-detection-lab": 1798709136,
+"Mashu243/SOC-Lab-Elastic-Sigma-Detection": 1798709136,
+"MatiasNova/03-Sigma-Detection-Rules": 1798709136,
+"Maysalk/desertshade-malware-analysis": 1798709136,
+"Medina-Telemetry-Systems/detections-public": 1798709136,
+"Mohammad-Amjadi-pentest2/detection-as-code-pipeline": 1798709136,
+"Mohammad-Amjadi-pentest2/sigma-siem-rules": 1798709136,
+"Mtolson415/argus-aws": 1798709136,
+"Mur11th1/banking_SOC-SIEM_Detection_Engineering_Lab": 1798709136,
+"Muziwakhe-sudo/tpt-navis-cyber-defense": 1798709136,
+"Mvrcoz/detection-dojo": 1798709136,
+"NRGLine4Sec/sagan2sigma": 1798709136,
+"Nebulock-Inc/macos-coresigma": 1798709136,
+"NexusSecurityAdvisors/shadow-ai-detection-pack": 1798709136,
+"NullAITech/yara-sigma-forge": 1798709136,
+"Nyanites/tidewatch": 1798709136,
+"Oxigen76/quiet-dashboard-lab": 1798709136,
+"PampariNandini/CyberionThreatShield": 1798709136,
+"PedroAHB/lab-deteccao-siem": 1798709136,
+"Protector47/cloud-detection-engineering-reference": 1798709136,
+"Pzycokid/attack-detection-lab": 1798709136,
+"R0Liii/144ThreatHunter-Queries": 1798709136,
+"Radha1008/chain-reaction": 1798709136,
+"Rakshit-Jadon/operation-darkleaf": 1798709136,
+"Ratan-patel/agent-starter": 1798709136,
+"RealGobz/Triagent": 1798709136,
+"Rohan-1854/safeowl": 1798709136,
+"Rohit30Confluence/ndap": 1798709136,
+"Ruben-PO/simulacro": 1798709136,
+"Rugved-24/Cyberion-ThreatShield": 1798709136,
+"S0UGATA/security-kg": 1798709136,
+"Sabra-sys/ransomware-dfir-threat-detection-lab": 1798709136,
+"SebastienXia/sigma-detection-labs": 1798709136,
+"Seif-Abdelhamid/nextjs-middleware-bypass-lab": 1798709136,
+"Seif-Abdelhamid/sigma-regression-harness": 1798709136,
+"SizovAnton/totenkahn": 1798709136,
+"Souhaieb-Marzouk/attack-knowledge-platform": 1798709136,
+"TUMOhm/tum-cybermesh": 1798709136,
+"TatiShayo/ai-siem": 1798709136,
+"TeamStarWolf/ATTACK-Navi": 1798709136,
+"TechieEngineer/ClickFix-Malware-Triage-and-Detection": 1798709136,
+"Tenbite/sigma2kql": 1798709136,
+"Terminalkid09/aegis-ecosystem": 1798709136,
+"TexAlphaWolf/sec-detection-as-code": 1798709136,
+"Thavrith-99/KH-ThreatIntel": 1798709136,
+"The-Privacy-Commons-Institute/chrome-mal-ids": 1798709136,
+"Var5h1l/HuntDeck": 1798709136,
+"Vishnu-K-Menon/sentinel-triage": 1798709136,
+"WRG-11/wrg-sigma-rules": 1798709136,
+"Wilhelm-here/soc-lab-junior": 1798709136,
+"acseguin21/ai-data-exfil-detection": 1798709136,
+"acseguin21/peak-to-sigma": 1798709136,
+"adelic-ai/omega": 1798709136,
+"advens/libsigma": 1798709136,
+"aguztynbassi/Cybersecurity-Use-Cases-Playbooks": 1798709136,
+"ahmed369refaat/Malware-Analysis": 1798709136,
+"ajit028/active-directory-hardening-lab": 1798709136,
+"akatetron/signal-over-noise": 1798709136,
+"albab-42/sigmaforge": 1798709136,
+"alexqzm/cicd-sigma-rules": 1798709136,
+"alexqzm/scii-telemetry": 1798709136,
+"and910805/mini-edr": 1798709136,
+"andrewgoldsteinnj-code/ai-soc-detection-lab": 1798709136,
+"andrewgoldsteinnj-code/shadow-ai-discovery": 1798709136,
+"aniknohan/soc-l2-incident-response-lab": 1798709136,
+"anshug/artex-defense-hub": 1798709136,
+"anshulsharmaofficial001/purpleops-siem-lab": 1798709136,
+"aparnaa19/cve-to-chaos": 1798709136,
+"aparnaa19/sigma-cheatsheet": 1798709136,
+"aphan37/Enterprise-Detection-Engineering": 1798709136,
+"aradhyacp/SecFlow": 1798709136,
+"arelove/goliath-siem": 1798709136,
+"arudmaestro/mitre-attack-detection-rules": 1798709136,
+"azimkhanrazdva/sigma-holes": 1798709136,
+"azimkhanrazdva/sigma-overlap": 1798709136,
+"azimkhanrazdva/sigma-review": 1798709136,
+"azimkhanrazdva/sigma-shift": 1798709136,
+"bac1234556/SOC-Home-Lab": 1798709136,
+"bhanuteja05/sentinelx-soc": 1798709136,
+"bizidwassim-design/soc-detection-playbooks": 1798709136,
+"blitzcrieg1/spoor": 1798709136,
+"boughaniLabo/soc-analyst-lab": 1798709136,
+"brkozer/sigma2sql": 1798709136,
+"cagdaskarabag/su_navigator": 1798709136,
+"cassem96-arch/soc-lab-detection-and-incident-response": 1798709136,
+"citrix/pySigma-backend-cei": 1798709136,
+"clicksiem/sigma_rules": 1798709136,
+"coderx0319/sigma-detection-lab": 1798709136,
+"codewithmuh/hack-and-detect": 1798709136,
+"damarant/DMN-Sentinel": 1798709136,
+"deepdivesecurity/detections-as-code": 1798709136,
+"derekxmartin/AkesoSIEM": 1798709136,
+"dfirtnt/Huntable-CTI-Studio": 1798709136,
+"dipsh0v/detection-gate": 1798709136,
+"donxud/NoisyTCP-Blue-Team-Playbook": 1798709136,
+"edwardtay/soc-shift": 1798709136,
+"ephrem321/purple-pulse": 1798709136,
+"eriksalihu/soc-playbooks": 1798709136,
+"faizi-cybsec/LogSentinel": 1798709136,
+"feromirdanton-ui/Operation-CloudFix-ClickFix-Malware": 1798709136,
+"fieldscybersecurity/fieldscybersecurity": 1798709136,
+"foxforensics/fox": 1798709136,
+"fsantos094tmc/posgrabber-detections": 1798709136,
+"garag0l/sigma-rule-writer": 1798709136,
+"garmoths/yamori": 1798709136,
+"gemesa/threat-detection-rules": 1798709136,
+"geraldman/straxiom": 1798709136,
+"ghouseali/Sigma-Detection-Engineering-Lab": 1798709136,
+"giorgipirveli/ai-defence-kit": 1798709136,
+"gonzalodiascenzi/sigma-detection-lab": 1798709136,
+"gurvinny/security-analyst-portfolio": 1798709136,
+"hanzalasqb/shieldmind-ai": 1798709136,
+"harryjosefw/ai-detection-rules": 1798709136,
+"harshhhhh10/Phishing-Investigation-625K-Invoice-Fraud-IR-Report": 1798709136,
+"hemanth1383/siem-detection-as-code": 1798709136,
+"hermanauto/SigmaFin": 1798709136,
+"hsan001/sovereign-triage-ai": 1798709136,
+"hyperi-io/dfe-engine": 1798709136,
+"ikow/java4shell-poc": 1798709136,
+"ikow/nemesiis-poc": 1798709136,
+"ikow/nginx2root-poc": 1798709136,
+"isscp23/aegis-siem": 1798709136,
+"ivanimmanuel-dev/PackClient": 1798709136,
+"jhondados/banking-cybersecurity-soc-ai": 1798709136,
+"jiwoochris/artex-global": 1798709136,
+"jmeikle07/SentinelForge": 1798709136,
+"joshuagodwin7929/Detection-Engineering": 1798709136,
+"joshuagodwin7929/Network-Intrusion-Analysis-Natureforce": 1798709136,
+"k1dory/argus": 1798709136,
+"kartavyaojha/netrashield-soc": 1798709136,
+"karuppan-sec/pidboss": 1798709136,
+"kencherian/cve-labs": 1798709136,
+"komjen-hub/wazuh-v5-k8s-lab": 1798709136,
+"koushikchowdary6/sigmaforge": 1798709136,
+"kozlm/network-traffic-analysis": 1798709136,
+"kraloveckey/waldo": 1798709136,
+"kushalmistry/upnp-deco-exposure-lab": 1798709136,
+"logtide-dev/sigma-engine": 1798709136,
+"logtriage-cyber/logtriage-detection-rules": 1798709136,
+"maapol/hunting-rules-repository": 1798709136,
+"magda-uk/soc-analyst-showcase": 1798709136,
+"magnoormeno-dot/netcafe-security-lab": 1798709136,
+"mahumadad/php2shell-analysis": 1798709136,
+"malapeiro/llm-defensive-disclosures": 1798709136,
+"manishrawat21/manishrawat21": 1798709136,
+"martonbence/Detection-Engineering": 1798709136,
+"maulanawirawan/secai": 1798709136,
+"maya-thorne/cmd-ast-deobfuscator": 1798709136,
+"mbart75/detection-factory": 1798709136,
+"mido200566/sigma-ci": 1798709136,
+"mizanurhtx/The-Missing-Alert": 1798709136,
+"mjha-arya/DOC-foundry": 1798709136,
+"mmesenasco/seetact": 1798709136,
+"mntoyg/secArchOS": 1798709136,
+"mohaldarjuboraj-debug/detection-rules": 1798709136,
+"muchdogesec/siemrules": 1798709136,
+"muchdogesec/sigmahq2siemrules": 1798709136,
+"muchdogesec/txt2detection": 1798709136,
+"muhammadrauf786/AI-Malware-Behavior-Classifier": 1798709136,
+"mvahora2023/mini-soc-lab": 1798709136,
+"nafeesnazzim/cyber-security-labs": 1798709136,
+"navxxnnn/home-soc-detection-lab": 1798709136,
+"nemesiis-cve/nemesiis-cve-2026-142748-Patch": 1798709136,
+"niconavares/Analisis-de-Malware": 1798709136,
+"niconavares/DFIR": 1798709136,
+"niconavares/Pentesting": 1798709136,
+"niconavares/tpot-honeypot-analysis": 1798709136,
+"nilay-dave/detection-coverage-audit": 1798709136,
+"nilay-dave/detection-rule-gate": 1798709136,
+"ntmingis/sentinelai": 1798709136,
+"nuanu-ai/immunity-core": 1798709136,
+"olastica/gcc-professional-services-cti": 1798709136,
+"olokotoh/olaitan": 1798709136,
+"opandey1/alertmind": 1798709136,
+"panguard-ai/panguard-ai": 1798709136,
+"parvbajaj10/ai-threat-detections": 1798709136,
+"pratsssssss/SIEM": 1798709136,
+"rahuljoshua77/tameng": 1798709136,
+"rajul97/ThreatIQ": 1798709136,
+"ralegionc/siem-detection-lab": 1798709136,
+"ralfuhed/SecuLogAI": 1798709136,
+"ramaswaa/sigmaseal": 1798709136,
+"rangarajusaivivek/Unknown-Not-Absent": 1798709136,
+"redwan-cse/cybersecurity-research": 1798709136,
+"remmapai/remmap-sigma-rules": 1798709136,
+"root06-rr/purple-team-detection-engineering-pyramid-of-pain": 1798709136,
+"rumaiiis/ai-agent-detection-pack": 1798709136,
+"rumaiiis/detection-as-code": 1798709136,
+"rumaiiis/evtx-triage": 1798709136,
+"rumaiiis/sigma-rule-generator": 1798709136,
+"ruxchipher/attack-coverage-map": 1798709136,
+"sammyboy7800/ot-ics-detection-lab": 1798709136,
+"sandeepmothukuri/Evidence-Driven-SOC-Platform": 1798709136,
+"sandeepmothukuri/sentinel-detection-engine": 1798709136,
+"sanjanaarathore/TraceVault": 1798709136,
+"sapnavmewundi/REFEREE": 1798709136,
+"sarkartanmay684/Detection-as-a-Code": 1798709136,
+"secwexen/security-playbooks": 1798709136,
+"selap-official/sels": 1798709136,
+"shakthihs07-shs/ai-ids-iso27001": 1798709136,
+"shibin07s/phishing-analyzer-de": 1798709136,
+"silentsift/silentsift": 1798709136,
+"sissco-bit/windows-threat-detection-pack": 1798709136,
+"sohankanna/india-threat-tracker": 1798709136,
+"soniyaenparaj/adv-streaming-ids": 1798709136,
+"sriman676/SplitShield-XAI": 1798709136,
+"staatik/fragchain-core": 1798709136,
+"struttonpigeon/php2shell-detection-and-poc": 1798709136,
+"sudharshan1812/minisiem": 1798709136,
+"sumeyrayukseel/Sigma-Rule": 1798709136,
+"sunilgentyala/bait-edr": 1798709136,
+"svyc/RuleForge": 1798709136,
+"swayam5342/stillfires": 1798709136,
+"taha123618/CyberProjects": 1798709136,
+"threat-hunter-eu/sigharvest": 1798709136,
+"threat-hunter-eu/sigharvest-rules": 1798709136,
+"threathunterX/fraud-detection-rules": 1798709136,
+"trueTKactual/nemesiis-mitigation-kit": 1798709136,
+"tsar0705/sentinel-lab": 1798709136,
+"twsnmp/twagentneo": 1798709136,
+"umbrasec-labs/detections": 1798709136,
+"umbrasec-labs/umbra-blue": 1798709136,
+"umbrasec-labs/umbrasec.dev": 1798709136,
+"valenty-dejar/Phishing_Chain_Detection_Lab": 1798709136,
+"vanticosec/nemesiis-hunter": 1798709136,
+"varpulis/varpulis": 1798709136,
+"vertical-hold/wazuh-home-soc-lab": 1798709136,
+"vicuvi1/ruleproof": 1798709136,
+"wagga40/LogsTotal": 1798709136,
+"wagga40/Zircolite": 1798709136,
+"wahidhendrawan/yara-sigma-webui": 1798709136,
+"whispering3/Sentinel-PE": 1798709136,
+"xpert4cyber/lureflint": 1798709136,
+"xpert4cyber/wlmm-windows-logs-monitor": 1798709136,
+"xqtrai/irtex": 1798709136,
+"yagnamodi22/HoneyTrace": 1798709136,
+"yashgulatii/Chakravyuha": 1798709136,
+"yasirhamza/AndroDR": 1798709136,
+"zachwenger/splunk-ad-lab": 1798709136,
+"zanan007/sigma-vs-ml-fileless-malware": 1798709136
+},
+"published": 0,
+"seen": {
+"00ae2924-a714-5613-ae38-ef9dc23282c8": [
+1798709136,
+"d372adebd9a794e3639ef343",
+1798709136
+],
+"026df2c7-ca9b-5406-99f8-e8a5e885b1bf": [
+1798709136,
+"b61e59c689abbd29f87bc3f7",
+1798709136
+],
+"0695b654-ec7d-519b-9e4d-fa41b075ee3c": [
+1798709136,
+"013541b603e586951914deff",
+1798709136
+],
+"06ab82c9-6a6f-5f81-8178-a58c39c00cce": [
+1798709136,
+"a7c78d0ff29c81330115f700",
+1798709136
+],
+"07d84dd2-9c65-556b-bcfd-d3791d4a3bf2": [
+1798709136,
+"9f70bcade8935c8f6ead7fee",
+1798709136
+],
+"09294b50-803a-586e-bb20-99ac2325d646": [
+1798709136,
+"5070ca40dfac7a6e90534088",
+1798709136
+],
+"09910bc6-7ccf-54bf-9297-accccf1eb7e4": [
+1798709136,
+"9b40d5261170762c13f8c31e",
+1798709136
+],
+"0a5b561a-d75d-558f-bff1-93903d63a74e": [
+1798709136,
+"d3405bc293ef2cb343b41b94",
+1798709136
+],
+"0ac13e19-bbd2-51dd-b169-b78b2d31a865": [
+1798709136,
+"837884bda7526a86390ebe7a",
+1798709136
+],
+"0b5ced25-a483-522c-93e4-fcfda20ff6d1": [
+1798709136,
+"338ab4ce64b6a4acc2699b9a",
+1798709136
+],
+"0b75a1e4-fc22-5cb9-b769-3f992d6953e1": [
+1798709136,
+"b756cc6d1f07d05df2c367b9",
+1798709136
+],
+"0e310262-7102-572f-b4d9-662d494d5568": [
+1798709136,
+"4042cfbdc30c14cb61eaf543",
+1798709136
+],
+"133de50f-a0f2-5c0a-ab78-a7a3225f843c": [
+1798709136,
+"708831195113777a445c0052",
+1798709136
+],
+"13503f4e-f46d-59a1-be6d-f275cb25af15": [
+1798709136,
+"84ec0b4428fd2094044ba987",
+1798709136
+],
+"16af947f-2768-567a-af83-73fc1b96537e": [
+1798709136,
+"1ea5054cc4ece3b4f1a3e53e",
+1798709136
+],
+"176796d5-1509-5cd3-af3f-0503c40da140": [
+1798709136,
+"c95b4665777cd7879ce1bdfc",
+1798709136
+],
+"18a7e054-f129-5ab9-b8a4-d40500f1ad85": [
+1798709136,
+"900230ba4c9a8382179c8007",
+1798709136
+],
+"19809d64-99ac-5d73-a40d-c20ce8ad5417": [
+1798709136,
+"2cb8080d5dd0d82e64864ab1",
+1798709136
+],
+"19ceaca6-6137-5b91-a535-b3cc7b3c09cd": [
+1798709136,
+"3cc5499e3a69506135a0ec2a",
+1798709136
+],
+"1a6cfb08-21c0-5396-ae77-b79bc4507c28": [
+1798709136,
+"f4d20013cf0a319907a36b42",
+1798709136
+],
+"1d2707df-d691-5323-89fd-65a469c6a615": [
+1798709136,
+"b213252829e3023c8e22139e",
+1798709136
+],
+"1eed68ee-2c4a-500e-9764-e52c6490cc3e": [
+1798709136,
+"07966fc0ace9bb0c04acc0cd",
+1798709136
+],
+"1fe6df81-5dd2-52eb-9159-8f0ec9843292": [
+1798709136,
+"56873fc1f7303b00394ca866",
+1798709136
+],
+"245637af-6ef0-56e8-a719-d807a40d3ae3": [
+1798709136,
+"1fb5304159df81582033ac3c",
+1798709136
+],
+"24bce138-3a40-5b1d-b8b1-2fb09a854127": [
+1798709136,
+"c4e8b2102ba8d8a46ea0366e",
+1798709136
+],
+"24eb3803-2ba4-52cb-9df1-92e534fd54fa": [
+1798709136,
+"0d73545b6c29c0742f5fb2b9",
+1798709136
+],
+"25876990-abfb-5232-a859-a2651e84c469": [
+1798709136,
+"bce3bd0b96ee9419c0ecd9b7",
+1798709136
+],
+"2700be8c-4ef1-56d5-a43f-d6676d545d4e": [
+1798709136,
+"604497dad14bcb843c0adb17",
+1798709136
+],
+"27ac0366-0c84-5a58-bf7a-34a184e0f411": [
+1798709136,
+"5896609b666e11a98c4c8197",
+1798709136
+],
+"28450b7c-a39a-501a-bafd-002a524d31b0": [
+1798709136,
+"1fd563e50e008beab0ebc9bf",
+1798709136
+],
+"29116a0e-d38e-5f71-9a34-d84b374f73ad": [
+1798709136,
+"59dc7286b5d29657c522e27a",
+1798709136
+],
+"2968eee9-2989-5825-9006-10b7df68dc72": [
+1798709136,
+"f4d00e387c92bfa35ff736de",
+1798709136
+],
+"2dc12795-177f-5721-985d-f70d37d9777b": [
+1798709136,
+"1051a23150b259384e776839",
+1798709136
+],
+"2f0acb15-f10c-5df9-bb54-7e46e50047d6": [
+1798709136,
+"ba6f6af0feec90c5e2967494",
+1798709136
+],
+"32b380dd-cc49-5309-a065-04396f64699d": [
+1798709136,
+"b6188628640a7e12f5a7ece5",
+1798709136
+],
+"35d485c7-1d35-5e47-923c-58e1abefcd03": [
+1798709136,
+"04741df1a5e779ce6e0e5df3",
+1798709136
+],
+"38555fb0-17a6-5d9a-a098-78d30e34bff7": [
+1798709136,
+"94dddab6a980075439d7c1df",
+1798709136
+],
+"3a767e24-a6f4-565a-9fec-3d37ef8c44f4": [
+1798709136,
+"7610935749f59446b8c95bce",
+1798709136
+],
+"3bed26b4-7ff5-569d-9d0e-2bcd12e5f44e": [
+1798709136,
+"bd307723a17ea374a14c19d4",
+1798709136
+],
+"3ceeccfc-a04e-57d2-8eec-cee1843b70c6": [
+1798709136,
+"64255f6fe4ac132e61f3e6dc",
+1798709136
+],
+"3f181a0a-0976-52d8-b9d6-1c65d67a9042": [
+1798709136,
+"eef7fdae1b82b94cb8a6c152",
+1798709136
+],
+"417ea856-c2c4-5d32-ad90-a20a8233f4a8": [
+1798709136,
+"85b3f50e50262fc8e35f3071",
+1798709136
+],
+"436725e5-c11a-5976-b77c-33b05e6a7c5d": [
+1798709136,
+"486419f5cafc44118fab6ecc",
+1798709136
+],
+"43ab209d-f37b-5e3f-95a6-302547035e63": [
+1798709136,
+"eef0b5156d80d2748ec36b76",
+1798709136
+],
+"44b9f1da-ade4-542b-b151-a74285ff6297": [
+1798709136,
+"ce39a4fb74811a69e002e176",
+1798709136
+],
+"46473b46-930d-5193-ae18-56c4560e0067": [
+1798709136,
+"964260453d3fb20b9d2c92f0",
+1798709136
+],
+"46b8def5-822c-516d-8a2d-73b2e9cc211c": [
+1798709136,
+"c27329b9f65f3af2bb337d6b",
+1798709136
+],
+"4a3f5be4-9939-5de7-8d82-f61f1dae7695": [
+1798709136,
+"5d2c2a2fbf8ee75668546f74",
+1798709136
+],
+"4bf17abf-8b09-5726-9f51-9ff03d98f76c": [
+1798709136,
+"eca04071c6f1e5c31f2a552c",
+1798709136
+],
+"4c60712a-20f5-5b7c-9d17-604c95f7a042": [
+1798709136,
+"1fcaef6f9cbecdc514d0622d",
+1798709136
+],
+"53160c7a-20f8-5549-aee8-c72163dceee4": [
+1798709136,
+"54045c3bdc4e265c6c502a19",
+1798709136
+],
+"554e961f-d44a-5997-a6c2-ce0fa4086940": [
+1798709136,
+"f1eca41d9492a19526128783",
+1798709136
+],
+"56e923e4-14ae-5cc9-896b-b3d81948d838": [
+1798709136,
+"d6fb92ae6b4ce827675261ac",
+1798709136
+],
+"57a50575-57c4-532b-82d0-af7d753dbef7": [
+1798709136,
+"304a3f7958ef9f1cb5da4b12",
+1798709136
+],
+"57d507ef-188f-5800-a855-0d3069a2bfb0": [
+1798709136,
+"8db02133ea4f14fb66d72bc8",
+1798709136
+],
+"5a3ea4bf-7480-5345-86a7-afb3eb149c20": [
+1798709136,
+"f9a472356075c6b4bc6e728c",
+1798709136
+],
+"5ef75f97-943c-5d4c-8e32-10df694bf211": [
+1798709136,
+"493c435197e2e254f7b23404",
+1798709136
+],
+"60551b01-4255-5b66-8ddd-378128e29094": [
+1798709136,
+"ce7c2ad9df4fee4fc907b8a5",
+1798709136
+],
+"60983bac-21dc-5ea1-9470-149e604a73d1": [
+1798709136,
+"1c00a077aa6d9d593bff9b7d",
+1798709136
+],
+"61f657ce-1b7d-5a95-b463-b6590a6b3de6": [
+1798709136,
+"a70e6a1ea8569581c28c9b00",
+1798709136
+],
+"623192cc-5961-5b4f-b402-f990a4d02ade": [
+1798709136,
+"7dc58b65aca848f97c5250be",
+1798709136
+],
+"630913f2-12cf-581b-8dd3-866c888e521b": [
+1798709136,
+"38071a5daf979cb396bf12b1",
+1798709136
+],
+"6336a1bf-31a3-58d6-ba0f-619499b23154": [
+1798709136,
+"116309e9bd1859f10ef899ea",
+1798709136
+],
+"63617172-b291-5248-823c-7a4530f942c6": [
+1798709136,
+"fc3167a7331345976ec8ac0f",
+1798709136
+],
+"65e37380-963c-5209-87c2-8e1a35458130": [
+1798709136,
+"8cf393207096e9d36666dda6",
+1798709136
+],
+"670443c4-f63d-5736-bc4f-bfc773fe828c": [
+1798709136,
+"570a7e204a48e7ec8dcac4a9",
+1798709136
+],
+"684c493f-d853-52f0-9ff0-59f15fb401f2": [
+1798709136,
+"843b3fd9220cb153f227be4e",
+1798709136
+],
+"6b178e98-faaf-5b4b-b4f0-23fafbb9d29d": [
+1798709136,
+"2a1462b1b96ac48a0c549ddb",
+1798709136
+],
+"7014ff80-33e0-5e3b-9d7d-56400a2ba21f": [
+1798709136,
+"0e43c294f39a9e6e6e3a6cbd",
+1798709136
+],
+"71b5a67a-9fef-5f73-9aa5-0352c41bcc38": [
+1798709136,
+"b5f935431ff6900f34a03725",
+1798709136
+],
+"73c202a9-8f9f-588f-bf62-8832ba9c5f2b": [
+1798709136,
+"e580e5e6266584e927ca060d",
+1798709136
+],
+"74d14abb-7032-5ace-803f-d96ebd5d240a": [
+1798709136,
+"299773c8c8b8dd98e66bde89",
+1798709136
+],
+"778f605b-3f82-52b1-ad52-33546500c614": [
+1798709136,
+"e4e010b527cf0084aa23f6db",
+1798709136
+],
+"7a19918b-062c-5c7a-9dbd-4c95a78ad819": [
+1798709136,
+"adb0989bb9f140cbcd1ecbc0",
+1798709136
+],
+"7a6cee23-5b01-53eb-9486-d2f536ecf020": [
+1798709136,
+"9f5b9e9ab5600f5bac14dc2d",
+1798709136
+],
+"7b6dd344-b431-569e-a9e3-7ae84083de37": [
+1798709136,
+"ee09d03c88aeda8cb9f3bbd8",
+1798709136
+],
+"7c6a73c5-fd9e-55d3-b1ea-908d3f982761": [
+1798709136,
+"52dffcf20f910cc66a0f1d69",
+1798709136
+],
+"7cea07aa-6a40-5ec2-bb7d-7516c7c22b63": [
+1798709136,
+"331e12d97af80e6058a98a9f",
+1798709136
+],
+"7ea9b6ac-4a4c-57c0-b694-3672c2a76c7b": [
+1798709136,
+"e984c13fa31ee57bbed3c221",
+1798709136
+],
+"7ed56120-2abc-536f-9a71-8bc4b68152d6": [
+1798709136,
+"fbb04448430ec726ffa0d5c6",
+1798709136
+],
+"80931450-c45d-5491-a50a-dddad020b662": [
+1798709136,
+"5a45ad9784916c70e321d8c9",
+1798709136
+],
+"827a885a-55b2-5f1b-8f46-b364d4e145ea": [
+1798709136,
+"25a6a7c1be08427b341f7f43",
+1798709136
+],
+"83c57e4b-49c0-5489-b29f-d437cedb949c": [
+1798709136,
+"a3c2d241f568d8c7ae7ad0fb",
+1798709136
+],
+"840457ac-61be-5060-ab01-69e4726565f7": [
+1798709136,
+"32ec3ceee3d072fac895aba8",
+1798709136
+],
+"86255a70-400f-58bc-ae0f-3ef9a515bfbc": [
+1798709136,
+"130ae3fe833910a68974a742",
+1798709136
+],
+"862d0205-ed5d-5aaf-b03d-f80e4a4a9edd": [
+1798709136,
+"61fa92698906aeb74b4fd7f7",
+1798709136
+],
+"86fa0bc6-b155-5488-853f-a70bce848c6a": [
+1798709136,
+"450f302fac2e0da01d368546",
+1798709136
+],
+"877cd6d8-cd42-5095-8a83-c792f002a3d5": [
+1798709136,
+"f714f2ca6260529e6021a92e",
+1798709136
+],
+"88496eab-0708-570c-87ac-4a8e6e280184": [
+1798709136,
+"1d3680e3fb348ed924e92a22",
+1798709136
+],
+"88b1133d-303c-5889-a796-083223bcab9e": [
+1798709136,
+"3ecfd30b9e66e698ec47bd5c",
+1798709136
+],
+"899967b6-cf63-5e93-a1ad-caeb9d0b3679": [
+1798709136,
+"382cdb3cae802f27c3443018",
+1798709136
+],
+"8aba6e1f-bff2-5288-9143-80a4410472e0": [
+1798709136,
+"b1de705a2eff0d845b73ee8c",
+1798709136
+],
+"8b7f267a-1abf-59b5-b954-24a7c0dbccfe": [
+1798709136,
+"2d77da925fdbccf6d995e935",
+1798709136
+],
+"8c4d452d-c40b-562a-bf3b-6613416c0590": [
+1798709136,
+"bacb8b4a5146526b28a3ff55",
+1798709136
+],
+"8e71abdc-fdd1-5768-8120-5c006a7f04ce": [
+1798709136,
+"011b243d0a32c3b8fac72e25",
+1798709136
+],
+"8f1cdc55-571b-5a6a-a9db-7b21eb6f5729": [
+1798709136,
+"074c5f7be1515d5b3d3fb61e",
+1798709136
+],
+"8f3c4c42-89d8-5e55-9c5f-1eec6335d5a7": [
+1798709136,
+"154c275494ef7c8acd6b6b15",
+1798709136
+],
+"8f9aee1a-1d3a-54fb-9f1c-9ad82879fb5b": [
+1798709136,
+"65230b3e642c47662630a6a4",
+1798709136
+],
+"908b740a-68a9-5ecf-b64f-27e5febfe877": [
+1798709136,
+"eeaed4be6d6391f5594dfa63",
+1798709136
+],
+"90cc232d-4e79-516d-833f-d609b0db43ba": [
+1798709136,
+"7d61e7d883cccbe1096ccb10",
+1798709136
+],
+"9139e3b6-4308-5fc9-914c-6a89a2394edc": [
+1798709136,
+"f4321f1552c54739c306274f",
+1798709136
+],
+"920ea6ae-0660-534c-814d-e7df71cd2126": [
+1798709136,
+"c59dea06c2fde9866c367428",
+1798709136
+],
+"93abd4c6-4360-5618-adde-555156d68be8": [
+1798709136,
+"444d363ba605c326f27ef349",
+1798709136
+],
+"940aa9ae-65f4-5ebc-8e10-c4beb48a26f6": [
+1798709136,
+"e186667ec50154ff3fbbc478",
+1798709136
+],
+"9555dc2a-1c5b-5d04-ae4a-837cfe3fc423": [
+1798709136,
+"4beed7a380568d2cffc5bd3a",
+1798709136
+],
+"95747741-dae3-5db8-8a4c-c4ad9e9bd2c6": [
+1798709136,
+"901abb4236ca4d887a7368a9",
+1798709136
+],
+"95d00cfd-58e9-5ac7-aaf2-834be1b637b8": [
+1798709136,
+"df055d20b221c9b7d88b4e79",
+1798709136
+],
+"960b63e2-ee5c-57d1-970b-e1d611a806d7": [
+1798709136,
+"620011bf9601c8da5a478673",
+1798709136
+],
+"97b4e104-d52c-5477-8c91-900f4f1763b9": [
+1798709136,
+"10edfbf44c8866439ba3e42f",
+1798709136
+],
+"99e233bc-6213-5c0b-9cc1-7fdc2ac61524": [
+1798709136,
+"4fb2c1993ed450e499a0f03d",
+1798709136
+],
+"9a2480ee-3dc4-53d0-9d34-50fb8d3b6437": [
+1798709136,
+"b3e453b4745b4eed5d8ff5ff",
+1798709136
+],
+"9a752897-e93a-5658-9cf0-227831b642fb": [
+1798709136,
+"ca6803c84d7a06621b5da880",
+1798709136
+],
+"9e170537-61a0-509a-a718-06fbb9662b17": [
+1798709136,
+"d24763811b2fb2df04496590",
+1798709136
+],
+"9f7627ab-1e80-515d-9ee4-d0c8f15f8c1f": [
+1798709136,
+"03c85d97ba1d9fac45417163",
+1798709136
+],
+"9ff3d04a-e1cc-561c-ab2e-9fc70b3aa917": [
+1798709136,
+"9a630e3c49f5347c9b38bac5",
+1798709136
+],
+"a07dfb25-6c6c-50c6-a503-6104c054f400": [
+1798709136,
+"974dc4be09ff7dc9b4fb56a0",
+1798709136
+],
+"a0a08ce6-2c17-5511-b0fc-e898582e274a": [
+1798709136,
+"ff400e2ae44786922742c43e",
+1798709136
+],
+"a124bb3d-8fe8-516f-b930-e264342494ef": [
+1798709136,
+"a387c9b5c3e0e323a5c2a85f",
+1798709136
+],
+"a3a0958e-d6a0-5e42-ac7e-fca27ed10044": [
+1798709136,
+"f811ae584761a37640ed4dc9",
+1798709136
+],
+"a4f39265-3b74-592a-af55-998965667a9f": [
+1798709136,
+"ec33bc27b2a111ec86dc1e19",
+1798709136
+],
+"a50ba31b-a03f-54fd-b889-5e4e0907adc8": [
+1798709136,
+"a6f448f08ab68cb1d6774293",
+1798709136
+],
+"a6a6b822-55bd-54f4-b3fe-06f7d93b8124": [
+1798709136,
+"c18d6eedc415101e2061b8fe",
+1798709136
+],
+"a7550a50-fc16-5c19-a0e7-909054427076": [
+1798709136,
+"f0f61e77b114d5ef0863d8aa",
+1798709136
+],
+"a7c21899-608b-5139-8562-cbb3ce85defe": [
+1798709136,
+"e17c0562783b35b801a90da6",
+1798709136
+],
+"a8e25718-f27b-5655-959a-3b9f0af0a521": [
+1798709136,
+"bbfe70bf5126b42961120c90",
+1798709136
+],
+"aa726255-2987-52f6-baef-1a5ebc1dd97b": [
+1798709136,
+"abe34d77375320d5734de84e",
+1798709136
+],
+"aaddcbe7-ff5f-5420-ab36-e2ec9a0c0a00": [
+1798709136,
+"8e68712c26284efd2441ecc7",
+1798709136
+],
+"ab0ed6b8-4277-5bca-a0a8-05205374d82b": [
+1798709136,
+"92925054397e0e79a10a4174",
+1798709136
+],
+"ac1e15ea-bfde-533a-8454-9b8aad71069e": [
+1798709136,
+"2db2ce7bf2226f473c26f5b3",
+1798709136
+],
+"aca119de-4af8-5d58-8c7d-349c0b5fff81": [
+1798709136,
+"4f0b6ccd12942a82976a7151",
+1798709136
+],
+"acdf4ecf-070b-51a3-b140-adc84dcf9702": [
+1798709136,
+"7167e0160dd3689bcbf0342f",
+1798709136
+],
+"ad1bd45b-3d8f-5a2b-8e09-3913812f9fe4": [
+1798709136,
+"c9188f5c4ffeed0b4b3d8196",
+1798709136
+],
+"ad8ddfd4-426a-5383-a2d3-0487e590dde6": [
+1798709136,
+"6fd2e9dd2b1557f75f6aa583",
+1798709136
+],
+"ae098a0a-089a-5c79-8488-89d748bd6230": [
+1798709136,
+"d0d993a1a51c9413d1bf3e7f",
+1798709136
+],
+"af24aa89-9ee3-56d8-b479-22368d582999": [
+1798709136,
+"f1757a6f97ead5949ddd1e13",
+1798709136
+],
+"af3de79a-0f96-5a7c-b45d-8c05881562d4": [
+1798709136,
+"1eeb8941f038bd11113ded19",
+1798709136
+],
+"b0bc4d11-844b-5751-8a90-a46023e854d5": [
+1798709136,
+"6c4f7e0195112c81e0b76561",
+1798709136
+],
+"b2134413-7b4e-5c1a-ae14-db2258f0a66e": [
+1798709136,
+"ba5ac69e5d5f874d62bfa0c0",
+1798709136
+],
+"b596c409-24cc-5c36-9056-a95d45fef720": [
+1798709136,
+"3f54a638f3a440b793e600bd",
+1798709136
+],
+"b744aa78-573b-531a-98be-d4cd687e9b0e": [
+1798709136,
+"5043ec9402fa833bc610bc3a",
+1798709136
+],
+"b7e37e31-1899-5a8e-b240-ecba699842f3": [
+1798709136,
+"e1a6faa698bcc7339b6e3767",
+1798709136
+],
+"b864f898-aa3f-5e29-99f9-767c560d77d5": [
+1798709136,
+"51954ef14daff25adbe456eb",
+1798709136
+],
+"b8f09497-e1b1-5565-a5b1-25a66341c6c6": [
+1798709136,
+"dbe5aa072abf0c84d49c9d08",
+1798709136
+],
+"ba20d059-ca1c-5847-9c39-af4b3fc7f5bc": [
+1798709136,
+"43b1649d517f3bc9eed26d36",
+1798709136
+],
+"bcce9a32-20d8-59b8-a47a-ddb6190a1651": [
+1798709136,
+"c2cb8c8516f303d5e0773d03",
+1798709136
+],
+"bdf73ccf-ef8f-5750-bb6e-8d5aa7b01a57": [
+1798709136,
+"c72d6b7fbb0aa4ab04475540",
+1798709136
+],
+"bf68986a-b0f8-53ef-84e8-0ba2cb118694": [
+1798709136,
+"c4f8ff25f496b513fad6a9cd",
+1798709136
+],
+"bfa2d57c-7d6d-5053-9a28-8509a4046e4f": [
+1798709136,
+"b231cf3f61938ea9317029a1",
+1798709136
+],
+"c1612ccb-e854-542a-a5c6-2e0470c9a507": [
+1798709136,
+"6320d3bcac4df12990e339c4",
+1798709136
+],
+"c1d4a505-1d8a-5237-91be-a5a0236688f7": [
+1798709136,
+"72db8f0ad83bce3065462c3c",
+1798709136
+],
+"c277f389-6a05-5386-8d03-228db1b54a55": [
+1798709136,
+"3da9045967bb175864b45d95",
+1798709136
+],
+"c2f0ce3f-4256-5859-b580-108993f9fb7a": [
+1798709136,
+"0b020e4cc4c18249f18afb16",
+1798709136
+],
+"c30ea2fd-8f35-5177-8ccb-0a9ae47bc399": [
+1798709136,
+"e6601a25ee50db541d01d8e9",
+1798709136
+],
+"c4a06031-eeab-5e59-9f44-fc3121f02c9e": [
+1798709136,
+"8c4e4be3869f21bfda4610c2",
+1798709136
+],
+"c56e533a-9054-5906-91be-8db632ca1281": [
+1798709136,
+"8a5cfff385de91812ea2204b",
+1798709136
+],
+"c7b91424-cd26-53a0-b266-ffd12ba6e1e8": [
+1798709136,
+"8c8f2a97c5962c7e30ef892f",
+1798709136
+],
+"c8360914-e0bc-5a42-8a53-3e688174a4b6": [
+1798709136,
+"d70baff32dbc54d401a04662",
+1798709136
+],
+"ca702e08-34ac-54f5-b1bd-65234cdc3627": [
+1798709136,
+"f781490e2aec4f068ae7525c",
+1798709136
+],
+"cb242618-e5d6-5413-8083-c463100f7809": [
+1798709136,
+"ee5e2d5172d5140b13d274a8",
+1798709136
+],
+"cc2438c0-f183-58db-add4-432c2f5dd9b6": [
+1798709136,
+"6ce59a1122c079895b3e839a",
+1798709136
+],
+"cd84a4b2-899a-5349-b347-cd272d415d26": [
+1798709136,
+"4409c7a996f3974661fa863b",
+1798709136
+],
+"d1454c39-72cf-5b92-8ca8-a8094318746e": [
+1798709136,
+"403057840d9cd1444d42bd77",
+1798709136
+],
+"d60eb223-76e0-566c-8bae-e82547cd3947": [
+1798709136,
+"7e61800a40f278ab947ff01b",
+1798709136
+],
+"d6201021-32f1-53d1-a8e8-2dc25d4bf6cc": [
+1798709136,
+"410fcf59de9339c45dc344d7",
+1798709136
+],
+"d80a68c4-49d6-52ac-8129-70efff6d6c67": [
+1798709136,
+"c4332fdfda98e691c3fb4103",
+1798709136
+],
+"d8b271ec-3c65-5829-aeed-1c0bd2900af1": [
+1798709136,
+"721c38b47a179fbc4ec109b9",
+1798709136
+],
+"d94816ff-1104-5c9b-807b-3f9fad00d0d0": [
+1798709136,
+"5f633f2195ac84f2fa7e2768",
+1798709136
+],
+"da3de2bc-74f9-51d3-8e7b-105d64adfc40": [
+1798709136,
+"28cefd3bc55501130f4effdd",
+1798709136
+],
+"dafe987b-8132-5d07-b286-0b96338b93e3": [
+1798709136,
+"edff035992613b383e5e3a2d",
+1798709136
+],
+"db0a1c84-dad4-5e78-9336-da9c42c9a30f": [
+1798709136,
+"45d18677c4cec460a87bd73c",
+1798709136
+],
+"db56d2f0-b51d-5755-a286-aa3d4b698722": [
+1798709136,
+"099972405e35f9106e6f35ee",
+1798709136
+],
+"db700ddd-d7a4-5250-8154-d13f9da2832f": [
+1798709136,
+"7c749142493c41063c4604c1",
+1798709136
+],
+"dc066dec-bc37-5b7f-ae4a-51f379e3414a": [
+1798709136,
+"9361c81a66fbb4bb48647842",
+1798709136
+],
+"dcf6624f-6516-5949-a331-61bd06a5c764": [
+1798709136,
+"2157f9ff67dc60a28a50778e",
+1798709136
+],
+"dd0cfc58-8b95-5a75-b3d5-69e55205faeb": [
+1798709136,
+"bb31e318042815fd2ff998b8",
+1798709136
+],
+"dd4c4e1f-c4a2-5511-b6be-e005db0f3f88": [
+1798709136,
+"103d50d6e50ed11a1c6338eb",
+1798709136
+],
+"de3a56bc-7bea-5f65-a032-8247b1e06295": [
+1798709136,
+"1ec94a6e1cf42db1c69eada3",
+1798709136
+],
+"de8299ea-c626-5f81-b347-a2b4e68ca330": [
+1798709136,
+"6b991b235956d04b163f8769",
+1798709136
+],
+"dea173a4-2934-5ad8-898f-e51902ca7e31": [
+1798709136,
+"7cd87a3770f15a8576304157",
+1798709136
+],
+"dffc9019-ccc9-52a0-9fd5-fc406134ceee": [
+1798709136,
+"a4f117093d36655905963cd8",
+1798709136
+],
+"e00ef8e3-31a4-560a-a16d-e534f96b21ff": [
+1798709136,
+"f7cad346a7c5c0c14e283ba1",
+1798709136
+],
+"e361f62e-88d2-5c6e-abf9-d67b3dc84248": [
+1798709136,
+"8c57750370672d502a5eeb26",
+1798709136
+],
+"e7819fdc-9cc0-528d-b065-3d9d76e03e3f": [
+1798709136,
+"8865f4b8198eb001d1353f6a",
+1798709136
+],
+"e963c920-7ee3-5d36-b58a-64f57500027b": [
+1798709136,
+"f27612a1dd264757b3ba5775",
+1798709136
+],
+"ec4ca36c-f290-554d-bc9c-ad4abf50eb2e": [
+1798709136,
+"d6314fd134fb371e5bd81702",
+1798709136
+],
+"ede4657b-5959-529e-b9a2-a53687f2b692": [
+1798709136,
+"496023e2e542d640a67ba5a3",
+1798709136
+],
+"f1490bd4-aeae-5e58-adc0-85308c56fa3c": [
+1798709136,
+"e7fbe3c2e127eb40c6ebbffd",
+1798709136
+],
+"f1d86939-9f7e-5576-b48d-f995fe8c07d1": [
+1798709136,
+"a3684c91bd085fcd553e29ff",
+1798709136
+],
+"f273b193-0557-5a52-b307-e1ab84deb059": [
+1798709136,
+"c035578489b979e258ee500e",
+1798709136
+],
+"f28adc0f-b560-564b-a140-c94e232bff38": [
+1798709136,
+"5ec75dbb75bccacf3fb9f782",
+1798709136
+],
+"f64bf202-a8f3-513b-9414-4f7fb529fd77": [
+1798709136,
+"0dee7a6173782c97becb7234",
+1798709136
+],
+"f7b3d5f3-0bae-50ee-97ae-6ca2d41c215e": [
+1798709136,
+"a3aed3be9433e0285be53a6a",
+1798709136
+],
+"f7f50b7e-33a8-5678-900e-fc57093c0900": [
+1798709136,
+"687cd757bfb3a48954167419",
+1798709136
+],
+"f85564ee-fa08-52a6-9abb-0157a0129d22": [
+1798709136,
+"0cfeb8d9381db3fd44ccd6ff",
+1798709136
+],
+"f9e3c2f1-ef3e-5d5d-8922-52a9fa69a0b3": [
+1798709136,
+"2754e590a0a51e7fcf1f9cb2",
+1798709136
+],
+"fa42c28f-f6e8-5ac5-9c72-2013a84a0da0": [
+1798709136,
+"0b09ff4b914e33ad0b2d5192",
+1798709136
+],
+"fa846975-cc36-5c63-ac52-a240f849455c": [
+1798709136,
+"32737de0040dd476de9a5da1",
+1798709136
+],
+"fac24aaf-2f84-5d3c-a32e-2cf3919e7993": [
+1798709136,
+"65d26f5c293dfad59696dbf4",
+1798709136
+],
+"fb2e6d89-372d-587a-bdf0-9a6f9808f850": [
+1798709136,
+"1a748e212a9d544f63aabf7d",
+1798709136
+],
+"fb3ebb88-1caf-5eea-9a1f-aae1170f5aa4": [
+1798709136,
+"1674a130720c17cf62d70525",
+1798709136
+],
+"fb6e9658-3ae8-590b-b1da-da9f789808a7": [
+1798709136,
+"c48292337fde09f91099dd59",
+1798709136
+],
+"fc1171fb-55d6-565d-af1d-ba5e3ec8f82d": [
+1798709136,
+"dd9207b1faf3192e48831e59",
+1798709136
+],
+"fc2c6ea2-2c48-5b54-a152-1ba8f080d0ef": [
+1798709136,
+"f74c7b5f6107534511a28209",
+1798709136
+],
+"fc938697-6294-5252-b088-766494d959ae": [
+1798709136,
+"c11e9674eaaf28d7c0da3841",
+1798709136
+],
+"fe623610-5542-532d-bf36-260bf39cf68a": [
+1798709136,
+"70158119ae8bb32a3c8b37bd",
+1798709136
+]
+},
+"sources": [
+"Bouliw/vigie",
+"CyberThreatNet/hunt-lab",
+"Dubwaay/detection-as-code",
+"ElidioColonnaPXL/DetectionFoundry",
+"Hatchepsoute/sigma-rules",
+"Johndenisnyagah/tripline",
+"KyleSeen/ransomware-precursor-sigma",
+"Mangesh-Bhattacharya/Purple-Team-Automation-Framework",
+"Mannan55/soc-detection-lab",
+"Medina-Telemetry-Systems/detections-public",
+"Mvrcoz/detection-dojo",
+"R0Liii/144ThreatHunter-Queries",
+"SebastienXia/sigma-detection-labs",
+"Souhaieb-Marzouk/attack-knowledge-platform",
+"TexAlphaWolf/sec-detection-as-code",
+"WRG-11/wrg-sigma-rules",
+"akatetron/signal-over-noise",
+"aphan37/Enterprise-Detection-Engineering",
+"arudmaestro/mitre-attack-detection-rules",
+"coderx0319/sigma-detection-lab",
+"ghouseali/Sigma-Detection-Engineering-Lab",
+"giorgipirveli/ai-defence-kit",
+"ivanimmanuel-dev/PackClient",
+"karuppan-sec/pidboss",
+"maulanawirawan/secai",
+"mbart75/detection-factory",
+"mvahora2023/mini-soc-lab",
+"nilay-dave/detection-coverage-audit",
+"olastica/gcc-professional-services-cti",
+"pratsssssss/SIEM",
+"remmapai/remmap-sigma-rules",
+"rumaiiis/detection-as-code",
+"trueTKactual/nemesiis-mitigation-kit",
+"vicuvi1/ruleproof"
+],
+"waiting": 205
+}
