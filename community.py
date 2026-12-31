@@ -42,6 +42,11 @@ def note(text):
         if text not in NOTES: NOTES.append(text)
 
 
+def progress(text):
+    """Shows at once in the log of GitHub where the run is"""
+    s = int(time.time() - START); print("[%d:%02d] %s" % (s // 60, s % 60, text), flush=True)
+
+
 def late(reserve=0): return time.time() - START > MAX_SECONDS - reserve
 
 
@@ -89,7 +94,8 @@ def api(path):
 def search():
     """-> repositories that could contain Sigma rules"""
     found, own = [], (os.environ.get("GITHUB_REPOSITORY_OWNER") or "").lower()
-    for q in SEARCHES:
+    for i, q in enumerate(SEARCHES, 1):
+        progress("Step 2 of 4: search %d of %d, %d repositories so far" % (i, len(SEARCHES), len(found)))
         for page in (1, 2, 3):
             if late(480): note("The time ran short, not every search was made"); return found
             d = api("/search/repositories?per_page=100&sort=updated&page=%d&q=%s" % (page, urllib.parse.quote("%s pushed:>%s" % (q, SINCE))))
@@ -343,18 +349,21 @@ def main():
     import convert
     with tempfile.TemporaryDirectory(prefix="rmig") as tmp:
         with zipfile.ZipFile(os.path.join(HERE, "tools", "rmig-1.3.0.zip")) as x: x.extractall(tmp)
-        sys.path.insert(0, tmp); known = read_sigmahq(sigma_rules.download(convert.latest_commit("SigmaHQ/sigma")))
+        sys.path.insert(0, tmp); progress("Step 1 of 4: reading SigmaHQ for comparison"); known = read_sigmahq(sigma_rules.download(convert.latest_commit("SigmaHQ/sigma")))
         names = search()
         if len(names) < 50: raise ValueError("The search found only %d repositories" % len(names))
         names = list(dict.fromkeys(state.get("sources", []) + names)); useful = set(state.get("sources", []))
         names.sort(key=lambda n: (n not in useful, checked.get(n, 0)))             # known sources first, then those that were not read for the longest time
-        print("%d repositories found, reading up to %d" % (len(names), MAX_REPOS))
-        with concurrent.futures.ThreadPoolExecutor(12) as pool: repos = [r for r in pool.map(lambda n: guarded(n, known.files), names[:MAX_REPOS]) if r]
-        for n in names[:MAX_REPOS]: checked[n] = now
-        ready, waiting, out, licenses = sift(repos, known, seen, now); write(ready, waiting, out, licenses, len(repos), os.path.join(HERE, "public"))
+        batch, repos, shown = names[:MAX_REPOS], [], 0; progress("Step 3 of 4: %d repositories found, reading %d of them" % (len(names), len(batch)))
+        with concurrent.futures.ThreadPoolExecutor(12) as pool:
+            for i, job in enumerate(concurrent.futures.as_completed([pool.submit(guarded, n, known.files) for n in batch]), 1):
+                if job.result(): repos.append(job.result())
+                if i * 20 // len(batch) > shown: shown = i * 20 // len(batch); progress("Step 3 of 4: %d %%, %d of %d repositories read, %d Sigma rules found" % (shown * 5, i, len(batch), sum(len(r["rules"]) for r in repos)))
+        for n in batch: checked[n] = now
+        progress("Step 4 of 4: filtering and converting %d rules" % sum(len(r["rules"]) for r in repos)); ready, waiting, out, licenses = sift(repos, known, seen, now); write(ready, waiting, out, licenses, len(repos), os.path.join(HERE, "public"))
     new = dict(published=len(ready), waiting=len(waiting), sources=sorted({r["repo"] for r in ready + waiting})[:200], seen=seen, checked={k: v for k, v in checked.items() if now - v < 120 * 86400})
     sigma_rules.write_text(path, json.dumps(new, indent=0, sort_keys=True) + "\n")
-    print("%d collections with rules, %d rules in the download, %d waiting" % (len(repos), len(ready), len(waiting))); [print("  %5d  %s" % (n, g)) for g, n in out.most_common()]
+    progress("Done: %d collections with rules, %d rules in the download, %d waiting. Left out:" % (len(repos), len(ready), len(waiting))); [print("  %5d  %s" % (n, g)) for g, n in out.most_common()]
 
 
 def guarded(name, files):
