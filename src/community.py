@@ -264,9 +264,12 @@ def reject_quality(y):
     if normal_events.matches(category, n): return "Too broad: matches normal Windows activity"
 
 
+def own_id(repo, path, y): return str(uuid.uuid5(uuid.NAMESPACE_URL, "community:%s:%s" % (repo["name"].lower(), identity(path, y))))
+
+
 def prepare(repo, path, y, license_name):
     """-> converted rule. The ID is new, so a stranger can never replace a rule of SigmaHQ."""
-    original = identity(path, y); y = dict(y, id=str(uuid.uuid5(uuid.NAMESPACE_URL, "community:%s:%s" % (repo["name"].lower(), original))), title=clean(y["title"], 200), level=str(y["level"]).lower(),
+    original = identity(path, y); y = dict(y, id=own_id(repo, path, y), title=clean(y["title"], 200), level=str(y["level"]).lower(),
                                               description=clean(y.get("description") or "", 700), author=clean(y.get("author") or repo["name"], 200), references=[],
                                               tags=[t for t in (y.get("tags") if isinstance(y.get("tags"), list) else []) if re.fullmatch(r"attack\.[a-z0-9_.-]{2,40}", str(t))][:15])
     link = "https://github.com/%s/blob/%s/%s" % (repo["name"], urllib.parse.quote(repo["branch"], safe="/"), urllib.parse.quote(path))
@@ -277,16 +280,25 @@ def prepare(repo, path, y, license_name):
 def fingerprint(y): return hashlib.sha256(json.dumps(y, sort_keys=True, default=str, ensure_ascii=True).encode()).hexdigest()[:24]
 
 
-def sift(repos, known, seen, now):
+def sift(repos, known, seen, now, released=None):
     """-> (rules that waited long enough, rules that still wait, {reason: count}, {repository: (license, text)}). Updates seen."""
-    ready, waiting, out, licenses = [], [], collections.Counter(), {}
-    for repo in sorted(repos, key=lambda r: (r["created"], r["name"])):             # copies count for the oldest repository
-        terms = False
-        for path, y in repo["rules"]:
+    ready, waiting, out, licenses, all_terms, released = [], [], collections.Counter(), {}, {}, released or {}
+
+    def turn(x):
+        """Rules that are already in the download come first, so a copy found later never pushes them out. Then the ones that waited long enough."""
+        repo, path, y = x
+        try:
+            i = own_id(repo, path, y); old = seen.get(i)
+            if old and now - min(old[0], repo["pushed"]) >= WAIT_DAYS * 86400 and old[1] == fingerprint(y): return released.get(i, now)
+        except Exception: pass
+        return now + 1
+    todo = [(repo, path, y) for repo in sorted(repos, key=lambda r: (r["created"], r["name"])) for path, y in repo["rules"]]             # copies count for the oldest repository
+    for repo, path, y in sorted(todo, key=turn):
+            terms = all_terms.get(repo["name"], False)
             try:
                 reason = reject_early(path, y) or ("Already in SigmaHQ or found twice" if known.has(y) else None)
                 if not reason:
-                    if terms is False: terms = license_of(repo)
+                    if terms is False: terms = all_terms[repo["name"]] = license_of(repo)
                     own = str(y.get("license") or "")
                     if not terms or own and own not in FREE and DRL.lower() not in own.lower() and not re.fullmatch(r"DRL[- ]?1\.[01]", own, re.I): reason = "No license that allows passing it on"
                 reason = reason or reject_quality(y)
@@ -352,7 +364,7 @@ def main():
     path = os.path.join(HERE, "data", "community.json"); state = {}
     if os.path.exists(path):
         with open(path, encoding="utf-8") as f: state = json.load(f)
-    seen, checked, now = state.get("seen", {}), state.get("checked", {}), int(time.time())
+    seen, checked, released, now = state.get("seen", {}), state.get("checked", {}), state.get("released", {}), int(time.time())
     import convert
     with tempfile.TemporaryDirectory(prefix="rmig") as tmp:
         with zipfile.ZipFile(os.path.join(HERE, "tools", "rmig-1.3.0.zip")) as x: x.extractall(tmp)
@@ -367,9 +379,10 @@ def main():
                 if job.result(): repos.append(job.result())
                 if i * 20 // len(batch) > shown: shown = i * 20 // len(batch); progress("Step 3 of 4: %d %%, %d of %d repositories read, %d Sigma rules found" % (shown * 5, i, len(batch), sum(len(r["rules"]) for r in repos)))
         for n in batch: checked[n] = now
-        progress("Step 4 of 4: filtering and converting %d rules" % sum(len(r["rules"]) for r in repos)); ready, waiting, out, licenses = sift(repos, known, seen, now); write(ready, waiting, out, licenses, len(repos), os.path.join(HERE, "public"))
+        progress("Step 4 of 4: filtering and converting %d rules" % sum(len(r["rules"]) for r in repos)); ready, waiting, out, licenses = sift(repos, known, seen, now, released); write(ready, waiting, out, licenses, len(repos), os.path.join(HERE, "public"))
     levels = collections.Counter(r["level"] for r in ready)
-    new = dict(published=len(ready), waiting=len(waiting), collections=len(repos), read=sum(len(r["rules"]) for r in repos), levels={k: levels[k] for k in ("critical", "high")}, sources=sorted({r["repo"] for r in ready + waiting})[:600], seen=seen, checked={k: v for k, v in checked.items() if now - v < 120 * 86400})
+    released = dict({k: v for k, v in released.items() if k in seen}, **{r["id"]: released.get(r["id"], now) for r in ready})
+    new = dict(released=released, published=len(ready), waiting=len(waiting), collections=len(repos), read=sum(len(r["rules"]) for r in repos), levels={k: levels[k] for k in ("critical", "high")}, sources=sorted({r["repo"] for r in ready + waiting})[:600], seen=seen, checked={k: v for k, v in checked.items() if now - v < 120 * 86400})
     sigma_rules.write_text(path, json.dumps(new, indent=0, sort_keys=True) + "\n")
     progress("Done: %d collections with rules, %d rules in the download, %d waiting. Left out:" % (len(repos), len(ready), len(waiting))); [print("  %5d  %s" % (n, g)) for g, n in out.most_common()]
 
