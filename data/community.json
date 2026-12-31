@@ -4,157 +4,241 @@
 "0x0SegFault/farero-detect": 1798709136,
 "0x5826/ai-attack-tracker": 1798709629,
 "0xAllow/Dirty-Frag-hunting": 1798709136,
-"0xHarshdeep/detection-as-code": 1798709629,
+"0xHarshdeep/detection-as-code": 1798710056,
 "0xNura/EvtxHunter": 1798709136,
 "0xSlayer/CyberSec-KB": 1798709136,
+"0xkernveil/BloodLog": 1798710056,
 "0xsabry/ThreatScopeX": 1798709136,
 "11xNecronaut/SOC-Intelligence-Platform": 1798709629,
 "1337-llama/Detection-Forge": 1798709629,
 "1MEshh/Talon": 1798709136,
 "2CHILON/mini-soc": 1798709629,
 "2workly/ioc-reports": 1798709136,
+"3281831403/sec17-sigma-rule-bypass": 1798710056,
 "4161726f6e/mirage": 1798709136,
 "5h1v500r7a/threat-detection-lab": 1798709629,
-"7thFl0w/sigma-rules": 1798709629,
+"7thFl0w/sigma-rules": 1798710056,
+"AD069-ReZero/jrba-cyber-tnu2023020100053": 1798710056,
 "AHMAD9ALKASAB/TraceMind": 1798709136,
 "AI-SIEM-logs-analyzer/ai-siem-logs-analyzer": 1798709136,
 "AIOADAA/mcp-soc-detection-rules": 1798709629,
+"AaryanSinghChauhan09/SigmaOS-abs": 1798710056,
+"AaryanSinghChauhan09/SigmaOS-accelerate": 1798710056,
+"AaryanSinghChauhan09/SigmaOS-anti-pattern": 1798710056,
+"AaryanSinghChauhan09/SigmaOS-apt-transport-tor": 1798710056,
+"AaryanSinghChauhan09/SigmaOS-archive-manager": 1798710056,
+"AaryanSinghChauhan09/SigmaOS-bootloader-installation": 1798710056,
+"AaryanSinghChauhan09/SigmaOS-cli-router": 1798710056,
+"AaryanSinghChauhan09/SigmaOS-compress": 1798710056,
+"AaryanSinghChauhan09/SigmaOS-configuration-drift-detection": 1798710056,
+"AaryanSinghChauhan09/SigmaOS-driver-manager": 1798710056,
+"AaryanSinghChauhan09/SigmaOS-emoji-font-support": 1798710056,
+"AaryanSinghChauhan09/SigmaOS-firmware": 1798710056,
+"AaryanSinghChauhan09/SigmaOS-image-viewer": 1798710056,
+"AaryanSinghChauhan09/SigmaOS-installation-recovery": 1798710056,
+"AaryanSinghChauhan09/SigmaOS-kernel-panic": 1798710056,
+"AaryanSinghChauhan09/SigmaOS-laptop-platform-profiles": 1798710056,
+"AaryanSinghChauhan09/SigmaOS-light": 1798710056,
+"AaryanSinghChauhan09/SigmaOS-live-environment": 1798710056,
+"AaryanSinghChauhan09/SigmaOS-mintstick": 1798710056,
+"AaryanSinghChauhan09/SigmaOS-mobile": 1798710056,
+"AaryanSinghChauhan09/SigmaOS-multifunction-printer-support": 1798710056,
+"AaryanSinghChauhan09/SigmaOS-nmap": 1798710056,
+"AaryanSinghChauhan09/SigmaOS-oem-installation-mode": 1798710056,
+"AaryanSinghChauhan09/SigmaOS-platform": 1798710056,
+"AaryanSinghChauhan09/SigmaOS-qt": 1798710056,
+"AaryanSinghChauhan09/SigmaOS-rootkit-detection": 1798710056,
+"AaryanSinghChauhan09/SigmaOS-sdl2": 1798710056,
+"AaryanSinghChauhan09/SigmaOS-sec-audit": 1798710056,
+"AaryanSinghChauhan09/SigmaOS-systemd-importd": 1798710056,
 "AbazarAdam/CyberThreatX": 1798709629,
 "AdamHagara/windows-compromise-scanner": 1798709629,
 "AfissDia/RedTeam-operation-gryphon": 1798709136,
 "AfterPacket/drosera-threat-intel": 1798709629,
 "Agent-Threat-Rule/agent-threat-rules": 1798709136,
 "Agent1b/extrasploit-c2-detection-research": 1798709629,
+"Ahmadkashif/attacktag": 1798710056,
 "AhmedAlAbdullah0/shopflow-api-purple-lab": 1798709136,
 "Akash-73/Detection-Engineering": 1798709629,
+"Aleem0110/Threat-Detection-lab": 1798710056,
 "AliBozorgmehr-max/sigmaroot": 1798709629,
 "AliSfr/wazuh-detection-labs": 1798709629,
 "AltaySec/bythedocs": 1798709136,
 "AltaySec/tr-windows-tespit": 1798709136,
 "Amalkaraoud/Rulegate": 1798709629,
 "Ameya343/AI-Log-Analyzer": 1798709136,
+"Amina-ma-hash/cybersecurity-labs": 1798710056,
 "Amina-ma-hash/detection-engineering-portfolio": 1798709629,
 "AmritRajGarg/Endpoint-Detection-and-Response-System": 1798709629,
+"Andenga/Multi-Model-LLM-SOC-Alert-Triage-Pipeline": 1798710056,
+"Andrew-hubs/moonsigma": 1798710056,
 "AngelRolandoDelgado/threat-intel-malvertising-analysis": 1798709136,
+"Antivirussss/soc-home-lab": 1798710056,
 "Ariovistas/DetectionForge": 1798709629,
 "ArturBrogowicz/KRYCY-proj2": 1798709629,
 "Ashin-06/soc-copilot": 1798709136,
+"Ashu0x01/sigmaguard": 1798710056,
 "Assem8ler/Assem8ler": 1798709629,
 "AsterSecurity/agentic-intrusion-hunts": 1798709136,
 "Axiom-consensus-protocol/sigma-rules": 1798709629,
 "AybarsKansu/anomaly-detection-deep-learning-vs-sigma-rules": 1798709629,
+"BLuef0x27/artex-detection-kit": 1798710056,
+"BLuef0x27/vulnerator-detection-kit": 1798710056,
 "BackendCat/sigma-hits": 1798709136,
 "BartoszGarba/php2shell-sigma-rules": 1798709629,
+"Bekk-cap1/sigma-rules": 1798710056,
 "Bhavishraavi/SentinelEval-SIEM": 1798709136,
 "Bhavishraavi/detection-as-code-bench": 1798709136,
 "Bhavishraavi/persistence-autoruns-forensics": 1798709136,
 "Bhavishraavi/ransomware-entropy-tripwire": 1798709136,
-"Bouliw/vigie": 1798709629,
+"BlueShield-Ch4rl13/DetectionLab": 1798710056,
+"Bouliw/vigie": 1798710056,
 "BriceLancaster/agentic-scanner-defense-kit": 1798709629,
+"BrippneyVargas/home-soc-detection-pipeline": 1798710056,
 "CS-Abuhelal/sentinel": 1798709136,
 "CS-Abuhelal/tracer": 1798709136,
 "Catgarmara/wazuh-sigma-rules": 1798709629,
 "CdxDebian/Linux-Bastion": 1798709136,
+"ChadMogger77/my-sigma-rules": 1798710056,
 "ChanduKomme/Detection-Engineering-SOC-Lab": 1798709136,
 "Charlie-sudo-svg/Detection-as-Code": 1798709629,
 "Cosmos0560/soc-home-lab": 1798709136,
 "Cosmos0560/web-security-lab": 1798709136,
 "CraftedSignal/sigma-parser": 1798709629,
 "CrimsonZ01/backfire": 1798709136,
+"Cubeedge180/Feasibility-of-an-Open-Source-SIEM": 1798710056,
 "Cuong-VnC/windows-threat-hunting": 1798709629,
 "Cyber-Ninja-29/Detection-Engineering-Mapped-with-MITRE-framework": 1798709629,
 "Cyber-Ninja-29/nemesiis-detections": 1798709629,
 "Cyber-Threat-Hunting-Playground/ConvertSigmaRepo2SentinelOnePQ": 1798709136,
-"CyberThreatNet/hunt-lab": 1798709629,
+"CyberJayx/Network-Port-Scanner": 1798710056,
+"CyberJayx/SigHunter": 1798710056,
+"CyberMimi-debug/sigma-detections-2026": 1798710056,
+"CyberProjects341/enterprise-identity-perimeter-defense-oag-capstone": 1798710056,
+"CyberThreatNet/hunt-lab": 1798710056,
 "Cybereason-Public/owLSM": 1798709136,
 "CybersecurityRedTeam/ad-detection-samples": 1798709629,
 "DAV0H/sigma-ssh-rules": 1798709136,
+"DOO2H/sigma-detection-rules": 1798710056,
 "DarkShadow-codex/cyberion-threatshield": 1798709629,
 "Darknode-Official/darknode-citadel": 1798709136,
 "DaveCWills1876/security-monitoring": 1798709629,
+"DavidRamPari/ambar-siem": 1798710056,
+"Dhawal0/detection-rules-explorer": 1798710056,
 "Djygas/dev-lu-osint-toolkit": 1798709629,
 "Dr-Omar5/detection-engineering-lab": 1798709629,
-"Dubwaay/detection-as-code": 1798709629,
+"Dubwaay/detection-as-code": 1798710056,
 "ER723/detection-as-code": 1798709136,
+"Ehsan-Safaei/SigmaToSplunk": 1798710056,
+"Eizi0/Qui-a-pirate-Noel": 1798710056,
 "Eizi0/Threat-Hunting": 1798709136,
-"ElidioColonnaPXL/DetectionFoundry": 1798709629,
+"ElidioColonnaPXL/DetectionFoundry": 1798710056,
+"EmithWeerasinghe/DetectForge": 1798710056,
 "Err0ric/remnant": 1798709629,
 "EssexRich/LogSources_SigmaRules": 1798709629,
 "FLAMINGOFF/blueteam-library": 1798709629,
 "FSOC-1/APT3-detection-project": 1798709629,
+"FawziCodes/detection-engineering-lab": 1798710056,
 "FettschuerzenChad/Windows-Intrusion-Monitor": 1798709629,
 "Forrest-Jones/mambashield": 1798709136,
 "FrankG65/K9": 1798709136,
+"GabrielPBS/detection-engineering": 1798710056,
 "Gh0st-La6z-exe/null-sigma": 1798709629,
 "GnomeMan4201/shenron": 1798709629,
-"HaHashem/sigma-rules": 1798709629,
+"HKenzoKimura/DETECT--Sigma_Rules": 1798710056,
+"HThanhNhuan/cybersecurity_incident_analysis_KG_LLM_Rule": 1798710056,
+"HaHashem/sigma-rules": 1798710056,
 "Hamdy2004-elseady/soc-l1-agent": 1798709629,
+"Hasendra1/SOC-L2-Field-notes": 1798710056,
 "Hassanlodhi912/Sigma-Rule-Converter": 1798709629,
-"Hatchepsoute/sigma-rules": 1798709629,
+"Hatchepsoute/sigma-rules": 1798710056,
 "Hemanth-UF-CS/threat-stream": 1798709629,
 "HeyImCA/threat-hunting": 1798709136,
 "Hiba-Tasneem/apt-simulation-incident-response": 1798709629,
 "Himanshu2800/GCP-Cloud-SIEM-Threat-Detection-Pipeline": 1798709136,
 "Ildosoft/detection-engineering-lab": 1798709136,
 "InfoSecJay/sigma-rules-enriched": 1798709629,
+"InfoSecJay/threat-detection-explorer": 1798710056,
 "IsaacSs-Ss/soc-detection-lab-wazuh": 1798709136,
 "ItsTrinabha/vigil": 1798709629,
 "J3rick4ndrew/Living-off-the-Land-Detection-Lab": 1798709629,
+"JB130-sigma/Mango-leaf-disease-detection-ai": 1798710056,
 "JMousqueton/sigmaLens": 1798709136,
+"JOE56-bot/Windows-Telemetry-Research-Lab": 1798710056,
+"Jay8590/honeypot-detection-rules": 1798710056,
+"JeshurunMwinikunsagiWanye101/mirage-threat-detection-toolkit": 1798710056,
 "Jobioluwa/ssh-bruteforce-sigma-rules-detection": 1798709629,
 "John-Hanna-2005/home-soc-lab": 1798709136,
-"Johndenisnyagah/tripline": 1798709629,
+"Johndenisnyagah/tripline": 1798710056,
 "JoseVmv/sigma-rules": 1798709629,
+"JulioVilasBoas/lab-purple-team": 1798710056,
 "KDN-07/sodamusic-sparkrat-analysis": 1798709136,
+"KTaraszkiewicz/sigma-dac-soc-pipeline": 1798710056,
+"KTaraszkiewicz/win32-rat-clipper-detection-lab": 1798710056,
 "Kahshe-io/kahshe": 1798709136,
+"Karib0u/rustinel": 1798710056,
+"Karib0u/rustinel-rules": 1798710056,
 "Katzeey/SigmaRules": 1798709629,
 "KennethHelmuth/threat-intelligence": 1798709629,
 "Keri0s/eldreda-soc-detection-soar": 1798709136,
-"Khanu123/sigma-detection-pipeline": 1798709629,
+"Khanu123/sigma-detection-pipeline": 1798710056,
 "KrasForge/unk-scanner": 1798709629,
 "Kraton17/ad-attack-to-detection": 1798709136,
 "KrishnenduOfficial/triagelens": 1798709136,
+"KuRo0x/SOC-Lab-Blue": 1798710056,
 "KuriakTJ/agenttesla-detection-lab": 1798709629,
-"KyleSeen/ransomware-precursor-sigma": 1798709629,
+"KyleSeen/ransomware-precursor-sigma": 1798710056,
 "LasCC/DFIRHub": 1798709136,
 "LauraAshmit/blue-team-detection-threat-intelligence-": 1798709629,
+"Leshan3D/Detection-Engineering-Lifecyle": 1798710056,
+"LorieL06/loriel-detection-rules": 1798710056,
 "LukasCS/honeypot-chile": 1798709629,
+"Luna-Alfred/Sigma-Detection-Engineering": 1798710056,
 "LyVuDue/SentinelLog": 1798709136,
 "M0h4xAm1n/elk-detection-pack": 1798709629,
+"MHSokhanfar/soc-defense-kit": 1798710056,
 "MRJABERS/sarab": 1798709629,
 "MRX32xx/Detection-as-Code-DaC-Pipeline-with-Sigma-ATT-CK-Validation": 1798709629,
-"Maazi11/sigma-detection-ir-lab": 1798709629,
-"Mangesh-Bhattacharya/Purple-Team-Automation-Framework": 1798709629,
-"Mannan55/soc-detection-lab": 1798709629,
+"Maazi11/sigma-detection-ir-lab": 1798710056,
+"Mangesh-Bhattacharya/Purple-Team-Automation-Framework": 1798710056,
+"Mannan55/soc-detection-lab": 1798710056,
 "Mannraj5/Project-9-Cloud-Detection-Engineering": 1798709629,
 "Mashu243/SOC-Lab-Elastic-Sigma-Detection": 1798709136,
+"Mastoor2002/Wardvane": 1798710056,
 "MatiasNova/03-Sigma-Detection-Rules": 1798709136,
 "Maysalk/desertshade-malware-analysis": 1798709136,
-"Medina-Telemetry-Systems/detections-public": 1798709629,
+"Medina-Telemetry-Systems/detections-public": 1798710056,
 "Megh089/home-siem-lab": 1798709629,
-"Meruyert5/penumbra": 1798709629,
+"Meruyert5/penumbra": 1798710056,
 "Meruyert5/unpick": 1798709629,
-"Mitigating-attack/soc-siem-fundamentals": 1798709629,
-"Moan3d/detection-lab": 1798709629,
+"Michaelhoang8/afterglow": 1798710056,
+"Mitigating-attack/Mitigating-attack": 1798710056,
+"Mitigating-attack/soc-siem-fundamentals": 1798710056,
+"Moan3d/detection-lab": 1798710056,
+"Moh-004/LogHound": 1798710056,
 "Mohammad-Amjadi-pentest2/detection-as-code-pipeline": 1798709136,
 "Mohammad-Amjadi-pentest2/sigma-siem-rules": 1798709136,
-"MooseArsenal/firewatch": 1798709629,
+"MooseArsenal/firewatch": 1798710056,
 "MooseArsenal/tracer": 1798709629,
 "Mtolson415/argus-aws": 1798709136,
+"MukeshKumarC-0309/SigMine": 1798710056,
 "Mur11th1/banking_SOC-SIEM_Detection_Engineering_Lab": 1798709136,
 "Muziwakhe-sudo/tpt-navis-cyber-defense": 1798709136,
-"Mvrcoz/detection-dojo": 1798709629,
+"Mvrcoz/detection-dojo": 1798710056,
 "NRGLine4Sec/sagan2sigma": 1798709136,
-"NajidRasheed/detectlab": 1798709629,
+"NajidRasheed/detectlab": 1798710056,
 "Nebulock-Inc/macos-coresigma": 1798709136,
-"Netdoodle/HomeXDR-SIGMA-rules": 1798709629,
+"Netdoodle/HomeXDR-SIGMA-rules": 1798710056,
+"NetworkNerd1337/Assume-Breach": 1798710056,
 "NexusSecurityAdvisors/shadow-ai-detection-pack": 1798709136,
 "NirmalSRZ6/SigmaForge": 1798709629,
 "NixTensor/hermes-sigma-kql-rules": 1798709629,
+"Nodazeoff/honeypot-detections": 1798710056,
 "NopalCyber-Security-Engineering/Sigma-Rules": 1798709629,
 "Nuel-Msu/wazuh-soc-incident-response-automation": 1798709629,
 "NullAITech/yara-sigma-forge": 1798709136,
 "Nyanites/tidewatch": 1798709136,
+"OkiemuteEsiri/sigma-rules-lab": 1798710056,
 "Olmen023/sigmabench": 1798709629,
 "Oura01/home-detection-lab": 1798709629,
 "Oxigen76/quiet-dashboard-lab": 1798709136,
@@ -165,8 +249,9 @@
 "Praveenkumarbayya/detectforge": 1798709629,
 "Protector47/api-gateway-detection-reference": 1798709629,
 "Protector47/cloud-detection-engineering-reference": 1798709136,
+"PrudenceMatrix/soc-level-1-analyst": 1798710056,
 "Pzycokid/attack-detection-lab": 1798709136,
-"R0Liii/144ThreatHunter-Queries": 1798709629,
+"R0Liii/144ThreatHunter-Queries": 1798710056,
 "Radha1008/chain-reaction": 1798709136,
 "RahulBhavsar7982/outlier-detection-zscore-trimming-capping": 1798709629,
 "RahulKumar8363/Web-Development": 1798709629,
@@ -174,9 +259,10 @@
 "Raman-Lab1/RetroHound": 1798709629,
 "Ratan-patel/agent-starter": 1798709136,
 "RealGobz/Triagent": 1798709136,
-"RedTeamRaccoon/ai-pentest-framework-indicators": 1798709629,
+"RedTeamRaccoon/ai-pentest-framework-indicators": 1798710056,
 "RedZone02/sigma-rules": 1798709629,
 "Reqys/sigma-wazuh": 1798709629,
+"Reston2024/local-ai-soc": 1798710056,
 "RobertFMCode/detection-as-code": 1798709629,
 "Rohan-1854/safeowl": 1798709136,
 "Rohit30Confluence/ndap": 1798709136,
@@ -193,33 +279,48 @@
 "SalmanAhmed148/sigma-vet": 1798709629,
 "SamhithaKeshireddy/sentinel-brief": 1798709629,
 "Samrudh2006/netram": 1798709629,
-"SebastienXia/sigma-detection-labs": 1798709629,
-"Security-Distractions/sigma-rules": 1798709629,
+"Sanjaya-Danushka/soc-detection-lab": 1798710056,
+"Santhosh595/soc-mini-lab": 1798710056,
+"SarveshKomarraju/detection-as-code-sigma": 1798710056,
+"SebastienXia/sigma-detection-labs": 1798710056,
+"Security-Distractions/sigma-rules": 1798710056,
 "Seif-Abdelhamid/nextjs-middleware-bypass-lab": 1798709136,
 "Seif-Abdelhamid/sigma-regression-harness": 1798709136,
+"Seok-Hyun-Ann/soc-threat-dashboard": 1798710056,
 "Shehryar-Marth/RAT-Lifecycle-Simulation-Beacon-Detection-Lab": 1798709629,
 "Shivam-kumar-jha/ad-exploitation-lab": 1798709629,
+"SidharthX-OPS/backstop": 1798710056,
 "SizovAnton/totenkahn": 1798709136,
-"Souhaieb-Marzouk/attack-knowledge-platform": 1798709629,
+"Souhaieb-Marzouk/attack-knowledge-platform": 1798710056,
 "SpaceNDragon/ai-threat-intel-sigma-drafter": 1798709629,
+"Suliman8/purple-team-detection-as-code": 1798710056,
+"TUMOhm/alak": 1798710056,
 "TUMOhm/tum-cybermesh": 1798709136,
 "TarellKing/detection-research": 1798709629,
+"TarellKing/detections": 1798710056,
 "TatiShayo/ai-siem": 1798709136,
 "TeamStarWolf/ATTACK-Navi": 1798709136,
 "TechieEngineer/ClickFix-Malware-Triage-and-Detection": 1798709136,
 "Tenbite/sigma2kql": 1798709136,
 "Terminalkid09/aegis-ecosystem": 1798709136,
-"TexAlphaWolf/sec-detection-as-code": 1798709629,
+"TexAlphaWolf/sec-detection-as-code": 1798710056,
 "Thavrith-99/KH-ThreatIntel": 1798709136,
 "The-Privacy-Commons-Institute/chrome-mal-ids": 1798709136,
+"ThreatDefence/agentic-attack-detections": 1798710056,
+"Titananh/soc-homelab-portfolio": 1798710056,
 "TrifoldPathSec/sigismund-detection-engineering": 1798709629,
-"Vaibhav-Chaturvedi-Sec/Detection-rules": 1798709629,
+"Usman-543/hypothesis-driven-threat-hunting": 1798710056,
+"UtshaBasak/Prohori": 1798710056,
+"Vaibhav-Chaturvedi-Sec/Detection-rules": 1798710056,
 "Var5h1l/HuntDeck": 1798709136,
+"Varunrajparimi/SIGMA_Rules": 1798710056,
 "VasylPopyk/sigma-rules": 1798709629,
 "Velocidex/velociraptor-sigma-rules": 1798709629,
 "VenkatKarthikeya09/Sentinel-Home-SOC": 1798709629,
+"VibeSkiddie/detection-rules": 1798710056,
 "Vishnu-K-Menon/sentinel-triage": 1798709136,
-"WRG-11/wrg-sigma-rules": 1798709629,
+"W4lterSec/Detection-Rules": 1798710056,
+"WRG-11/wrg-sigma-rules": 1798710056,
 "Wilhelm-here/soc-lab-junior": 1798709136,
 "Xore/Honeypot": 1798709629,
 "Yamato-Security/hayabusa-encoded-rules": 1798709629,
@@ -230,29 +331,45 @@
 "Yassinewex/Phishing-Analyzer": 1798709629,
 "Yixin-Joy/Threat2Detect": 1798709629,
 "Yordanosmelaku/cve-attack-detector": 1798709629,
+"YounesDjellikh/soc-detection-lab": 1798710056,
 "YuishiZhan/sigma_rules_detection": 1798709629,
 "ZealGoxix/honeypot-purple-team-lab": 1798709629,
+"a0merr/siglint": 1798710056,
+"aaditripi18/CPES": 1798710056,
+"aaditripi18/soc-apt-attribution-platform": 1798710056,
+"aanshjain/Cyberion-ThreatShield": 1798710056,
 "abdiqanicusman9/static-analysis-casebook": 1798709629,
 "abdullah-talib/sigma-rules": 1798709629,
-"abhaytaknet/Detect-Forge": 1798709629,
+"abdullahhamza187-ops/Visual-Threat-Hunting-Energy": 1798710056,
+"abhaytaknet/Detect-Forge": 1798710056,
+"aboutcode-data/detection-rules-collector": 1798710056,
 "acseguin21/ai-data-exfil-detection": 1798709136,
 "acseguin21/peak-to-sigma": 1798709136,
 "actions-marketplace-validations/SigmaHQ_sigma-rules-validator": 1798709629,
 "adampielak/wazuh5-homelab-ruleset": 1798709629,
 "adelic-ai/omega": 1798709136,
+"adilalperenciftci/rangeforge": 1798710056,
+"aditya77288-web/cyberguard-soc-lab-portfolio": 1798710056,
 "advens/libsigma": 1798709136,
 "advens/pySigma-backend-libsigma": 1798709629,
+"agnishwarmandal/manufacturing-cost-llm-ops": 1798710056,
 "aguztynbassi/Cybersecurity-Use-Cases-Playbooks": 1798709136,
 "ahmed369refaat/Malware-Analysis": 1798709136,
 "ahmedsayed-sec/sigma-rules-windows": 1798709629,
 "aitanibadova-commits/detection-rules": 1798709629,
 "ajit028/active-directory-hardening-lab": 1798709136,
-"akatetron/signal-over-noise": 1798709629,
+"akashcyber001/akash-blackhat-2026-sigma-rules": 1798710056,
+"akatetron/signal-over-noise": 1798710056,
+"akeemmckenzie/sigmagen": 1798710056,
 "akshayaakkuz/sigma-rule-testbench": 1798709629,
 "albab-42/sigmaforge": 1798709136,
 "alexqzm/cicd-sigma-rules": 1798709136,
 "alexqzm/scii-telemetry": 1798709136,
+"ali00000-dev/cti-sigma-detections": 1798710056,
 "aman-agarwal6/signalbridge": 1798709629,
+"amandykovxd/sigmaduck": 1798710056,
+"amine-bahri/ad-soc-detection-lab": 1798710056,
+"ammaduddinbajwa/SC200-Detection-Engineering-Lab": 1798710056,
 "and910805/mini-edr": 1798709136,
 "andrewgoldsteinnj-code/ai-soc-detection-lab": 1798709136,
 "andrewgoldsteinnj-code/shadow-ai-discovery": 1798709136,
@@ -264,11 +381,17 @@
 "antocade/so-detections": 1798709629,
 "aparnaa19/cve-to-chaos": 1798709136,
 "aparnaa19/sigma-cheatsheet": 1798709136,
-"aphan37/Enterprise-Detection-Engineering": 1798709629,
+"aphan37/Enterprise-Detection-Engineering": 1798710056,
 "aradhyacp/SecFlow": 1798709136,
 "arelove/goliath-siem": 1798709136,
-"arudmaestro/mitre-attack-detection-rules": 1798709629,
+"arudmaestro/mitre-attack-detection-rules": 1798710056,
+"aruser2212/attck-crosslayer-detections": 1798710056,
+"arushgkz/pulseguard-rba": 1798710056,
+"ashwinmohan710/casefile": 1798710056,
+"athullyatomy/Detection-Engineering-Sigma-Rules": 1798710056,
+"atontalapur/signalman": 1798710056,
 "avalbad/mini-siem-log-detector": 1798709629,
+"avulman/adversary-detection-as-code-lab": 1798710056,
 "azimkhanrazdva/sigma-holes": 1798709136,
 "azimkhanrazdva/sigma-overlap": 1798709136,
 "azimkhanrazdva/sigma-review": 1798709136,
@@ -276,37 +399,54 @@
 "azimkhanrazdva/sigma-shift": 1798709136,
 "bac1234556/SOC-Home-Lab": 1798709136,
 "bampon93/cybersecurity-analyst-portfolio": 1798709629,
-"benecristian/mitre-attack-detection-lab": 1798709629,
+"banana892/mini-soc": 1798710056,
+"batucaglarr/soc-detection-engineering-lab": 1798710056,
+"benecristian/mitre-attack-detection-lab": 1798710056,
 "bhanuteja05/sentinelx-soc": 1798709136,
 "bizidwassim-design/soc-detection-playbooks": 1798709136,
 "blacklanternsecurity/sigma-rules": 1798709629,
 "blitzcrieg1/spoor": 1798709136,
+"bluesentinelsec/telemetry-lab": 1798710056,
 "boughaniLabo/soc-analyst-lab": 1798709136,
 "brkozer/sigma2sql": 1798709136,
-"brooklynkid707-cmd/siem-from-scratch": 1798709629,
+"brooklynkid707-cmd/siem-from-scratch": 1798710056,
 "brooklynkid707-cmd/windows-dfir-triage": 1798709629,
+"buonguquaaa/cve-detection-lab": 1798710056,
 "bxzong789-dot/detection-rules": 1798709629,
 "byoungwpark/threat-to-detection": 1798709629,
 "cagdaskarabag/su_navigator": 1798709136,
 "calebkotz/detection-as-code": 1798709629,
 "canmenzo/detkit": 1798709629,
 "cassem96-arch/soc-lab-detection-and-incident-response": 1798709136,
+"chadcox/corvus": 1798710056,
 "chanchalvdev/casewright": 1798709629,
 "cisagov/Detection_Rules": 1798709629,
 "citrix/pySigma-backend-cei": 1798709136,
 "clicksiem/sigma_rules": 1798709136,
-"coderx0319/sigma-detection-lab": 1798709629,
+"codersakib1/3.-detection-engineering-rules": 1798710056,
+"coderx0319/sigma-detection-lab": 1798710056,
+"codeuserbelike/motor-reglas-siem-yaml": 1798710056,
 "codewithmuh/hack-and-detect": 1798709136,
 "commitdot/sigma-rules": 1798709629,
+"conor-sometimes/banken": 1798710056,
 "ctrlaltdean/flintek-sigma-rules": 1798709629,
+"cvdoancyber/sysmon-sigma-blindspots": 1798710056,
 "cyberok-org/CVE-2026-105519": 1798709629,
-"cyceugene90-del/detection-as-code": 1798709629,
+"cyceugene90-del/ai-sigma-generator": 1798710056,
+"cyceugene90-del/detection-as-code": 1798710056,
+"cygnus25/sigma-copilot-local": 1798710056,
+"cygnus25/sigma-rlvr-rocm": 1798710056,
+"cygnus25/sigma-rocm-bench": 1798710056,
 "cygnus25/soc-detection-casework-lab": 1798709629,
+"daheung/Argus": 1798710056,
 "damarant/DMN-Sentinel": 1798709136,
 "dangraytech/aws-sigma-rules": 1798709629,
+"danielliska/NIGHTWATCH": 1798710056,
 "danishrafiquekhan/detection-engineering": 1798709629,
 "darshan2209/sigma-detection-rules": 1798709629,
+"david-engelmann/lakewatch-local": 1798710056,
 "dcrowder252/threat-hunting-detections": 1798709629,
+"decicdsoc/SIGMA-Detection": 1798710056,
 "deepdivesecurity/detections-as-code": 1798709136,
 "derekxmartin/AkesoSIEM": 1798709136,
 "descambiado/entra-id-detection-engineering": 1798709629,
@@ -317,82 +457,129 @@
 "dhyeysanghvi15/ThreatOps": 1798709629,
 "dhyeysanghvi15/detection-pack-lab": 1798709629,
 "dipsh0v/detection-gate": 1798709136,
+"disha-birari/CyberOrbit": 1798710056,
 "dmytrooliinyk-cyber/homesoc": 1798709629,
 "donxud/NoisyTCP-Blue-Team-Playbook": 1798709136,
+"dotgibson/dotfiles-Defense": 1798710056,
+"dotslashtag/cyber-defense-lab": 1798710056,
 "dram64/soc-detection-lab-honeypot": 1798709629,
-"dulqa/detection-rules": 1798709629,
+"dtinarta-sec/detection-as-code-lab": 1798710056,
+"dulqa/detection-rules": 1798710056,
 "dustbits/detection-engineering": 1798709629,
+"echozee/pawprint": 1798710056,
 "edwardtay/soc-shift": 1798709136,
 "efe-gucluturk/sigma-esle": 1798709629,
+"elsyian/attack-bingo": 1798710056,
 "ephrem321/purple-pulse": 1798709136,
+"erfzrezr/detection-rules-attack-mapped": 1798710056,
 "eriksalihu/soc-playbooks": 1798709136,
+"etawiah/artex-detections": 1798710056,
+"ethic-bakeery/detection-engineering": 1798710056,
+"ezekiellabs/opseclint": 1798710056,
 "f1b0-gh/rsigma-antalya": 1798709629,
+"f1b0-gh/rsigma-ursus": 1798710056,
+"faisalalsulaim-dev/detection-rules-with-tests": 1798710056,
 "faizi-cybsec/LogSentinel": 1798709136,
-"fariselkhatib/detection-as-code": 1798709629,
+"faresadell/detection-rules": 1798710056,
+"fariselkhatib/detection-as-code": 1798710056,
 "fernando-msa/corvo": 1798709629,
 "feromirdanton-ui/Operation-CloudFix-ClickFix-Malware": 1798709136,
 "fidanmustafaeva/millisec-sigma-rules": 1798709629,
 "fieldscybersecurity/fieldscybersecurity": 1798709136,
 "forensic-timeline/sigmadft": 1798709629,
-"foxcornlab/windows-shs-detector": 1798709629,
+"fouadbehtaher/llm-malware-hunter": 1798710056,
+"foxcornlab/windows-shs-detector": 1798710056,
 "foxforensics/fox": 1798709136,
 "frack113/sigmacatch": 1798709629,
 "francisfabrizi/detection-engineering": 1798709629,
-"fredzirbel/SIGIL": 1798709629,
+"fredzirbel/SIGIL": 1798710056,
+"fryderykfront/detection-as-code-pack": 1798710056,
 "fsantos094tmc/posgrabber-detections": 1798709136,
 "fukusuket/mozu": 1798709629,
 "garag0l/sigma-rule-writer": 1798709136,
 "garmoths/yamori": 1798709136,
+"gayathri-secure/Detection-Engineering-Pipeline": 1798710056,
 "gemesa/threat-detection-rules": 1798709136,
 "geraldman/straxiom": 1798709136,
-"ghouseali/Sigma-Detection-Engineering-Lab": 1798709629,
-"ginuraB/siembench-sigma-rules": 1798709629,
-"giorgipirveli/ai-defence-kit": 1798709629,
+"ghouseali/Sigma-Detection-Engineering-Lab": 1798710056,
+"ginuraB/siembench-sigma-rules": 1798710056,
+"giorgipirveli/ai-defence-kit": 1798710056,
+"girrj/defensive-ai-security": 1798710056,
 "gonzalodiascenzi/sigma-detection-lab": 1798709136,
 "grafana/sigma-rule-deployment": 1798709629,
 "gravion-ux/rulebench": 1798709629,
 "greeshmamg027/macos-sigma-rules": 1798709629,
 "gurvinny/security-analyst-portfolio": 1798709136,
 "h3544682-dotcom/blue-team-ssh-investigation": 1798709629,
+"h4dh3s/case-xloader-invoice-campaign": 1798710056,
 "h4rih4r4/dac-sigma-pipeline": 1798709629,
 "hanzalasqb/shieldmind-ai": 1798709136,
 "harryjosefw/ai-detection-rules": 1798709136,
 "harshhhhh10/Phishing-Investigation-625K-Invoice-Fraud-IR-Report": 1798709136,
 "hasan-Adibara/sigma-detection-rules": 1798709629,
+"hemantgaikwad/soc-detection-triage-lab": 1798710056,
 "hemanth1383/siem-detection-as-code": 1798709136,
 "hermanauto/SigmaFin": 1798709136,
+"hmm0214/mssp-detection-lab": 1798710056,
 "hmm0214/wazuh-soc-lab": 1798709629,
+"hoon4041/cloud-detection-lab": 1798710056,
 "hsan001/sovereign-triage-ai": 1798709136,
 "hyperi-io/dfe-engine": 1798709136,
+"ibrahimfathyshahin90-ops/SOC-Analyst-Hands-On-Project": 1798710056,
+"icipher18/attck-detection-rules-2026": 1798710056,
 "ikow/java4shell-poc": 1798709136,
 "ikow/nemesiis-poc": 1798709136,
 "ikow/nginx2root-poc": 1798709136,
+"ilex-dallascollege-travis/campus-telemetry-daq": 1798710056,
+"inostroza-Daniela/detection-engineering-lab": 1798710056,
 "iraed1/threatlens": 1798709629,
+"ishehzadanwar/detection-engineering-lab": 1798710056,
+"isimrn/iocl-process-data-analytics-platform": 1798710056,
 "isscp23/aegis-siem": 1798709136,
 "iukea1/streamgauge": 1798709629,
-"ivanimmanuel-dev/PackClient": 1798709629,
+"ivanelk7/sigma-rules-detection-wazuh": 1798710056,
+"ivanimmanuel-dev/PackClient": 1798710056,
 "iyulab/system-coroner": 1798709629,
+"jaivilras/sigma-rule-robustness": 1798710056,
+"jamajabril1-debug/Detection-Lab": 1798710056,
+"javierDAW/detection-diary": 1798710056,
+"jerzy99jerzy/pqc-crypto-agility-assessment": 1798710056,
+"jfaturoti/detection-as-code": 1798710056,
 "jhondados/banking-cybersecurity-soc-ai": 1798709136,
 "jiwoochris/artex-global": 1798709136,
+"jj-scoll/wazuh-detection-as-code": 1798710056,
 "jmeikle07/SentinelForge": 1798709136,
 "joshuagodwin7929/Detection-Engineering": 1798709136,
 "joshuagodwin7929/Network-Intrusion-Analysis-Natureforce": 1798709136,
+"jp101216/LiveResponse-NG": 1798710056,
+"jrsamsanchez/Signalith": 1798710056,
+"k0zzi/soc-lab-portfolio": 1798710056,
 "k1dory/argus": 1798709136,
+"kalyan1284/SOC-SIEM-HomeLab": 1798710056,
 "kartavyaojha/netrashield-soc": 1798709136,
-"karuppan-sec/pidboss": 1798709629,
+"karuppan-sec/pidboss": 1798710056,
 "kaushalhemant/soc-telemetry-detection-lab": 1798709629,
 "kavariamin/soc-detection-lab": 1798709629,
 "keepwatch/trr-incognita": 1798709629,
+"kekoag6/agent-abuse-detections": 1798710056,
+"kekoag6/detection-homelab": 1798710056,
 "kencherian/cve-labs": 1798709136,
+"kevinvt456/SOC-Elevanceskills": 1798710056,
+"kingdavid200/sigma-detection-rules": 1798710056,
 "kirkos-project/kirkos-sigma-rules": 1798709629,
 "komjen-hub/wazuh-v5-k8s-lab": 1798709136,
 "koushikchowdary6/sigmaforge": 1798709136,
 "kozlm/network-traffic-analysis": 1798709136,
 "kraloveckey/waldo": 1798709136,
 "krnlbash/ics-detection-lab": 1798709629,
+"kshitij-soc/SOC-Lab-Portfolio": 1798710056,
 "kushalmistry/upnp-deco-exposure-lab": 1798709136,
 "levichiemezue17/Levi-Chiemezue--sigma-rules": 1798709629,
 "lindseynguyen/Ics-toolkit": 1798709629,
+"lingxueji587-bot/detection-templates": 1798710056,
+"lingxueji587-bot/mgbot-profile": 1798710056,
+"lingxueji587-bot/silverfox": 1798710056,
+"logtide-dev/logtide": 1798710056,
 "logtide-dev/sigma-engine": 1798709136,
 "logtriage-cyber/logtriage-detection-rules": 1798709136,
 "lucasamiddleton/splunk-detection-lab": 1798709629,
@@ -408,10 +595,15 @@
 "maulanawirawan/secai": 1798709629,
 "maya-thorne/cmd-ast-deobfuscator": 1798709136,
 "mayur-esh/sigma-rules": 1798709629,
-"mbart75/detection-factory": 1798709629,
+"mbart75/detection-factory": 1798710056,
 "mdnesarrahman/sigma-rules": 1798709629,
+"medhattfathy/soc-detections-lab": 1798710056,
 "medium497/mcp-security-audit-2026": 1798709629,
+"medmoe/detections": 1798710056,
+"mell0wx/cybersecurity-playbook": 1798710056,
 "meriem52/detection-as-code-soc": 1798709629,
+"mghayti/Wp2shell_DFIR": 1798710056,
+"mhebert-security/sigma-rules": 1798710056,
 "mido200566/sigma-ci": 1798709136,
 "mizanurhtx/SIEM-Detection-Engineering": 1798709629,
 "mizanurhtx/The-Missing-Alert": 1798709136,
@@ -420,43 +612,55 @@
 "mmesenasco/seetact": 1798709136,
 "mntoyg/secArchOS": 1798709136,
 "mohaldarjuboraj-debug/detection-rules": 1798709136,
+"mohdabdulhameed542/entra-identity-threat-hunting": 1798710056,
+"morrowww/shadow-siem": 1798710056,
+"mourafik07/soc-detection-engineering-lab": 1798710056,
 "mtb0x0/triagekit": 1798709629,
+"mubashirkz/microfinance-lending-soc": 1798710056,
 "muchdogesec/siemrules": 1798709136,
 "muchdogesec/sigmahq2siemrules": 1798709136,
 "muchdogesec/txt2detection": 1798709136,
 "mugu06/Cyberion-ThreatShield-Detection-Engineering": 1798709629,
 "muha2xmad/Sigma-Rules": 1798709629,
 "muhammadrauf786/AI-Malware-Behavior-Classifier": 1798709136,
-"mvahora2023/mini-soc-lab": 1798709629,
+"mvahora2023/mini-soc-lab": 1798710056,
+"mzubair-threathunter/sigma-detection-rules": 1798710056,
 "n1skry/siem-detection-lab": 1798709629,
+"n4uu/crumble": 1798710056,
 "nafeesnazzim/cyber-security-labs": 1798709136,
-"narichunarze/soc-detection-lab": 1798709629,
+"narichunarze/soc-detection-lab": 1798710056,
 "navxxnnn/home-soc-detection-lab": 1798709136,
 "nemesiis-cve/nemesiis-cve-2026-142748-Patch": 1798709136,
+"nhupham21/detection-rules": 1798710056,
 "niconavares/Analisis-de-Malware": 1798709136,
 "niconavares/DFIR": 1798709136,
 "niconavares/Pentesting": 1798709136,
 "niconavares/tpot-honeypot-analysis": 1798709136,
-"nilay-dave/detection-coverage-audit": 1798709629,
+"nilay-dave/detection-coverage-audit": 1798710056,
 "nilay-dave/detection-rule-gate": 1798709136,
-"northsh/detection.studio": 1798709629,
-"nsatge1/detection-as-code-lab": 1798709629,
+"northsh/detection.studio": 1798710056,
+"nsatge1/detection-as-code-lab": 1798710056,
 "ntmingis/sentinelai": 1798709136,
 "nuanu-ai/immunity-core": 1798709136,
 "oguzpamuk/intel2sigma": 1798709629,
-"olastica/gcc-professional-services-cti": 1798709629,
+"olastica/gcc-professional-services-cti": 1798710056,
 "olokotoh/olaitan": 1798709136,
 "opandey1/alertmind": 1798709136,
+"openasy/siem": 1798710056,
 "ortizimo/get_latests_sigma_rules.sh": 1798709629,
+"palliayesha/Cyberion-ThreatShield": 1798710056,
 "panguard-ai/panguard-ai": 1798709136,
+"paps-jp/sheepdog": 1798710056,
 "parvbajaj10/ai-threat-detections": 1798709136,
+"petjn/infosec_agents": 1798710056,
 "phaletasss-max/tollwatch": 1798709629,
 "pranjaltripathi684-wq/triagelens": 1798709629,
 "prateekgupta146/Threat-Detection-and-Hunting-Lab": 1798709629,
 "pratibhasahoo2005/cyberion-defense-labs": 1798709629,
-"pratsssssss/SIEM": 1798709629,
+"pratsssssss/SIEM": 1798710056,
 "prettydeath/drainer-kit-signatures": 1798709629,
 "purvajitpatil/-copy-siem-detection-lab": 1798709629,
+"r00tc0d3r/sigma-rule-tester": 1798710056,
 "rahuljoshua77/tameng": 1798709136,
 "rajanshxrma/sentrystream": 1798709629,
 "rajshevde-01/sigma-sentinel-dac-": 1798709629,
@@ -468,35 +672,42 @@
 "rangarajusaivivek/Unknown-Not-Absent": 1798709136,
 "rangarajusaivivek/VPN-Anomaly-Detector": 1798709629,
 "redwan-cse/cybersecurity-research": 1798709136,
-"remmapai/remmap-sigma-rules": 1798709629,
+"remmapai/remmap-sigma-rules": 1798710056,
+"renegadecrew/RenegadeSec-4B": 1798710056,
 "root06-rr/purple-team-detection-engineering-pyramid-of-pain": 1798709136,
+"rulezet/rulezet-core": 1798710056,
 "rumaiiis/ai-agent-detection-pack": 1798709136,
-"rumaiiis/detection-as-code": 1798709629,
+"rumaiiis/detection-as-code": 1798710056,
 "rumaiiis/evtx-triage": 1798709136,
 "rumaiiis/sigma-rule-generator": 1798709136,
 "ruxchipher/attack-coverage-map": 1798709136,
+"saiedatef/CVE-2026-142748-NemesIIS-Detections": 1798710056,
 "salmansainudeen/detection-lab": 1798709629,
 "samatahir/Sigma-Rules": 1798709629,
 "samhita18/soc-triage": 1798709629,
+"samiali38183/tripline": 1798710056,
 "sammyboy7800/ot-ics-detection-lab": 1798709136,
 "sandeepmothukuri/Evidence-Driven-SOC-Platform": 1798709136,
 "sandeepmothukuri/PromptShield": 1798709629,
 "sandeepmothukuri/sentinel-detection-engine": 1798709136,
 "sanjanaarathore/TraceVault": 1798709136,
+"sanyaarora27/Detection-Engineering-Lab---Sigma-Rules-MITRE-ATT-CK-Coverage": 1798710056,
 "sapnavmewundi/REFEREE": 1798709136,
 "sarkartanmay684/Detection-as-a-Code": 1798709136,
-"sarrus1811/sigma_rules": 1798709629,
+"sarrus1811/sigma_rules": 1798710056,
 "sberdar/Detection-Rules": 1798709629,
 "scadastrangelove/CVE-2026-105519": 1798709629,
 "secamin/detection-engineering": 1798709629,
 "secwexen/security-playbooks": 1798709136,
 "selap-official/sels": 1798709136,
+"shahoahmed/clickfix-detection-portability-lab": 1798710056,
 "shakthihs07-shs/ai-ids-iso27001": 1798709136,
 "shibin07s/phishing-analyzer-de": 1798709136,
 "shichen521/detection-notes": 1798709629,
 "shiv4124-ui/Sigma-Rules-for-SIEM": 1798709629,
 "shiva-shanmugam/adv-detection": 1798709629,
 "shivsom/siem-detection-lab": 1798709629,
+"shixoq/Detection-as-Code": 1798710056,
 "shyam22664/attack-to-detection": 1798709629,
 "siben-t/soc-detection-lab": 1798709629,
 "silentsift/silentsift": 1798709136,
@@ -505,7 +716,9 @@
 "slim92code/purple-team-lab": 1798709629,
 "sohankanna/india-threat-tracker": 1798709136,
 "soniyaenparaj/adv-streaming-ids": 1798709136,
+"sonofnwosa/AWS-Detection-Engineering": 1798710056,
 "sriman676/SplitShield-XAI": 1798709136,
+"srinidhi-b-coder/sigma-rules": 1798710056,
 "staatik/fragchain-core": 1798709136,
 "stillopen/stillopen": 1798709629,
 "struttonpigeon/php2shell-detection-and-poc": 1798709136,
@@ -517,35 +730,50 @@
 "swayam5342/stillfires": 1798709136,
 "swcstudiospace/detections": 1798709629,
 "taha123618/CyberProjects": 1798709136,
+"tahmidashraf/sigmabench": 1798710056,
 "talhayilmaz-cybrsec/active-directory-threat-detection": 1798709629,
+"talhq-x/soc-detection-rules": 1798710056,
 "tamilselvan03-cmd/SCOForge": 1798709629,
 "teejay916/TryHackMe-Summit-Detection-Lab": 1798709629,
 "thao-b/sigma-rules": 1798709629,
-"thrash-d/clickfix-amatera-report": 1798709629,
+"therealrobbrydon/thj-detection-rules": 1798710056,
+"thor54321111/beyonder": 1798710056,
+"thrash-d/clickfix-amatera-report": 1798710056,
+"threat-decode/detections": 1798710056,
 "threat-hunter-eu/sigharvest": 1798709136,
 "threat-hunter-eu/sigharvest-rules": 1798709136,
 "threathunterX/fraud-detection-rules": 1798709136,
-"tishev-sec/detections": 1798709629,
-"trueTKactual/nemesiis-mitigation-kit": 1798709629,
+"timescale/rsigma": 1798710056,
+"tishev-sec/detections": 1798710056,
+"trueTKactual/nemesiis-mitigation-kit": 1798710056,
 "tsar0705/sentinel-lab": 1798709136,
 "ttiimmaa123/soc-triage-kit": 1798709629,
 "tungtq2702-lang/RuleAgentic-Prototypes": 1798709629,
 "twsnmp/twagentneo": 1798709136,
 "twsnmp/twcybereye": 1798709629,
+"uffael/detection-as-code": 1798710056,
 "umargambari/detection-platform": 1798709629,
 "umbrasec-labs/detections": 1798709136,
 "umbrasec-labs/umbra-blue": 1798709136,
 "umbrasec-labs/umbrasec.dev": 1798709136,
+"uniqu3-us3r/Detections": 1798710056,
+"user-name-lol/soc-detection-engineering": 1798710056,
 "valenty-dejar/Phishing_Chain_Detection_Lab": 1798709136,
 "vanticosec/nemesiis-hunter": 1798709136,
 "varpulis/pySigma-backend-varpulis": 1798709629,
 "varpulis/varpulis": 1798709136,
 "vertical-hold/wazuh-home-soc-lab": 1798709136,
-"vicuvi1/ruleproof": 1798709629,
+"vetementsvmnts/Active-Directory-Security-Operations": 1798710056,
+"vicuvi1/ruleproof": 1798710056,
 "vidhi726/siem-dashboard": 1798709629,
+"vivekasokan-sec/sigma-test-bench": 1798710056,
+"vm-wakeupNeo/sigma-contributions": 1798710056,
+"vortexmark/soc-detection-lab": 1798710056,
+"vvcybersec-04/soc-detection-rules": 1798710056,
 "wagga40/LogsTotal": 1798709136,
 "wagga40/Zircolite": 1798709136,
 "wagga40/Zircolite-Rules": 1798709629,
+"wahidhendrawan/Detection-Rules": 1798710056,
 "wahidhendrawan/yara-sigma-webui": 1798709136,
 "wayrongod/windows-event-detections": 1798709629,
 "whispering3/Sentinel-PE": 1798709136,
@@ -553,141 +781,246 @@
 "will-bates11/huntwright": 1798709629,
 "wilsonj3/blue-team-journal": 1798709629,
 "wimterdom/sigma-rule-searcher": 1798709629,
+"wormy638/SABRE": 1798710056,
+"xJ-Babyx/llm-alert-triage-lab": 1798710056,
 "xpert4cyber/lureflint": 1798709136,
 "xpert4cyber/wlmm-windows-logs-monitor": 1798709136,
 "xqtrai/irtex": 1798709136,
 "yagnamodi22/HoneyTrace": 1798709136,
+"yagnamodi22/SigmaHQ-Detection-Lab": 1798710056,
 "yashgulatii/Chakravyuha": 1798709136,
 "yasirhamza/AndroDR": 1798709136,
 "yasser-ms/artex-detection-as-code": 1798709629,
+"yazandaseh/home-soc-lab": 1798710056,
+"yazandaseh/sigma-detections": 1798710056,
 "yba-sudo/raspberry-robin-loader-analysis": 1798709629,
 "zach115th/Detection_Rules": 1798709629,
 "zachwenger/splunk-ad-lab": 1798709136,
 "zanan007/sigma-vs-ml-fileless-malware": 1798709136,
+"zarguell/tia-n-list": 1798710056,
+"zeldaim/api-defense-lab": 1798710056,
+"zeldaim/soc-detection-notes": 1798710056,
 "zendannyy/sigma-rules": 1798709629,
-"zerotracedev/detlab": 1798709629
+"zerotracedev/detlab": 1798709629,
+"ziyad05/soc-lab-wazuh-sysmon": 1798710056,
+"zkr-krf04/purpleloop-lite": 1798710056
 },
-"published": 0,
+"published": 210,
 "seen": {
 "00ae2924-a714-5613-ae38-ef9dc23282c8": [
-1798709136,
+1796312295,
 "d372adebd9a794e3639ef343",
-1798709629
+1798710056
 ],
 "01e580e4-685a-58ce-9c94-61c3627aed06": [
-1798709629,
+1797603315,
 "9a6149860105bf12ccddc7bc",
-1798709629
+1798710056
 ],
 "02078147-28c3-5658-a71a-d13f7327a9a2": [
-1798709629,
+1797562565,
 "b5a53a6b4feec969a01bbfcc",
-1798709629
+1798710056
+],
+"024612e6-a2df-5a10-8d3e-0fcc17af6112": [
+1798708661,
+"26e0afdc75c4f00977110c90",
+1798710056
 ],
 "026df2c7-ca9b-5406-99f8-e8a5e885b1bf": [
-1798709136,
+1797348325,
 "b61e59c689abbd29f87bc3f7",
-1798709629
+1798710056
+],
+"029f2cdd-16a8-5f04-87da-5e0314751b04": [
+1798709931,
+"712665aa08686cdd60f2dd0d",
+1798710056
+],
+"03108f4c-727d-5fd4-b7e1-b5759bafab3a": [
+1798709931,
+"b5ca7623deef6dc22e373875",
+1798710056
+],
+"0365a0d6-125e-51db-8e81-f73213194448": [
+1798043284,
+"363002615eae9ef0e2867824",
+1798710056
 ],
 "0371a4e7-8ba9-5cc2-8fad-db695f2ebfd5": [
-1798709629,
+1798422962,
 "cd36ee6cade19fb5771775e4",
-1798709629
+1798710056
 ],
 "04286c8d-1c1f-5037-950e-2f7214200ab1": [
-1798709629,
+1798661073,
 "014b959371c7c9169706edce",
-1798709629
+1798710056
+],
+"05774fe1-8ea4-5c06-bcf6-82be20b79339": [
+1798709931,
+"7c7ffa99f209ca0fdaac80c7",
+1798710056
+],
+"05d2fa85-3202-5ab2-acd7-8514cf41fa16": [
+1798303697,
+"7194af428a279cfe7215f91c",
+1798710056
+],
+"066ac9f1-8485-57d5-96f9-c1a0d85e4f8d": [
+1798481434,
+"e90fa841475c6add1cd0d591",
+1798710056
 ],
 "0695b654-ec7d-519b-9e4d-fa41b075ee3c": [
-1798709136,
+1798673262,
 "013541b603e586951914deff",
-1798709629
+1798710056
 ],
 "06ab82c9-6a6f-5f81-8178-a58c39c00cce": [
-1798709136,
+1798673262,
 "a7c78d0ff29c81330115f700",
-1798709629
+1798710056
+],
+"0749b04c-89b7-57a4-873d-c7c8b0caf785": [
+1798481434,
+"1531a37188f53ece013c4f51",
+1798710056
 ],
 "07d84dd2-9c65-556b-bcfd-d3791d4a3bf2": [
-1798709136,
+1797348325,
 "9f70bcade8935c8f6ead7fee",
-1798709629
+1798710056
 ],
 "09294b50-803a-586e-bb20-99ac2325d646": [
 1798709136,
 "5070ca40dfac7a6e90534088",
 1798709136
 ],
+"093820af-e573-5914-a3f1-119e730e1f3c": [
+1798262728,
+"81d393e47c8a149e4885ddcd",
+1798710056
+],
 "09503a3e-71e1-5ed5-abbe-6fbd73222b37": [
-1798709629,
+1797562565,
 "03823f038fd5546a12d58e13",
-1798709629
+1798710056
 ],
 "09910bc6-7ccf-54bf-9297-accccf1eb7e4": [
-1798709136,
+1797348325,
 "9b40d5261170762c13f8c31e",
-1798709629
+1798710056
+],
+"09ff0de9-2481-5e93-a3d7-ccc70ac92dbb": [
+1798132023,
+"65289e26f262e69ac0628acb",
+1798710056
+],
+"0a5a00f8-7953-5fcf-98ed-1fcb89fc50cd": [
+1798687940,
+"f19800676b724ef9dd11148f",
+1798710056
 ],
 "0a5b561a-d75d-558f-bff1-93903d63a74e": [
-1798709136,
+1797990046,
 "d3405bc293ef2cb343b41b94",
-1798709629
+1798710056
+],
+"0aa56a2d-4879-5667-a96b-e6ce6bab9d71": [
+1798027057,
+"b2af6d943eeaa6e0a3caeaa5",
+1798710056
 ],
 "0ac13e19-bbd2-51dd-b169-b78b2d31a865": [
-1798709136,
+1797348325,
 "837884bda7526a86390ebe7a",
-1798709629
+1798710056
 ],
 "0b5ced25-a483-522c-93e4-fcfda20ff6d1": [
-1798709136,
+1797348325,
 "338ab4ce64b6a4acc2699b9a",
-1798709629
+1798710056
 ],
 "0b75a1e4-fc22-5cb9-b769-3f992d6953e1": [
-1798709136,
+1798673262,
 "b756cc6d1f07d05df2c367b9",
-1798709629
+1798710056
+],
+"0c28c107-7a9c-5541-9e18-8fbacf6aff14": [
+1798687940,
+"b65a3f6f64fe52ffbff5b4a3",
+1798710056
+],
+"0d3192ac-0cad-59bb-9541-f804fbdcfe78": [
+1798709931,
+"7814da1d70e56582c66b4474",
+1798710056
 ],
 "0dc02253-2fc7-55a7-9676-d90b4a4a28e2": [
-1798709629,
+1790928252,
 "ed52009bfec6a3a42ac36e5d",
-1798709629
+1798710056
+],
+"0e0e61ca-3d66-56fd-8758-745981a1b980": [
+1798709931,
+"0f57212e93298b85b28341e2",
+1798710056
 ],
 "0e310262-7102-572f-b4d9-662d494d5568": [
-1798709136,
+1796312295,
 "4042cfbdc30c14cb61eaf543",
-1798709629
+1798710056
 ],
 "0e3bd5f1-2d53-5c6c-b1a3-c5906aa3528d": [
-1798709629,
+1798661073,
 "f02cfc074561ae89c00ec403",
-1798709629
+1798710056
+],
+"0f89f7d6-c402-54ba-bd19-ebf34e34ef56": [
+1798709931,
+"393e84687a6fae5432915333",
+1798710056
 ],
 "0fa632df-4e20-5aaf-999c-962e4a4e2b9f": [
-1798709629,
+1798661073,
 "f53cd9b0160314f72ec065e4",
-1798709629
+1798710056
 ],
 "1011a79c-3f31-59f3-b21a-fd4dc39f5491": [
-1798709629,
+1797589918,
 "e968af00b934fe098e326062",
-1798709629
+1798710056
+],
+"10127b9e-3de8-598c-966a-60dfd0d2207e": [
+1798709931,
+"7072ad9cac4ca7b95badce17",
+1798710056
+],
+"12cdd289-ef58-5795-a9b6-b1c96e0133ea": [
+1798574735,
+"031509256048f431eb3c2e11",
+1798710056
 ],
 "133de50f-a0f2-5c0a-ab78-a7a3225f843c": [
-1798709136,
+1796312295,
 "708831195113777a445c0052",
-1798709629
+1798710056
 ],
 "13503f4e-f46d-59a1-be6d-f275cb25af15": [
-1798709136,
+1796312295,
 "84ec0b4428fd2094044ba987",
-1798709629
+1798710056
+],
+"13aa68fb-d902-56d9-a96f-148aeb12b193": [
+1790025429,
+"e7111ea61fe1c35a78d9d12c",
+1798710056
 ],
 "13fb2019-f739-5513-8338-5ebcf399572c": [
-1798709629,
+1798661073,
 "f4816019331ec0a33b126d2a",
-1798709629
+1798710056
 ],
 "15a52545-bed1-5230-bcf7-d54365e4deb9": [
 1798709629,
@@ -695,19 +1028,24 @@
 1798709629
 ],
 "1613eb3a-41d6-5fb0-9208-c1133bb15704": [
-1798709629,
+1798661073,
 "7cfd4e5b4f09f71bc7e9012f",
-1798709629
+1798710056
+],
+"162bad41-ce11-5ca1-92ed-d9dab2bb081f": [
+1798709931,
+"bcdf376e926d47b68e8bdf4f",
+1798710056
 ],
 "16af947f-2768-567a-af83-73fc1b96537e": [
-1798709136,
+1793288347,
 "1ea5054cc4ece3b4f1a3e53e",
-1798709629
+1798710056
 ],
 "176796d5-1509-5cd3-af3f-0503c40da140": [
-1798709136,
+1797348325,
 "c95b4665777cd7879ce1bdfc",
-1798709629
+1798710056
 ],
 "180b1f3e-80cd-521b-9a69-6e17273c23ee": [
 1798709629,
@@ -715,194 +1053,344 @@
 1798709629
 ],
 "18a7e054-f129-5ab9-b8a4-d40500f1ad85": [
-1798709136,
+1796747831,
 "900230ba4c9a8382179c8007",
-1798709629
+1798710056
+],
+"18df5288-3db1-578a-9bd0-21ddf757ca6d": [
+1798709931,
+"a7ed6c7d598f71d1b8d5e35d",
+1798710056
 ],
 "19710d76-e3c4-564a-9fcd-9b703258d3b7": [
-1798709629,
+1798661073,
 "cde31baddb5dc0102120c58b",
-1798709629
+1798710056
 ],
 "19809d64-99ac-5d73-a40d-c20ce8ad5417": [
-1798709136,
+1796747831,
 "2cb8080d5dd0d82e64864ab1",
-1798709629
+1798710056
+],
+"19bab457-0ef1-5700-8789-bf4e2c3763c9": [
+1798578905,
+"15945a4a3abfdeee71c88ea5",
+1798710056
 ],
 "19ceaca6-6137-5b91-a535-b3cc7b3c09cd": [
-1798709136,
+1796312295,
 "3cc5499e3a69506135a0ec2a",
-1798709629
+1798710056
+],
+"1a5ce1d1-e2a6-53ba-8e6a-b18e2cdba350": [
+1798574735,
+"02fa6cbdf5403c18d476af4a",
+1798710056
 ],
 "1a6cfb08-21c0-5396-ae77-b79bc4507c28": [
-1798709136,
+1793288347,
 "f4d20013cf0a319907a36b42",
-1798709629
+1798710056
 ],
 "1aa0cca1-209f-5fcd-9248-33d719f0e2b7": [
-1798709629,
+1798229302,
 "11da2ce538fbcabfa8ab94aa",
-1798709629
+1798710056
+],
+"1b48f8df-7316-53ae-a2ea-1bbbd8ae9c5d": [
+1798709931,
+"4393af3f4ff44713a8cc7b33",
+1798710056
+],
+"1be639e5-58be-509e-a543-7e68d6e9c5c0": [
+1798574735,
+"80c6f96d645953631f0991f0",
+1798710056
 ],
 "1c0487f7-1fb7-579b-9b25-b60f860350d2": [
-1798709629,
+1796742856,
 "c01a33f39cd86d6500da0af1",
-1798709629
+1798710056
 ],
 "1d2707df-d691-5323-89fd-65a469c6a615": [
-1798709136,
+1797348325,
 "b213252829e3023c8e22139e",
-1798709629
+1798710056
+],
+"1ea702e1-71d0-5cf8-906a-c48d60446e66": [
+1798574735,
+"612768a7772d659568977c30",
+1798710056
 ],
 "1eed68ee-2c4a-500e-9764-e52c6490cc3e": [
-1798709136,
+1797348325,
 "07966fc0ace9bb0c04acc0cd",
-1798709629
+1798710056
+],
+"1f26bf10-b9fc-5ed7-af70-278e24f9147a": [
+1798578905,
+"03c64274e5bc851c60c307a2",
+1798710056
+],
+"1f53cc98-b8c2-581c-a10f-a0d5d9a32ad4": [
+1798709931,
+"8d0dc3a6fdfdb6d8d3477eee",
+1798710056
+],
+"1f919649-143b-5955-b743-b6fd6113e90b": [
+1798709931,
+"e799abb6765957188c6e4712",
+1798710056
 ],
 "1fe6df81-5dd2-52eb-9159-8f0ec9843292": [
-1798709136,
+1796963072,
 "56873fc1f7303b00394ca866",
-1798709629
+1798710056
+],
+"22f8d51f-0047-59c2-858c-136a99863fa3": [
+1798578905,
+"5de07d93bef172a64f2bce32",
+1798710056
 ],
 "233bfbff-6d52-5c87-9c98-f8405891daff": [
-1798709629,
+1798661073,
 "721d37bd20424071239dd241",
-1798709629
+1798710056
+],
+"244ba688-f92e-5c74-b637-2b36d4072d3d": [
+1797845662,
+"5f41b26e62d613b3fdf55f5b",
+1798710056
 ],
 "245637af-6ef0-56e8-a719-d807a40d3ae3": [
-1798709136,
+1796312295,
 "1fb5304159df81582033ac3c",
-1798709629
+1798710056
 ],
 "2482b0ad-ea1c-5e67-9b8d-a240be620b6c": [
-1798709629,
+1798661073,
 "dd89ea8734422382caaa1a11",
-1798709629
+1798710056
 ],
 "24bce138-3a40-5b1d-b8b1-2fb09a854127": [
-1798709136,
+1797348325,
 "c4e8b2102ba8d8a46ea0366e",
-1798709629
+1798710056
 ],
 "24eb3803-2ba4-52cb-9df1-92e534fd54fa": [
-1798709136,
+1798703364,
 "0d73545b6c29c0742f5fb2b9",
-1798709629
+1798710056
+],
+"250aaafa-28a8-5406-b7d2-956deee069ba": [
+1798709931,
+"cc5547f0e34fa189d414975c",
+1798710056
 ],
 "254d8c77-5d0f-507a-90a9-d9d99bd9abf2": [
-1798709629,
+1798661073,
 "01605ae7097e4d1f2236589c",
-1798709629
+1798710056
 ],
 "25876990-abfb-5232-a859-a2651e84c469": [
-1798709136,
+1798703364,
 "bce3bd0b96ee9419c0ecd9b7",
-1798709629
+1798710056
 ],
 "267a309c-5790-5b1f-a514-8ae370c31a76": [
-1798709629,
+1798661073,
 "bce92e4f9f92e8c25043c3d9",
-1798709629
+1798710056
 ],
 "2700be8c-4ef1-56d5-a43f-d6676d545d4e": [
-1798709136,
+1793288347,
 "604497dad14bcb843c0adb17",
-1798709629
+1798710056
+],
+"27041fe8-a0fd-5740-abd7-4a0490a6d93a": [
+1798578905,
+"e70123caff484d827c641528",
+1798710056
+],
+"27648d6c-fcb7-54b6-9ef7-05c671d92988": [
+1797845662,
+"b7a29dc55f2dd869f44c4e0e",
+1798710056
 ],
 "27ac0366-0c84-5a58-bf7a-34a184e0f411": [
-1798709136,
+1797348325,
 "5896609b666e11a98c4c8197",
-1798709629
+1798710056
 ],
 "28450b7c-a39a-501a-bafd-002a524d31b0": [
-1798709136,
+1794416134,
 "1fd563e50e008beab0ebc9bf",
-1798709629
+1798710056
 ],
 "29116a0e-d38e-5f71-9a34-d84b374f73ad": [
-1798709136,
+1797353305,
 "59dc7286b5d29657c522e27a",
-1798709629
+1798710056
+],
+"2947c6e9-05dc-5772-86c2-13bad180e78f": [
+1798578905,
+"1142922cb766c35b8ff17c5b",
+1798710056
 ],
 "2968eee9-2989-5825-9006-10b7df68dc72": [
-1798709136,
+1797348325,
 "f4d00e387c92bfa35ff736de",
-1798709629
+1798710056
 ],
 "2a3203f7-dddc-545f-bc3e-71e7eae55f3d": [
-1798709629,
+1797375496,
 "b83ef28aaec498cf65644d73",
-1798709629
+1798710056
+],
+"2a6b8a0e-0117-50b1-ad4a-6c3545eaa76d": [
+1798709931,
+"02ed1c63c39cee7c50cc57e6",
+1798710056
 ],
 "2b73351b-0b8f-54cf-a8a8-049c41bffd6c": [
-1798709629,
+1798661073,
 "9f928c857424376b11f4b736",
-1798709629
+1798710056
 ],
 "2b7f00cb-751d-5b64-a32c-075d90b7f70e": [
-1798709629,
+1798473086,
 "630b680ac0b18609f8ac55d5",
-1798709629
+1798710056
 ],
 "2bafca8a-838a-5d64-ae18-0c669ac41acf": [
-1798709629,
+1798661073,
 "c156cb1322a2b148ce20f86d",
-1798709629
+1798710056
+],
+"2caafe21-ddca-56d9-a6f9-f600ed7c8fbb": [
+1798709931,
+"49534a7f7225ecead14bac83",
+1798710056
 ],
 "2dc12795-177f-5721-985d-f70d37d9777b": [
-1798709136,
+1797348325,
 "1051a23150b259384e776839",
-1798709629
+1798710056
+],
+"2dc971cc-158b-5daf-ab48-49b1cea6d3ec": [
+1798637360,
+"1eed821476e91044d587488a",
+1798710056
+],
+"2e3630e2-0d74-5cbc-b692-2ecf524f905c": [
+1798604952,
+"b5643c480d25d6411c131ed9",
+1798710056
 ],
 "2f0acb15-f10c-5df9-bb54-7e46e50047d6": [
-1798709136,
+1798703364,
 "ba6f6af0feec90c5e2967494",
-1798709629
+1798710056
+],
+"2fd5cec3-8362-5ee3-8d9a-10246d609562": [
+1798578905,
+"6bcbc40c52e7b7670a62ba2b",
+1798710056
 ],
 "2fedd890-fe31-559b-9f4d-8172b6382ee5": [
-1798709629,
+1797375496,
 "cb7b203ff149ed3a0985e2bc",
-1798709629
+1798710056
+],
+"303692a6-9a0a-5e74-bffb-8f18447169b2": [
+1798709931,
+"9898d2b52305e968d5dc0afc",
+1798710056
+],
+"319b4950-b522-5b94-8ae7-4fa912436d77": [
+1798687940,
+"f90c23d7bc0209661668b0d2",
+1798710056
+],
+"320b5cf6-65a6-5f3c-bfcc-09d77faae663": [
+1798709931,
+"84ada28e94296b60bb428f22",
+1798710056
 ],
 "322d7c1a-12a2-5022-9f2c-3bc8b9e281ff": [
-1798709629,
+1798661073,
 "9d6050cb9e428701b4aaefee",
-1798709629
+1798710056
 ],
 "32b380dd-cc49-5309-a065-04396f64699d": [
-1798709136,
+1797353305,
 "b6188628640a7e12f5a7ece5",
-1798709629
+1798710056
+],
+"338b8488-25b2-534b-8e22-6ce76d31d1e2": [
+1798709931,
+"050a29f6bfa8da63840547cd",
+1798710056
+],
+"33b0c2a8-b5c3-58bf-acc6-c5b6cfe9466c": [
+1798017163,
+"8da019df27ced777f81daed6",
+1798710056
 ],
 "3401c81d-da43-5f0c-94ca-08886e71175d": [
-1798709629,
+1798661073,
 "728947a6570f9aaf6799b2aa",
-1798709629
+1798710056
+],
+"3459e2d5-0160-5047-b47e-6d6c3b441320": [
+1798709931,
+"9aa86d7b048febf80e01984e",
+1798710056
+],
+"34cf90be-06a5-5938-ac84-f6e034e71c2d": [
+1798687940,
+"af8a3725d1787a3bf2fb1802",
+1798710056
 ],
 "354a18f2-14f8-551e-ae20-7139abbfce14": [
-1798709629,
+1798661073,
 "5e56af325aef39d80a62af86",
-1798709629
+1798710056
+],
+"3583bc6f-31e4-57d0-8a9e-bbf4f881ed5e": [
+1798578905,
+"607023239d80b473949a81eb",
+1798710056
 ],
 "35d485c7-1d35-5e47-923c-58e1abefcd03": [
-1798709136,
+1798673262,
 "04741df1a5e779ce6e0e5df3",
-1798709629
+1798710056
 ],
 "36310121-5604-5ff4-8a00-5c4ed58f948e": [
-1798709629,
+1798689428,
 "249f8776e85bf68f19bd5f7d",
-1798709629
+1798710056
+],
+"36a60386-f33d-52ff-9f35-f3de9164cfe7": [
+1798709931,
+"8ef5c55b141ea7967db7698a",
+1798710056
+],
+"36ebe134-cc65-544a-9152-48731ff0c792": [
+1798709931,
+"7ca619f117b23263b5969747",
+1798710056
 ],
 "3817e59e-d0e1-5031-949b-874af6f49495": [
-1798709629,
+1797860132,
 "98ad8342aa6496be57f9d6bf",
-1798709629
+1798710056
 ],
 "38555fb0-17a6-5d9a-a098-78d30e34bff7": [
-1798709136,
+1797777255,
 "94dddab6a980075439d7c1df",
-1798709629
+1798710056
 ],
 "385c6355-ca54-523e-ac92-87fd83b6626e": [
 1798709629,
@@ -910,64 +1398,124 @@
 1798709629
 ],
 "3a767e24-a6f4-565a-9fec-3d37ef8c44f4": [
-1798709136,
+1796312295,
 "7610935749f59446b8c95bce",
-1798709629
+1798710056
+],
+"3ab2f6d7-346c-5afd-a12d-f9b0d66f667e": [
+1798578905,
+"c0452fc77eea685305b44d25",
+1798710056
 ],
 "3b6b1fd0-4d31-5685-9d7d-a9fa81759ac2": [
-1798709629,
+1790928252,
 "0d6094e7de88862b37e735b8",
-1798709629
+1798710056
 ],
 "3bed26b4-7ff5-569d-9d0e-2bcd12e5f44e": [
-1798709136,
+1798313388,
 "bd307723a17ea374a14c19d4",
-1798709629
+1798710056
+],
+"3cb67755-e358-5fab-b3ec-9b6c1e098ffe": [
+1798637360,
+"15f4a0e9771c777297c57cf9",
+1798710056
 ],
 "3ceeccfc-a04e-57d2-8eec-cee1843b70c6": [
-1798709136,
+1798703364,
 "64255f6fe4ac132e61f3e6dc",
-1798709629
+1798710056
+],
+"3d47760b-0485-55d3-9597-a582fdf53919": [
+1798709931,
+"16edcc29a92a72ee2428731c",
+1798710056
+],
+"3d522909-6327-5cb2-8129-64692de61dd6": [
+1798709931,
+"eb10d29b2ea00c593283b70a",
+1798710056
 ],
 "3f181a0a-0976-52d8-b9d6-1c65d67a9042": [
-1798709136,
+1798673262,
 "eef7fdae1b82b94cb8a6c152",
-1798709629
+1798710056
+],
+"3f505c53-6662-5e3f-a7bb-b8a4e986d057": [
+1798709931,
+"50122168326c5876b16312d1",
+1798710056
+],
+"4042b81a-b7ce-5e75-b8f2-2e957c310c93": [
+1798578905,
+"9267a9f3aa2f3a9ca88b4b71",
+1798710056
+],
+"4080c007-d407-52e1-9e71-d38b52fe7435": [
+1798303697,
+"4450d90ffa3f5e68d502af11",
+1798710056
 ],
 "417ea856-c2c4-5d32-ad90-a20a8233f4a8": [
-1798709136,
+1797672143,
 "85b3f50e50262fc8e35f3071",
-1798709629
+1798710056
 ],
 "41a24176-61b3-5a20-ad86-50fa55380be5": [
-1798709629,
+1797504301,
 "33c1e861c8306fe610528937",
-1798709629
+1798710056
+],
+"41fe7ecb-6442-5202-a96f-58d9baa11ec0": [
+1798709931,
+"155e30a6ea41b5f325869a5e",
+1798710056
 ],
 "422a84ed-4d9d-5b37-8f2a-6b690166b0b4": [
-1798709629,
+1798661073,
 "c30b1633fd7deefda7877586",
-1798709629
+1798710056
+],
+"42f08550-42eb-5b41-938d-9557d978dc12": [
+1798043284,
+"262baafd4adca46b7c82bd11",
+1798710056
 ],
 "436725e5-c11a-5976-b77c-33b05e6a7c5d": [
-1798709136,
+1798450921,
 "486419f5cafc44118fab6ecc",
-1798709629
+1798710056
+],
+"4399bd9f-e8a4-52b7-9edf-d3949922d9f0": [
+1798637360,
+"37dcf397e6616761992186d4",
+1798710056
 ],
 "43ab209d-f37b-5e3f-95a6-302547035e63": [
-1798709136,
+1797348325,
 "eef0b5156d80d2748ec36b76",
-1798709629
+1798710056
 ],
 "44b9f1da-ade4-542b-b151-a74285ff6297": [
-1798709136,
+1798703364,
 "ce39a4fb74811a69e002e176",
-1798709629
+1798710056
+],
+"44f830ca-6226-5fb0-854c-4be051ea4003": [
+1798709931,
+"5c809f398a717afdd677efeb",
+1798710056
 ],
 "45d7494f-7cf6-5a97-89ed-dd194a92733d": [
-1798709629,
+1798661073,
 "341a4b09781febbf4a53d515",
-1798709629
+1798710056
+],
+"461ae7ef-e567-5903-bd0e-570bc0ed639b": [
+1798637360,
+"d3479a79e2dc5b17d40ab8fd",
+1798710056
 ],
 "46473b46-930d-5193-ae18-56c4560e0067": [
 1798709136,
@@ -975,149 +1523,254 @@
 1798709629
 ],
 "46b8def5-822c-516d-8a2d-73b2e9cc211c": [
-1798709136,
+1796417647,
 "c27329b9f65f3af2bb337d6b",
-1798709629
+1798710056
+],
+"46ce5525-6b03-5953-9f0e-1f7003aff7b4": [
+1798637360,
+"d93cc0a4b95a602114ed64b4",
+1798710056
 ],
 "4799649b-2d5c-5aee-8140-b349c76563b0": [
-1798709629,
+1797562565,
 "f50411dbea2643fc351f5dbc",
-1798709629
+1798710056
 ],
 "47f4291a-380e-52f8-9a96-f7005cb62390": [
-1798709629,
+1797003681,
 "fadf7c57017d886ebaf9ac35",
-1798709629
+1798710056
+],
+"49586109-386c-50bc-b0a2-e97086d5533e": [
+1798637360,
+"9e4e4abe2af62917728f880e",
+1798710056
 ],
 "4a3f5be4-9939-5de7-8d82-f61f1dae7695": [
-1798709136,
+1798121549,
 "5d2c2a2fbf8ee75668546f74",
-1798709629
+1798710056
+],
+"4ab599e2-f843-5502-a7e1-311c5fd38dc1": [
+1798578905,
+"5f0b022cb4f136bb66b4e681",
+1798710056
 ],
 "4b85064e-6080-5c50-a6e5-4124ad55fb4a": [
-1798709629,
+1798661073,
 "0edd0448e65eb0ee22d7a353",
-1798709629
+1798710056
 ],
 "4ba09439-3645-5f59-a3e2-ac28678b02ba": [
-1798709629,
+1798661073,
 "eed087cf055c7864004bc535",
-1798709629
+1798710056
 ],
 "4bf17abf-8b09-5726-9f51-9ff03d98f76c": [
-1798709136,
+1798121549,
 "eca04071c6f1e5c31f2a552c",
-1798709629
+1798710056
 ],
 "4c085150-1d2f-533d-ad8b-90b038da2a92": [
-1798709629,
+1798422962,
 "08707f082d4e0220ad163612",
-1798709629
+1798710056
+],
+"4c191fab-b1f2-572d-9600-c5b2b2f0c127": [
+1798410474,
+"631755e967343b4b62490c00",
+1798710056
 ],
 "4c60712a-20f5-5b7c-9d17-604c95f7a042": [
-1798709136,
+1798699092,
 "1fcaef6f9cbecdc514d0622d",
-1798709629
+1798710056
+],
+"4d2d54a7-f67a-53e5-a648-087f963e1a53": [
+1798262728,
+"abf6b6cfff5e5f96642cdc8c",
+1798710056
+],
+"4f2603ea-de82-58f3-ac3e-f402d5f8fc07": [
+1798709931,
+"563231b6addddd2193440e7b",
+1798710056
 ],
 "5003a449-af06-5fed-b75a-8ed5e64d6f57": [
-1798709629,
+1798661073,
 "cf03b8017a901ec6caa7b608",
-1798709629
+1798710056
+],
+"52e2146d-a2dc-5e5d-846b-eb5865440755": [
+1798709931,
+"dd74f0cee16acaf5ccf3c329",
+1798710056
 ],
 "53160c7a-20f8-5549-aee8-c72163dceee4": [
-1798709136,
+1796312295,
 "54045c3bdc4e265c6c502a19",
-1798709629
+1798710056
 ],
 "53345c70-7312-5f40-bfa0-ffed5c2cec50": [
-1798709629,
+1798422962,
 "2fb865404c5d0c0ca57888a6",
-1798709629
+1798710056
 ],
 "537264bc-b944-587a-ad13-ffa7b25c4fe1": [
-1798709629,
+1798661073,
 "0250fa24fc4d85cd5057e4aa",
-1798709629
+1798710056
+],
+"548b4476-3895-52a6-b4c1-566a8f34f3f3": [
+1798709931,
+"70b79de8a78d009c615e3aa4",
+1798710056
 ],
 "554e961f-d44a-5997-a6c2-ce0fa4086940": [
-1798709136,
+1798673262,
 "f1eca41d9492a19526128783",
-1798709629
+1798710056
+],
+"5698e2c5-dcc1-531a-ae06-cab87a8c1bc2": [
+1798709931,
+"abe4ce4db97a776a684e74f9",
+1798710056
 ],
 "56a55cb0-ba88-57f4-86e6-f416e8f8a67d": [
-1798709629,
+1798382488,
 "add694d9a998277b4e23a80b",
-1798709629
+1798710056
 ],
 "56e923e4-14ae-5cc9-896b-b3d81948d838": [
-1798709136,
+1797353305,
 "d6fb92ae6b4ce827675261ac",
-1798709629
+1798710056
 ],
 "5780475c-b8d9-5952-8f48-ff05c55131bb": [
-1798709629,
+1798661073,
 "62579ee80924e57db29f41df",
-1798709629
+1798710056
 ],
 "57a50575-57c4-532b-82d0-af7d753dbef7": [
-1798709136,
+1797348325,
 "304a3f7958ef9f1cb5da4b12",
-1798709629
+1798710056
 ],
 "57d507ef-188f-5800-a855-0d3069a2bfb0": [
-1798709136,
+1798673262,
 "8db02133ea4f14fb66d72bc8",
-1798709629
+1798710056
+],
+"57f094f6-a8ea-535a-818e-3d0aa8f12362": [
+1798709931,
+"9c082f97fc06c82c637ce82f",
+1798710056
 ],
 "588b055e-4486-585c-8c94-c9608985ce5c": [
-1798709629,
+1796219210,
 "1eebeb243d7462ce74b13a9b",
-1798709629
+1798710056
+],
+"589eab39-d0a3-5ab9-916f-8abcc9d84c19": [
+1787985525,
+"37b4a558f2d56bd5f850e3c1",
+1798710056
 ],
 "5a3ea4bf-7480-5345-86a7-afb3eb149c20": [
-1798709136,
+1798675061,
 "f9a472356075c6b4bc6e728c",
-1798709629
+1798710056
+],
+"5aefbe35-be6f-5834-b612-5619ea0198f7": [
+1798709931,
+"476e6a9093ae2f13bbbe8537",
+1798710056
+],
+"5b959bac-1290-509e-8baf-2d312e782b79": [
+1798628192,
+"ebaa0e26c39e777ed182a175",
+1798710056
+],
+"5cf126e5-c9e2-5c7d-a9fb-cc677defeaa8": [
+1798709931,
+"45f20617aa423e4ddc19fef4",
+1798710056
+],
+"5d546388-7eff-5708-a339-154c8b9dc775": [
+1798709931,
+"7fa54e1367e80132af2322d4",
+1798710056
 ],
 "5dc05428-0156-5b58-9b42-527a86ae4a67": [
-1798709629,
+1794008130,
 "edd110319497d6cbf92920ec",
-1798709629
+1798710056
+],
+"5ecb0b74-8c68-50d1-b6c2-cf5e684cea0a": [
+1797379551,
+"c980c272c382ae6774d793d6",
+1798710056
 ],
 "5ef52f30-1f10-5287-bd20-26f493fa12b6": [
-1798709629,
+1797280319,
 "70c66716ae2fb561627953a6",
-1798709629
+1798710056
 ],
 "5ef75f97-943c-5d4c-8e32-10df694bf211": [
-1798709136,
+1798703364,
 "493c435197e2e254f7b23404",
-1798709629
+1798710056
+],
+"5fc3d7ef-99d8-5c82-adb5-38fdaab965db": [
+1798709931,
+"8c814d4d4065ecb96c3dfe06",
+1798710056
+],
+"602ca8d1-e91d-532d-9b08-6efec768f352": [
+1798604952,
+"153837c18e3e83c81b125020",
+1798710056
 ],
 "60551b01-4255-5b66-8ddd-378128e29094": [
-1798709136,
+1796312295,
 "ce7c2ad9df4fee4fc907b8a5",
-1798709629
+1798710056
 ],
 "60983bac-21dc-5ea1-9470-149e604a73d1": [
-1798709136,
+1797348325,
 "1c00a077aa6d9d593bff9b7d",
-1798709629
+1798710056
+],
+"60c5dc52-ef2a-5307-97cb-67f5d0065f21": [
+1798687940,
+"23536d29f8a66619157401f9",
+1798710056
+],
+"612a8ce1-aa57-507d-93f1-c4578c405ea7": [
+1798637360,
+"7967766c6a0a44ff9d5a7f7b",
+1798710056
+],
+"616f5864-891c-579e-ab49-b2128d4b05d5": [
+1798574735,
+"392022a7b7d8db49583ff963",
+1798710056
 ],
 "61ce4abd-8fc8-508c-9b8e-171ad853d401": [
-1798709629,
+1798229302,
 "32934081cd169509ea5412f7",
-1798709629
+1798710056
 ],
 "61f657ce-1b7d-5a95-b463-b6590a6b3de6": [
-1798709136,
+1796214572,
 "a70e6a1ea8569581c28c9b00",
-1798709629
+1798710056
 ],
 "623192cc-5961-5b4f-b402-f990a4d02ade": [
-1798709136,
+1798673262,
 "7dc58b65aca848f97c5250be",
-1798709629
+1798710056
 ],
 "630913f2-12cf-581b-8dd3-866c888e521b": [
 1798709136,
@@ -1125,419 +1778,664 @@
 1798709629
 ],
 "6336a1bf-31a3-58d6-ba0f-619499b23154": [
-1798709136,
+1797348325,
 "116309e9bd1859f10ef899ea",
-1798709629
+1798710056
 ],
 "63617172-b291-5248-823c-7a4530f942c6": [
-1798709136,
+1793288347,
 "fc3167a7331345976ec8ac0f",
-1798709629
+1798710056
+],
+"63b4347b-5706-523b-aacf-64e83c1adf8e": [
+1798637360,
+"8285837e6438e22401889ed7",
+1798710056
 ],
 "65958115-1beb-5e31-a1b3-16d4a6754dbe": [
-1798709629,
+1796742856,
 "45cb7bf727f4ff68fadc3ae1",
-1798709629
+1798710056
 ],
 "65e37380-963c-5209-87c2-8e1a35458130": [
-1798709136,
+1794574706,
 "8cf393207096e9d36666dda6",
-1798709629
+1798710056
 ],
 "670443c4-f63d-5736-bc4f-bfc773fe828c": [
-1798709136,
+1798566630,
 "570a7e204a48e7ec8dcac4a9",
-1798709629
+1798710056
+],
+"676c2c76-24b5-5915-9c7a-c235209737b3": [
+1798604952,
+"3fd94631d7cf1a79766304be",
+1798710056
+],
+"6791b073-f049-5d2a-9038-62545a68a0c4": [
+1798687940,
+"1fa7fbf5fc9c84d6ca34cc2a",
+1798710056
 ],
 "684c493f-d853-52f0-9ff0-59f15fb401f2": [
-1798709136,
+1798699092,
 "843b3fd9220cb153f227be4e",
-1798709629
+1798710056
 ],
 "68a3820f-2075-52ae-b87f-c7bf09f3098a": [
-1798709629,
+1798661073,
 "dc1f1de0618e2357fe5291e7",
-1798709629
+1798710056
 ],
 "69c7d900-f7fe-58dc-a33d-6538f4b41331": [
-1798709629,
+1798661073,
 "361e3f707c9ca157aefa212f",
-1798709629
+1798710056
+],
+"69ff837d-8772-5d88-9a8d-36231e626278": [
+1796493968,
+"02d0d75574f8cd9ab85d4e93",
+1798710056
 ],
 "6a41f6f9-5c79-509f-b6e5-7c261fd97b3d": [
-1798709629,
+1798661073,
 "286cd5afd75ae3d9b3e5e52d",
-1798709629
+1798710056
 ],
 "6a485fbe-a9af-5234-9e31-68c91ab97720": [
-1798709629,
+1798382488,
 "f59e49199a44dd0d41416617",
-1798709629
+1798710056
+],
+"6a9bd6a4-4d60-5249-b2cf-b0a894b5dd4f": [
+1798687940,
+"9c6cc4f27324895bca8a1d0d",
+1798710056
 ],
 "6b178e98-faaf-5b4b-b4f0-23fafbb9d29d": [
-1798709136,
+1798476905,
 "2a1462b1b96ac48a0c549ddb",
-1798709629
+1798710056
 ],
 "6c3c640a-f24e-5b81-ab37-a09dc489ab0d": [
-1798709629,
+1798661073,
 "f130f72ce4dd16bd9409d299",
-1798709629
+1798710056
+],
+"6d3f9c1d-a4fc-53b0-ab79-f846b1047034": [
+1798709931,
+"920ff9d6589f497655847234",
+1798710056
+],
+"6da1c3b4-c328-50d2-b54c-8ab7359acab6": [
+1798637360,
+"61bd91c15160735fd88599ed",
+1798710056
 ],
 "6fefa9d3-e404-5ab1-9ed1-561e4c55c1c1": [
-1798709629,
+1796742856,
 "ddde815646c81c706b6976e3",
-1798709629
+1798710056
 ],
 "7014ff80-33e0-5e3b-9d7d-56400a2ba21f": [
-1798709136,
+1796214572,
 "0e43c294f39a9e6e6e3a6cbd",
-1798709629
+1798710056
+],
+"70330879-f4ac-5c88-b869-ebbc75e4c775": [
+1798027057,
+"3154e720a1fafc0c8de8356a",
+1798710056
 ],
 "70344227-ab0a-54ac-bceb-c41a5ef3a6f5": [
-1798709629,
+1798229302,
 "237a29012c930d93d85cc0c0",
-1798709629
+1798710056
 ],
 "71477552-2dd8-523d-910c-ebdc05467feb": [
-1798709629,
+1798661073,
 "addfa36f89ad12567d1d8c1c",
-1798709629
+1798710056
+],
+"71527a00-1355-5f5b-8a29-0296a7e37cdf": [
+1798708661,
+"c1c3207c6407b1f684040c15",
+1798710056
 ],
 "71b5a67a-9fef-5f73-9aa5-0352c41bcc38": [
-1798709136,
+1797672143,
 "b5f935431ff6900f34a03725",
-1798709629
+1798710056
 ],
 "722eee5b-5b72-5819-a41c-7c8d36ea3de7": [
-1798709629,
+1797562565,
 "8208e06ce3e7b0c4a9ede8be",
-1798709629
+1798710056
 ],
 "73c202a9-8f9f-588f-bf62-8832ba9c5f2b": [
-1798709136,
+1797348325,
 "e580e5e6266584e927ca060d",
-1798709629
+1798710056
+],
+"74a57839-3a06-565d-a96f-e6b7d83a74c7": [
+1798637360,
+"6f4a340f19c7a52d99049632",
+1798710056
 ],
 "74d14abb-7032-5ace-803f-d96ebd5d240a": [
-1798709136,
+1798673262,
 "299773c8c8b8dd98e66bde89",
-1798709629
+1798710056
+],
+"7596a398-abcf-530c-bea7-a23ab62da016": [
+1798709931,
+"c6a3c4c4529c65477c7c3ed2",
+1798710056
 ],
 "759be9ab-60ed-52d1-ac6d-cf495f71de0a": [
-1798709629,
+1798661073,
 "6159ac9e76b0649cf34add1c",
-1798709629
+1798710056
 ],
 "76a5b8dd-3318-5ae2-a6ba-11ff13e08cd9": [
-1798709629,
+1796742856,
 "64d54584852c28c23b0b98f9",
-1798709629
+1798710056
+],
+"76b60583-eac5-52f1-b632-0ef77478eeb6": [
+1798637360,
+"c094773663f724151d412b20",
+1798710056
+],
+"77800153-2879-570d-ba06-85ae99af69b0": [
+1798046549,
+"dca6eb69d9bdd0a24cbadb22",
+1798710056
 ],
 "778f605b-3f82-52b1-ad52-33546500c614": [
 1798709136,
 "e4e010b527cf0084aa23f6db",
 1798709629
 ],
+"7926f0c8-119d-5b18-ad5a-286499659c2c": [
+1796493968,
+"ec812e162631c9c04678524b",
+1798710056
+],
+"79d30157-06d4-5fce-88b8-723b3b73a972": [
+1798709931,
+"eaed36fb792afb99778d4e12",
+1798710056
+],
 "7a19918b-062c-5c7a-9dbd-4c95a78ad819": [
-1798709136,
+1793288347,
 "adb0989bb9f140cbcd1ecbc0",
-1798709629
+1798710056
 ],
 "7a6cee23-5b01-53eb-9486-d2f536ecf020": [
-1798709136,
+1797348325,
 "9f5b9e9ab5600f5bac14dc2d",
-1798709629
+1798710056
 ],
 "7af4f204-66a5-583f-923f-91706e360875": [
-1798709629,
+1798661073,
 "42c529c7fb24e312536cb5fa",
-1798709629
+1798710056
 ],
 "7b6dd344-b431-569e-a9e3-7ae84083de37": [
-1798709136,
+1796214572,
 "ee09d03c88aeda8cb9f3bbd8",
-1798709629
+1798710056
 ],
 "7c6a73c5-fd9e-55d3-b1ea-908d3f982761": [
-1798709136,
+1798703364,
 "52dffcf20f910cc66a0f1d69",
-1798709629
+1798710056
 ],
 "7cea07aa-6a40-5ec2-bb7d-7516c7c22b63": [
-1798709136,
+1798699092,
 "331e12d97af80e6058a98a9f",
-1798709629
+1798710056
+],
+"7e15fe23-7380-55e4-892c-21eccd325c4f": [
+1798481434,
+"3ec345866229787f307538b9",
+1798710056
 ],
 "7ea9b6ac-4a4c-57c0-b694-3672c2a76c7b": [
-1798709136,
+1797348325,
 "e984c13fa31ee57bbed3c221",
-1798709629
+1798710056
 ],
 "7ed56120-2abc-536f-9a71-8bc4b68152d6": [
-1798709136,
+1798121549,
 "fbb04448430ec726ffa0d5c6",
-1798709629
+1798710056
+],
+"7ee8259c-5a59-53e0-8932-30430187355c": [
+1798637360,
+"552312927cde1ce6044350e6",
+1798710056
 ],
 "7efaff56-bda7-5e79-8107-234d4f8865f4": [
-1798709629,
+1797835358,
 "5f5728b1f98d563c7c67e95d",
-1798709629
+1798710056
+],
+"7f156497-faaf-571c-9c33-df4cda4cc34e": [
+1798708661,
+"95dc36b0a52f5441c7c71561",
+1798710056
 ],
 "804ba276-6720-5d38-88f3-a4befbcd7532": [
-1798709629,
+1798661073,
 "259262bd58a5c814c2033979",
-1798709629
+1798710056
 ],
 "80931450-c45d-5491-a50a-dddad020b662": [
-1798709136,
+1798673262,
 "5a45ad9784916c70e321d8c9",
-1798709629
+1798710056
 ],
 "827a885a-55b2-5f1b-8f46-b364d4e145ea": [
-1798709136,
+1798675061,
 "25a6a7c1be08427b341f7f43",
-1798709629
+1798710056
+],
+"82b308f1-0658-578e-a418-64f025a636c2": [
+1798578905,
+"c333e00802358621ef062d54",
+1798710056
+],
+"837241c4-ad55-54d1-8d07-192039e0e12b": [
+1798303697,
+"5284257885dfad42fb63108b",
+1798710056
 ],
 "83c57e4b-49c0-5489-b29f-d437cedb949c": [
-1798709136,
+1797348325,
 "a3c2d241f568d8c7ae7ad0fb",
-1798709629
+1798710056
 ],
 "83f269b0-6b16-5a99-9e5b-618c225f386a": [
-1798709629,
+1790928252,
 "45e26ee07f5cb217b5073abd",
-1798709629
+1798710056
 ],
 "840457ac-61be-5060-ab01-69e4726565f7": [
-1798709136,
+1796963072,
 "32ec3ceee3d072fac895aba8",
-1798709629
+1798710056
+],
+"8475b359-2b7f-5297-a66c-6fe8bea30bf2": [
+1798604952,
+"683e45dea61b958af7fee0a9",
+1798710056
 ],
 "85155f8a-1eb3-5bd3-9fc1-5daf73634e7b": [
-1798709629,
+1797280319,
 "d67f338130b2dcb676746d38",
-1798709629
+1798710056
 ],
 "8600364f-4d43-5320-81a2-266135068819": [
-1798709629,
+1796742856,
 "6c2df2899cabdc9416d11223",
-1798709629
+1798710056
 ],
 "861ad72f-ef03-557e-873c-d7298cf80376": [
-1798709629,
+1798661073,
 "62e51b430379216bd173ee52",
-1798709629
+1798710056
 ],
 "86255a70-400f-58bc-ae0f-3ef9a515bfbc": [
-1798709136,
+1798703364,
 "130ae3fe833910a68974a742",
-1798709629
+1798710056
 ],
 "862d0205-ed5d-5aaf-b03d-f80e4a4a9edd": [
-1798709136,
+1798708970,
 "61fa92698906aeb74b4fd7f7",
-1798709629
+1798710056
 ],
 "86fa0bc6-b155-5488-853f-a70bce848c6a": [
-1798709136,
+1793288347,
 "450f302fac2e0da01d368546",
-1798709629
+1798710056
 ],
 "877cd6d8-cd42-5095-8a83-c792f002a3d5": [
-1798709136,
+1798661075,
 "f714f2ca6260529e6021a92e",
-1798709629
+1798710056
 ],
 "88496eab-0708-570c-87ac-4a8e6e280184": [
-1798709136,
+1796312295,
 "1d3680e3fb348ed924e92a22",
-1798709629
+1798710056
 ],
 "885b037a-8521-52ed-a382-ac066bf06184": [
-1798709629,
+1798661073,
 "0749928616dd1691b05de874",
-1798709629
+1798710056
 ],
 "88b1133d-303c-5889-a796-083223bcab9e": [
-1798709136,
+1798121549,
 "3ecfd30b9e66e698ec47bd5c",
-1798709629
+1798710056
 ],
 "8933c189-f4d6-5a19-acd7-79b0f5b19db0": [
-1798709629,
+1798661073,
 "3354255ff658bc98ce95da06",
-1798709629
+1798710056
+],
+"8955eff1-936e-5b37-b835-f6f7e8e2cf77": [
+1798017163,
+"8b25453110e8abc655949d69",
+1798710056
+],
+"8986ffbb-b8d9-5f8e-abc0-130e01fba651": [
+1796493968,
+"3f4dddcc90474c2b74a5e4a3",
+1798710056
 ],
 "899967b6-cf63-5e93-a1ad-caeb9d0b3679": [
-1798709136,
+1798450921,
 "382cdb3cae802f27c3443018",
-1798709629
+1798710056
 ],
 "8a7f90e9-b906-56a1-8ec2-98bb482c6224": [
-1798709629,
+1798043369,
 "244329aa08edb3aae0f7a52b",
-1798709629
+1798710056
 ],
 "8aba6e1f-bff2-5288-9143-80a4410472e0": [
-1798709136,
+1797348325,
 "b1de705a2eff0d845b73ee8c",
-1798709629
+1798710056
 ],
 "8b7f267a-1abf-59b5-b954-24a7c0dbccfe": [
-1798709136,
+1798673262,
 "2d77da925fdbccf6d995e935",
-1798709629
+1798710056
+],
+"8b8b153b-1dab-55de-b5ed-7b99a20fa0b4": [
+1798709931,
+"f3e26673f7ac1f9048c43c07",
+1798710056
 ],
 "8c4d452d-c40b-562a-bf3b-6613416c0590": [
-1798709136,
+1797348325,
 "bacb8b4a5146526b28a3ff55",
-1798709629
+1798710056
+],
+"8c56ef22-2521-5795-9fdc-d30b901eb67c": [
+1798637360,
+"dce45d1a84c60944439afb7e",
+1798710056
 ],
 "8e71abdc-fdd1-5768-8120-5c006a7f04ce": [
-1798709136,
+1797672143,
 "011b243d0a32c3b8fac72e25",
-1798709629
+1798710056
+],
+"8f0d1642-126d-5b79-9c10-dca21a88fe92": [
+1798709931,
+"e2c3944b19f216982b62ab8d",
+1798710056
 ],
 "8f1cdc55-571b-5a6a-a9db-7b21eb6f5729": [
-1798709136,
+1796931468,
 "074c5f7be1515d5b3d3fb61e",
-1798709629
+1798710056
 ],
 "8f3c4c42-89d8-5e55-9c5f-1eec6335d5a7": [
-1798709136,
+1796312295,
 "154c275494ef7c8acd6b6b15",
-1798709629
+1798710056
+],
+"8f7b4692-fae8-5069-9325-42e8f8e0029c": [
+1798637360,
+"0ba5d0b7e088784a088f8804",
+1798710056
 ],
 "8f9aee1a-1d3a-54fb-9f1c-9ad82879fb5b": [
-1798709136,
+1798703364,
 "65230b3e642c47662630a6a4",
-1798709629
+1798710056
+],
+"9034351c-ce05-55c9-8032-e32a1574bb2e": [
+1798637360,
+"4ed3318fd771e430f2ba0663",
+1798710056
+],
+"9064a1ed-5585-5ff5-b06e-fd7f1be0748a": [
+1798574735,
+"2ef4b2b4e2205d749c448e4f",
+1798710056
 ],
 "908b740a-68a9-5ecf-b64f-27e5febfe877": [
-1798709136,
+1793288347,
 "eeaed4be6d6391f5594dfa63",
-1798709629
+1798710056
 ],
 "90cc232d-4e79-516d-833f-d609b0db43ba": [
-1798709136,
+1797348325,
 "7d61e7d883cccbe1096ccb10",
-1798709629
+1798710056
 ],
 "90ce158d-0c8a-5811-a76b-50c974353a8d": [
-1798709629,
+1797504301,
 "43187217b2710581138e99cb",
-1798709629
+1798710056
+],
+"91161332-4cb5-5b83-849b-7184243aeae6": [
+1798709931,
+"f6db2aa089fc0f821541c381",
+1798710056
 ],
 "9139e3b6-4308-5fc9-914c-6a89a2394edc": [
-1798709136,
+1798703364,
 "f4321f1552c54739c306274f",
-1798709629
+1798710056
 ],
 "918d507e-9b81-5ac6-be2f-68b7c9d2657e": [
-1798709629,
+1795593890,
 "cab34d2c6a7a2a10fa0551aa",
-1798709629
+1798710056
 ],
 "920ea6ae-0660-534c-814d-e7df71cd2126": [
-1798709136,
+1798673262,
 "c59dea06c2fde9866c367428",
-1798709629
+1798710056
+],
+"92a684c2-8029-5165-be6d-19f04bfa2bd3": [
+1798709931,
+"6d4acb7ac74330a313ea6cf4",
+1798710056
+],
+"92c64f1a-b355-5997-aafb-2f5f0592fd73": [
+1798637360,
+"56b71db4bd51b44e18238b7d",
+1798710056
 ],
 "93abd4c6-4360-5618-adde-555156d68be8": [
-1798709136,
+1797348325,
 "444d363ba605c326f27ef349",
-1798709629
+1798710056
+],
+"93b18e8d-ab4c-5c54-90bd-ce10b3c891ae": [
+1798481434,
+"be2f4f9a6ac68a7596d56bef",
+1798710056
+],
+"93f3048c-66c8-5bb6-9946-ee19ba0bb4ed": [
+1798709931,
+"abe66cb5d01e843a18d2a03c",
+1798710056
 ],
 "940aa9ae-65f4-5ebc-8e10-c4beb48a26f6": [
-1798709136,
+1793288347,
 "e186667ec50154ff3fbbc478",
-1798709629
+1798710056
+],
+"945d1a19-96bc-5acd-b4d2-76d1c5f890e4": [
+1798027057,
+"3ebe80606cab0facc89d8a5c",
+1798710056
+],
+"94978d81-7b2e-53b5-baf1-f2d03c953a71": [
+1798578905,
+"ffc5c4a2901e079e35e31b96",
+1798710056
+],
+"94c8f86a-82e9-5c1d-a9c2-9a9a0f60d1fe": [
+1798604952,
+"a7a502d481ed554d658ab6ba",
+1798710056
+],
+"95156a18-c841-565a-8acb-e6fa19f65659": [
+1798709931,
+"4702bb5f5c2b7f4d4b188e9e",
+1798710056
 ],
 "9555dc2a-1c5b-5d04-ae4a-837cfe3fc423": [
-1798709136,
+1798673262,
 "4beed7a380568d2cffc5bd3a",
-1798709629
+1798710056
 ],
 "95747741-dae3-5db8-8a4c-c4ad9e9bd2c6": [
-1798709136,
+1797353305,
 "901abb4236ca4d887a7368a9",
-1798709629
+1798710056
 ],
 "95d00cfd-58e9-5ac7-aaf2-834be1b637b8": [
-1798709136,
+1798699092,
 "df055d20b221c9b7d88b4e79",
-1798709629
+1798710056
 ],
 "960b63e2-ee5c-57d1-970b-e1d611a806d7": [
-1798709136,
+1793288347,
 "620011bf9601c8da5a478673",
-1798709629
+1798710056
+],
+"979e3be1-5e26-5663-bbec-ca704011455f": [
+1798709931,
+"1c7a34f30c151152542ab566",
+1798710056
 ],
 "97b4e104-d52c-5477-8c91-900f4f1763b9": [
-1798709136,
+1793288347,
 "10edfbf44c8866439ba3e42f",
-1798709629
+1798710056
 ],
 "98d14884-9538-5803-93de-8aa6483da50e": [
-1798709629,
+1796742856,
 "cf7bd7ccb7d91c6aac293fa3",
-1798709629
+1798710056
 ],
 "99e233bc-6213-5c0b-9cc1-7fdc2ac61524": [
-1798709136,
+1798673262,
 "4fb2c1993ed450e499a0f03d",
-1798709629
+1798710056
+],
+"9a1b8bde-e487-5894-81fd-02d55892d98c": [
+1798709931,
+"04f17f16f944b184064c12f1",
+1798710056
 ],
 "9a2480ee-3dc4-53d0-9d34-50fb8d3b6437": [
-1798709136,
+1797353305,
 "b3e453b4745b4eed5d8ff5ff",
-1798709629
+1798710056
 ],
 "9a752897-e93a-5658-9cf0-227831b642fb": [
-1798709136,
+1796312295,
 "ca6803c84d7a06621b5da880",
-1798709629
+1798710056
+],
+"9aa48ef7-a78b-55f1-9d2e-b1c50dd35a50": [
+1798046549,
+"44a7b49e9c0aba45df1fc8e5",
+1798710056
 ],
 "9c6c2a73-906c-5cc2-a9c3-e6384343f4c9": [
-1798709629,
+1798382488,
 "d4983f3b57d7d77a5ab64c0c",
-1798709629
+1798710056
+],
+"9d3e27f1-b153-5efe-b08e-4eb522eadd4e": [
+1798708661,
+"0d8bdf879aaee530c392b927",
+1798710056
+],
+"9d44a195-391d-54f1-adb2-c8aa9d209253": [
+1798578905,
+"ed384b33f00b1bba0a273f24",
+1798710056
 ],
 "9db32ce1-3bb3-57a6-9e37-28a85d3ab9d2": [
-1798709629,
+1798661073,
 "1166ae154598fb71d17b48b2",
-1798709629
+1798710056
 ],
 "9e170537-61a0-509a-a718-06fbb9662b17": [
-1798709136,
+1796312295,
 "d24763811b2fb2df04496590",
-1798709629
+1798710056
+],
+"9e7491fe-535e-5cbd-809d-b00f5dc3adb6": [
+1798578905,
+"a7f4d073eb3d7b851b656777",
+1798710056
+],
+"9eb64601-c437-5354-9f25-8020abe6ef58": [
+1798017163,
+"ff96b01e681a3a64d61c1af5",
+1798710056
 ],
 "9f38e468-86be-5621-aa59-9af6efe60146": [
-1798709629,
+1798661073,
 "01a3356527639317e9bcc064",
-1798709629
+1798710056
 ],
 "9f59f079-a55c-56ca-a310-77368b56bf45": [
-1798709629,
+1798439951,
 "ac03d99d7a03c5a1179b294a",
-1798709629
+1798710056
 ],
 "9f7627ab-1e80-515d-9ee4-d0c8f15f8c1f": [
-1798709136,
+1798121549,
 "03c85d97ba1d9fac45417163",
-1798709629
+1798710056
+],
+"9fae3821-d8f9-545c-8f89-42f758cb208f": [
+1798395917,
+"2ad7a4d5368a8f3c55363d11",
+1798710056
+],
+"9fee7121-3312-5734-a142-c1d05ae58bc1": [
+1798574735,
+"50975ab0c0105faa06282003",
+1798710056
 ],
 "9ff3d04a-e1cc-561c-ab2e-9fc70b3aa917": [
-1798709136,
+1798673262,
 "9a630e3c49f5347c9b38bac5",
-1798709629
+1798710056
+],
+"a04827e7-1e98-5efa-8f8d-ebff00ffe412": [
+1798709931,
+"8c9f3a22e51a88f4bab7ee65",
+1798710056
+],
+"a04a31e2-6b1e-5451-a90a-8f0778727e9f": [
+1798687940,
+"aa5ff8b6a7ac5337302cb953",
+1798710056
 ],
 "a07dfb25-6c6c-50c6-a503-6104c054f400": [
-1798709136,
+1797894688,
 "974dc4be09ff7dc9b4fb56a0",
-1798709629
+1798710056
 ],
 "a0a08ce6-2c17-5511-b0fc-e898582e274a": [
 1798709136,
@@ -1545,39 +2443,74 @@
 1798709629
 ],
 "a124bb3d-8fe8-516f-b930-e264342494ef": [
-1798709136,
+1797353305,
 "a387c9b5c3e0e323a5c2a85f",
-1798709629
+1798710056
+],
+"a1d52c8f-e178-5046-b74a-a51e6694ada0": [
+1798709931,
+"d2a59410ca75132bb3414866",
+1798710056
+],
+"a2e5eb6c-a2ac-5e91-8d16-f6ca95cad099": [
+1798709931,
+"d41f3c11421781b200e9e89d",
+1798710056
+],
+"a2fba78b-2b28-5fbc-bb07-c0002461b7b5": [
+1798709931,
+"be2a2a3e64ce0a8b608bfcc6",
+1798710056
+],
+"a328f963-910b-580b-ac6f-9f6b50c19016": [
+1798132023,
+"46059656b4589cc5679d8281",
+1798710056
+],
+"a37959cd-4b90-5f42-b2ae-1b87af35313b": [
+1798687940,
+"4806e780a11b76fe36ccdb40",
+1798710056
 ],
 "a3a0958e-d6a0-5e42-ac7e-fca27ed10044": [
-1798709136,
+1797348325,
 "f811ae584761a37640ed4dc9",
-1798709629
+1798710056
 ],
 "a41275b3-4160-5321-992d-1293035a6373": [
-1798709629,
+1798661073,
 "6d7ec26850c7c2891e3c94ef",
-1798709629
+1798710056
+],
+"a4994f29-0267-5440-8231-dbe2cf1d9e3a": [
+1796493968,
+"115157b0af48383dfdf42ed2",
+1798710056
 ],
 "a4f39265-3b74-592a-af55-998965667a9f": [
-1798709136,
+1793288347,
 "ec33bc27b2a111ec86dc1e19",
-1798709629
+1798710056
 ],
 "a50ba31b-a03f-54fd-b889-5e4e0907adc8": [
-1798709136,
+1793288347,
 "a6f448f08ab68cb1d6774293",
-1798709629
+1798710056
+],
+"a66d0823-832d-5ea2-ba1b-0d0ebf9f1bb9": [
+1798637360,
+"1503828087c532b3f44eaabc",
+1798710056
 ],
 "a6a6b822-55bd-54f4-b3fe-06f7d93b8124": [
-1798709136,
+1797348325,
 "c18d6eedc415101e2061b8fe",
-1798709629
+1798710056
 ],
 "a7550a50-fc16-5c19-a0e7-909054427076": [
-1798709136,
+1798703364,
 "f0f61e77b114d5ef0863d8aa",
-1798709629
+1798710056
 ],
 "a7c21899-608b-5139-8562-cbb3ce85defe": [
 1798709136,
@@ -1585,109 +2518,139 @@
 1798709629
 ],
 "a7d6d6cb-9a7e-5257-b0f1-7cb4ca23f72d": [
-1798709629,
+1798229302,
 "0c7da47bd7bf32b86f676fd5",
-1798709629
+1798710056
+],
+"a817acaa-11dd-5c71-a538-afc8b005b248": [
+1798439951,
+"b1fb96e2fd1fd8b9a699d7cf",
+1798710056
 ],
 "a8e25718-f27b-5655-959a-3b9f0af0a521": [
-1798709136,
+1798703364,
 "bbfe70bf5126b42961120c90",
-1798709629
+1798710056
+],
+"aa64b9af-9fc4-54cd-a662-f589fbc43feb": [
+1798709931,
+"51a65610bca9615a1cc19f87",
+1798710056
 ],
 "aa726255-2987-52f6-baef-1a5ebc1dd97b": [
-1798709136,
+1797348325,
 "abe34d77375320d5734de84e",
-1798709629
+1798710056
 ],
 "aaddcbe7-ff5f-5420-ab36-e2ec9a0c0a00": [
-1798709136,
+1796963072,
 "8e68712c26284efd2441ecc7",
-1798709629
+1798710056
 ],
 "ab0ed6b8-4277-5bca-a0a8-05205374d82b": [
-1798709136,
+1797353305,
 "92925054397e0e79a10a4174",
-1798709629
+1798710056
 ],
 "ac1e15ea-bfde-533a-8454-9b8aad71069e": [
-1798709136,
+1796680502,
 "2db2ce7bf2226f473c26f5b3",
-1798709629
+1798710056
 ],
 "aca119de-4af8-5d58-8c7d-349c0b5fff81": [
-1798709136,
+1797348325,
 "4f0b6ccd12942a82976a7151",
-1798709629
+1798710056
+],
+"acd344fd-0ff7-5f41-a837-e5347e489771": [
+1798128139,
+"9a93c5f0e7f084db22b32e68",
+1798710056
 ],
 "acdf4ecf-070b-51a3-b140-adc84dcf9702": [
-1798709136,
+1796680502,
 "7167e0160dd3689bcbf0342f",
-1798709629
+1798710056
 ],
 "ad1bd45b-3d8f-5a2b-8e09-3913812f9fe4": [
-1798709136,
+1798661075,
 "c9188f5c4ffeed0b4b3d8196",
-1798709629
+1798710056
 ],
 "ad8ddfd4-426a-5383-a2d3-0487e590dde6": [
-1798709136,
+1797348325,
 "6fd2e9dd2b1557f75f6aa583",
-1798709629
+1798710056
 ],
 "ae098a0a-089a-5c79-8488-89d748bd6230": [
-1798709136,
+1796312295,
 "d0d993a1a51c9413d1bf3e7f",
-1798709629
+1798710056
 ],
 "ae284329-00ba-599f-afe0-316bf724b57a": [
 1798709629,
 "e0738bd8df53482706d81600",
 1798709629
 ],
+"aee32fa4-4bf5-562a-bc67-58ba5e58ccaf": [
+1796562231,
+"66d3ba29882c8090aba7306d",
+1798710056
+],
 "af24aa89-9ee3-56d8-b479-22368d582999": [
-1798709136,
+1798673262,
 "f1757a6f97ead5949ddd1e13",
-1798709629
+1798710056
 ],
 "af3de79a-0f96-5a7c-b45d-8c05881562d4": [
-1798709136,
+1798703364,
 "1eeb8941f038bd11113ded19",
-1798709629
+1798710056
 ],
 "b01e00bf-49fc-5ba9-baaf-44d0d154d3b8": [
-1798709629,
+1798661073,
 "bf0ea7581eb7f7db54bf5520",
-1798709629
+1798710056
 ],
 "b02cf444-8d6c-5200-9406-d8feb0267030": [
-1798709629,
+1797311271,
 "9e5d8553aa5e0ff81730b4d2",
-1798709629
+1798710056
 ],
 "b0bc4d11-844b-5751-8a90-a46023e854d5": [
-1798709136,
+1796312295,
 "6c4f7e0195112c81e0b76561",
-1798709629
+1798710056
+],
+"b1b12885-f10d-5f49-94ed-e84d15f360c4": [
+1798481434,
+"afb89e282f4594cd5ccb4b3b",
+1798710056
 ],
 "b1dfcff9-57a2-556f-800d-4e2e943f71b4": [
-1798709629,
+1797311271,
 "48989aa0c5b8ff8f2ce9b877",
-1798709629
+1798710056
 ],
 "b2134413-7b4e-5c1a-ae14-db2258f0a66e": [
-1798709136,
+1797348325,
 "ba5ac69e5d5f874d62bfa0c0",
-1798709629
+1798710056
 ],
 "b2ee3492-d026-5316-b8bf-5036f36803c9": [
-1798709629,
+1790928252,
 "dd478bc8cba7921b5b39dfb6",
-1798709629
+1798710056
+],
+"b2f5af6b-1f56-51f6-95f3-218436eef7da": [
+1798410474,
+"0a57f5c6d2b0d5be716be0ba",
+1798710056
 ],
 "b49cfa12-4b69-5270-908e-f9e33e88d368": [
-1798709629,
+1796913845,
 "9b834b03a01da72ae963239e",
-1798709629
+1798710056
 ],
 "b596c409-24cc-5c36-9056-a95d45fef720": [
 1798709136,
@@ -1695,474 +2658,784 @@
 1798709629
 ],
 "b744aa78-573b-531a-98be-d4cd687e9b0e": [
-1798709136,
+1798699092,
 "5043ec9402fa833bc610bc3a",
-1798709629
+1798710056
+],
+"b74f9696-21c2-5450-83bb-fc1b18185d57": [
+1798166420,
+"7fbf8576f627b7fc84645650",
+1798710056
 ],
 "b7ad0526-0dbe-527e-ab5b-e09fb7ff3d56": [
-1798709629,
+1798661073,
 "c13fb897864179a684a3c77f",
-1798709629
+1798710056
 ],
 "b7e37e31-1899-5a8e-b240-ecba699842f3": [
-1798709136,
+1797777255,
 "e1a6faa698bcc7339b6e3767",
-1798709629
+1798710056
 ],
 "b82889e3-ff18-546a-8268-8ca462acd1e8": [
-1798709629,
+1798422962,
 "a7bba44a7d8a4b115ba52617",
-1798709629
+1798710056
 ],
 "b84f8d84-f67b-5942-8b68-5719d1fdc34d": [
-1798709629,
+1797311271,
 "7c49ec002d542d5d6f16dec6",
-1798709629
+1798710056
 ],
 "b864f898-aa3f-5e29-99f9-767c560d77d5": [
-1798709136,
+1797348325,
 "51954ef14daff25adbe456eb",
-1798709629
+1798710056
 ],
 "b8f09497-e1b1-5565-a5b1-25a66341c6c6": [
-1798709136,
+1797348325,
 "dbe5aa072abf0c84d49c9d08",
-1798709629
+1798710056
+],
+"b9700598-39d3-5dd5-9ed9-fcd82a1fb4c5": [
+1798637360,
+"a525a728cb0f030829655d2d",
+1798710056
 ],
 "ba20d059-ca1c-5847-9c39-af4b3fc7f5bc": [
-1798709136,
+1796417647,
 "43b1649d517f3bc9eed26d36",
-1798709629
+1798710056
+],
+"ba218536-4111-58fa-bcfe-f3ee721ca3df": [
+1798709931,
+"a84b5a95b956d120fd4d57db",
+1798710056
+],
+"bacd00dd-861a-5631-9eac-9f44e09ef569": [
+1797777255,
+"0b8e36c2a8e287bb1534b011",
+1798710056
+],
+"bb8f2dd2-6748-5d3c-b9a4-3d52a4541c0a": [
+1798709931,
+"12aeffb6141cc67ea03875d2",
+1798710056
 ],
 "bbd1ddf4-4fdb-5117-a9d4-db80614e368f": [
-1798709629,
+1798661073,
 "fd4030b5947e9ea282a611b4",
-1798709629
+1798710056
+],
+"bcad4077-9f78-5f78-a4bf-a7bbb7d6c7ed": [
+1798709931,
+"65d2dfdec143964ff9d91233",
+1798710056
 ],
 "bcce9a32-20d8-59b8-a47a-ddb6190a1651": [
-1798709136,
+1796417647,
 "c2cb8c8516f303d5e0773d03",
-1798709629
+1798710056
+],
+"bd039239-fa39-5c8a-87b6-45985de813db": [
+1798017163,
+"bca95f4416983ffe822cb803",
+1798710056
+],
+"bd74193f-0500-5773-be66-e66637e4ea6c": [
+1798001308,
+"1d794ead70c10d3a1b455697",
+1798710056
 ],
 "bdf73ccf-ef8f-5750-bb6e-8d5aa7b01a57": [
-1798709136,
+1797348325,
 "c72d6b7fbb0aa4ab04475540",
-1798709629
+1798710056
 ],
 "bed5d69e-3518-5444-a22e-51b1cfda9db9": [
-1798709629,
+1798661073,
 "a0c82b5e495372e78b6ccb0d",
-1798709629
+1798710056
+],
+"bee5ffc8-18ce-50e4-a794-f3015d242456": [
+1798651941,
+"989f3b37ecf8b5c36a19653b",
+1798710056
+],
+"bf52ad1e-e73f-58ae-85df-af8892430b22": [
+1798687940,
+"4f38d09dbf4a836561ae3708",
+1798710056
 ],
 "bf68986a-b0f8-53ef-84e8-0ba2cb118694": [
-1798709136,
+1798673262,
 "c4f8ff25f496b513fad6a9cd",
-1798709629
+1798710056
 ],
 "bfa2d57c-7d6d-5053-9a28-8509a4046e4f": [
 1798709136,
 "b231cf3f61938ea9317029a1",
 1798709629
 ],
+"bffd907a-5610-51e5-91f0-7ad1efedc1a8": [
+1798709931,
+"2bd59599921360469558bbf7",
+1798710056
+],
+"c059fe8e-8439-5f1d-96dc-3d6410b87882": [
+1798637360,
+"85664fbc88676c8f5d45b545",
+1798710056
+],
+"c0d85d38-a434-5f45-9480-71424f4d56a1": [
+1798709931,
+"245aff11641a9f92b6d23d89",
+1798710056
+],
 "c1612ccb-e854-542a-a5c6-2e0470c9a507": [
-1798709136,
+1793752616,
 "6320d3bcac4df12990e339c4",
-1798709629
+1798710056
 ],
 "c1d4a505-1d8a-5237-91be-a5a0236688f7": [
-1798709136,
+1797348325,
 "72db8f0ad83bce3065462c3c",
-1798709629
+1798710056
 ],
 "c2344ab7-8c26-504f-b8c0-2179dc6671e4": [
-1798709629,
+1798689428,
 "fdded510b2d9f4ca425e861f",
-1798709629
+1798710056
 ],
 "c277f389-6a05-5386-8d03-228db1b54a55": [
-1798709136,
+1797348325,
 "3da9045967bb175864b45d95",
-1798709629
+1798710056
+],
+"c2b15561-0a5f-58f6-b9fd-06a32731e77d": [
+1798709931,
+"7ef5b813d42f2387489a6688",
+1798710056
 ],
 "c2f0ce3f-4256-5859-b580-108993f9fb7a": [
-1798709136,
+1798673262,
 "0b020e4cc4c18249f18afb16",
-1798709629
+1798710056
+],
+"c3026c89-a8a4-5ed0-8093-204f5371ba84": [
+1798017163,
+"bd99930871ad99013e137c29",
+1798710056
 ],
 "c30ea2fd-8f35-5177-8ccb-0a9ae47bc399": [
-1798709136,
+1796747831,
 "e6601a25ee50db541d01d8e9",
-1798709629
+1798710056
 ],
 "c3575796-30f4-572b-a8aa-9757f8dd2d77": [
-1798709629,
+1790928252,
 "e338cd663c97aab7abe47303",
-1798709629
+1798710056
 ],
 "c4a06031-eeab-5e59-9f44-fc3121f02c9e": [
-1798709136,
+1796312295,
 "8c4e4be3869f21bfda4610c2",
-1798709629
+1798710056
+],
+"c4e5adc7-d0d4-5974-b92a-9e4aa963c69f": [
+1798578905,
+"102538d693eeab9687987c3d",
+1798710056
 ],
 "c56e533a-9054-5906-91be-8db632ca1281": [
-1798709136,
+1798673262,
 "8a5cfff385de91812ea2204b",
-1798709629
+1798710056
 ],
 "c5adaeaa-bb89-56ed-a42b-726fd15cde76": [
-1798709629,
+1793298263,
 "8bb706bf60d199c19f27bfb4",
-1798709629
+1798710056
 ],
 "c5d2fc45-acef-5df4-9970-67e980641622": [
-1798709629,
+1798439951,
 "d09c85b7eba5dac43186866d",
-1798709629
+1798710056
 ],
 "c7b91424-cd26-53a0-b266-ffd12ba6e1e8": [
-1798709136,
+1798673262,
 "8c8f2a97c5962c7e30ef892f",
-1798709629
+1798710056
+],
+"c7f90151-c5c9-55d2-93a1-84d6af6e8e6e": [
+1798637360,
+"76946aa9e416383684e94b30",
+1798710056
+],
+"c8068395-89de-5b23-b693-9b1e9e06eab1": [
+1798604952,
+"f166a35e0e8e4b9ad2c230bd",
+1798710056
 ],
 "c8360914-e0bc-5a42-8a53-3e688174a4b6": [
-1798709136,
+1797348325,
 "d70baff32dbc54d401a04662",
-1798709629
+1798710056
+],
+"c91ce623-44d3-5844-b8b2-c3ff46695162": [
+1798709931,
+"c3d13e2eacdb674e8d1e6b0f",
+1798710056
 ],
 "c9234fdb-0478-5e23-a901-e94c0ef473eb": [
-1798709629,
+1798661073,
 "83e749e7787700067f7b35ec",
-1798709629
+1798710056
+],
+"c9881189-296d-5ab6-803d-0ce0f2236ea6": [
+1797845662,
+"510bd829b3f26456ebec5857",
+1798710056
+],
+"c9ded10b-7de8-584e-aeed-36b55f40dcb5": [
+1798709931,
+"aa2f5f0a9bb231b21c2d825b",
+1798710056
 ],
 "ca702e08-34ac-54f5-b1bd-65234cdc3627": [
-1798709136,
+1793245479,
 "f781490e2aec4f068ae7525c",
-1798709629
+1798710056
 ],
 "cb242618-e5d6-5413-8083-c463100f7809": [
-1798709136,
+1797348325,
 "ee5e2d5172d5140b13d274a8",
-1798709629
+1798710056
+],
+"cb535502-c2fe-5cd2-8c52-d11a3ffd215c": [
+1798709931,
+"6f9f2e63d1eb74db1e8bbd72",
+1798710056
 ],
 "cc0ec777-e940-545b-b857-0ffe2adbef84": [
-1798709629,
+1798043369,
 "a7f7aebb9a4e0d0866fa5a22",
-1798709629
+1798710056
 ],
 "cc2438c0-f183-58db-add4-432c2f5dd9b6": [
-1798709136,
+1794039122,
 "6ce59a1122c079895b3e839a",
-1798709629
+1798710056
 ],
 "cc943c26-1240-5d10-a13b-cea6859ab90c": [
-1798709629,
+1798661073,
 "b84ac20b75011c420ced456e",
-1798709629
+1798710056
+],
+"ccc95175-e10f-55cb-8dc1-88e4da84834a": [
+1798709931,
+"0b7d6ad32f372520aec81b75",
+1798710056
 ],
 "cd84a4b2-899a-5349-b347-cd272d415d26": [
-1798709136,
+1798313388,
 "4409c7a996f3974661fa863b",
-1798709629
+1798710056
 ],
 "ce5cad99-4b86-5291-ae20-670babb32eeb": [
-1798709629,
+1798382488,
 "03c323f618039cde4a17cf63",
-1798709629
+1798710056
+],
+"cf9e4a33-f5ab-5ae3-b5e9-812cbde2b922": [
+1798709931,
+"2c0ea915881732342ab4711b",
+1798710056
 ],
 "d1454c39-72cf-5b92-8ca8-a8094318746e": [
-1798709136,
+1797348325,
 "403057840d9cd1444d42bd77",
-1798709629
+1798710056
 ],
 "d2945276-0647-5089-83d9-c600e936024f": [
-1798709629,
+1798661073,
 "1fa8c7282d3c0c6a1ff63606",
-1798709629
+1798710056
+],
+"d2a4f705-e839-506f-93eb-dfe1396f2eb0": [
+1798574735,
+"c3d7f6e5c1d058b91bbf0eb9",
+1798710056
 ],
 "d2f7f97a-5510-55b0-acb0-d8befd80f778": [
-1798709629,
+1796742856,
 "cec85abaeffce92a05901c4c",
-1798709629
+1798710056
+],
+"d2fb3363-eca0-50a6-ab30-1349f74ff346": [
+1798709931,
+"3c7e9f9dba34668b3921ed09",
+1798710056
 ],
 "d3798dbd-461e-5a25-928b-f69a89ccf562": [
-1798709629,
+1798661073,
 "b589bed9ff70a0622fed7b8d",
-1798709629
+1798710056
 ],
 "d3932782-4d14-5866-8b24-778d7c8d1e6d": [
-1798709629,
+1798043369,
 "f7333c057b555215d8762483",
-1798709629
+1798710056
 ],
 "d4238a4f-d823-52d3-b7fd-8404062a5746": [
-1798709629,
+1797562565,
 "7977d78778f9e1b94133685e",
-1798709629
+1798710056
+],
+"d5839810-0169-5c2f-93f6-b4731d85cfd6": [
+1798128139,
+"8365d948d82e56fa6e7438fc",
+1798710056
+],
+"d5efa135-af87-53cf-8243-6bb90fd5f496": [
+1798687940,
+"fa3705b04eaca237ecfceec7",
+1798710056
 ],
 "d60eb223-76e0-566c-8bae-e82547cd3947": [
-1798709136,
+1798673262,
 "7e61800a40f278ab947ff01b",
-1798709629
+1798710056
 ],
 "d6201021-32f1-53d1-a8e8-2dc25d4bf6cc": [
-1798709136,
+1798703364,
 "410fcf59de9339c45dc344d7",
-1798709629
+1798710056
+],
+"d6ab83a5-9d51-5df5-97d5-ea48025a2099": [
+1798687940,
+"893d519c5cccecb08910ea1f",
+1798710056
 ],
 "d73a30de-3e7f-5de1-a67c-787e4d78905b": [
-1798709629,
+1798661073,
 "7d085df8b9376f64007ba23e",
-1798709629
+1798710056
 ],
 "d80a68c4-49d6-52ac-8129-70efff6d6c67": [
-1798709136,
+1797348325,
 "c4332fdfda98e691c3fb4103",
-1798709629
+1798710056
+],
+"d84496c4-2dd7-5c25-84b3-906b8b5c66c1": [
+1798709931,
+"dfd3948e2a5d1477b4e78eb3",
+1798710056
+],
+"d86858b2-d287-5d8b-9088-9794b3465b9d": [
+1797845662,
+"e6114133902ccebdc5512bca",
+1798710056
 ],
 "d8b271ec-3c65-5829-aeed-1c0bd2900af1": [
-1798709136,
+1798673262,
 "721c38b47a179fbc4ec109b9",
-1798709629
+1798710056
 ],
 "d94816ff-1104-5c9b-807b-3f9fad00d0d0": [
-1798709136,
+1793288347,
 "5f633f2195ac84f2fa7e2768",
-1798709629
+1798710056
+],
+"d9a57d82-e573-5905-9196-08475935a68d": [
+1798043284,
+"d33993687be45d5b1ab207cf",
+1798710056
+],
+"da1424b4-3d8b-57ec-a606-d1a480e7de66": [
+1798578905,
+"e67ac47136be1ce697af5d50",
+1798710056
 ],
 "da3de2bc-74f9-51d3-8e7b-105d64adfc40": [
-1798709136,
+1797348325,
 "28cefd3bc55501130f4effdd",
-1798709629
+1798710056
+],
+"da4ddb61-d6df-5895-954b-8904a01e6213": [
+1798637360,
+"68958d879fcb8eecfe136ff0",
+1798710056
 ],
 "daa2358e-3360-571f-87fc-c5c56dacfd29": [
-1798709629,
+1798443798,
 "c7b0af7a00fc89467bc91c47",
-1798709629
+1798710056
 ],
 "dafe987b-8132-5d07-b286-0b96338b93e3": [
-1798709136,
+1796312295,
 "edff035992613b383e5e3a2d",
-1798709629
+1798710056
 ],
 "db0a1c84-dad4-5e78-9336-da9c42c9a30f": [
-1798709136,
+1797348325,
 "45d18677c4cec460a87bd73c",
-1798709629
+1798710056
 ],
 "db56d2f0-b51d-5755-a286-aa3d4b698722": [
-1798709136,
+1793216865,
 "099972405e35f9106e6f35ee",
-1798709629
+1798710056
 ],
 "db700ddd-d7a4-5250-8154-d13f9da2832f": [
-1798709136,
+1798673262,
 "7c749142493c41063c4604c1",
-1798709629
+1798710056
 ],
 "dc066dec-bc37-5b7f-ae4a-51f379e3414a": [
-1798709136,
+1798703364,
 "9361c81a66fbb4bb48647842",
-1798709629
+1798710056
+],
+"dca90920-50f2-5ac4-86f2-944aa219cb60": [
+1798709931,
+"7d0dcbe064c106af762479b6",
+1798710056
 ],
 "dcf6624f-6516-5949-a331-61bd06a5c764": [
-1798709136,
+1798673262,
 "2157f9ff67dc60a28a50778e",
-1798709629
+1798710056
 ],
 "dd0cfc58-8b95-5a75-b3d5-69e55205faeb": [
-1798709136,
+1798703364,
 "bb31e318042815fd2ff998b8",
-1798709629
+1798710056
 ],
 "dd1d7e70-f7f0-5191-b9bc-758e34a4ce85": [
-1798709629,
+1798661073,
 "65ef3f4ef87195ca0b7cf694",
-1798709629
+1798710056
+],
+"dd307b9d-43b7-5da1-8e60-666652d17f9c": [
+1796493968,
+"4b379bb55b0eeb00ffed0941",
+1798710056
 ],
 "dd4c4e1f-c4a2-5511-b6be-e005db0f3f88": [
-1798709136,
+1798703364,
 "103d50d6e50ed11a1c6338eb",
-1798709629
+1798710056
+],
+"dd529e4f-2581-58c8-8ecd-44b08fc3f7f5": [
+1798262728,
+"37ed9a5cdc8da85ea816ab4e",
+1798710056
 ],
 "de3a56bc-7bea-5f65-a032-8247b1e06295": [
-1798709136,
+1797348325,
 "1ec94a6e1cf42db1c69eada3",
-1798709629
+1798710056
 ],
 "de8299ea-c626-5f81-b347-a2b4e68ca330": [
-1798709136,
+1798703364,
 "6b991b235956d04b163f8769",
-1798709629
+1798710056
 ],
 "dea173a4-2934-5ad8-898f-e51902ca7e31": [
-1798709136,
+1797348325,
 "7cd87a3770f15a8576304157",
-1798709629
+1798710056
+],
+"deb9cb09-0b69-5232-8018-9c62fe56d4dd": [
+1798687940,
+"eb203d39a9649ee3e8bcdbee",
+1798710056
 ],
 "dec013df-f1fc-50ed-8ec8-5ccf37810d77": [
-1798709629,
+1798661073,
 "9f516e75762d6315a8f9ecc2",
-1798709629
+1798710056
 ],
 "dffc9019-ccc9-52a0-9fd5-fc406134ceee": [
-1798709136,
+1798699092,
 "a4f117093d36655905963cd8",
-1798709629
+1798710056
 ],
 "e00ef8e3-31a4-560a-a16d-e534f96b21ff": [
-1798709136,
+1797348325,
 "f7cad346a7c5c0c14e283ba1",
-1798709629
+1798710056
+],
+"e0969ce1-f54a-572e-90b1-738621fb7f10": [
+1798709931,
+"781f6857741b00fa594299e4",
+1798710056
+],
+"e0f06682-2098-5229-b7bf-5e58034c918c": [
+1798481434,
+"69d13e5763791723284db73c",
+1798710056
 ],
 "e1760c1b-a84b-56fe-94b0-a14d7c632ba4": [
-1798709629,
+1798422962,
 "9809320a30a46b5cf17ac2fb",
-1798709629
+1798710056
+],
+"e23bb143-df43-5f71-922b-69966c9685ec": [
+1798578905,
+"b3352505b4906e30340ee02b",
+1798710056
+],
+"e2d6e32d-be8b-5f36-a66e-3b890381482d": [
+1798637360,
+"f2ca0a5be3d6cda4f6069263",
+1798710056
 ],
 "e361f62e-88d2-5c6e-abf9-d67b3dc84248": [
-1798709136,
+1797348325,
 "8c57750370672d502a5eeb26",
-1798709629
+1798710056
+],
+"e3dbb1d7-30d6-5a2a-a369-d2f576944e9a": [
+1798709931,
+"dadbcd92a4f327d660ee60a2",
+1798710056
 ],
 "e422ef14-f269-5c86-baeb-8af5545df1df": [
-1798709629,
+1793298263,
 "63f25afa7216baad0d32b659",
-1798709629
+1798710056
+],
+"e511eedb-6427-54ec-9618-dbd5d9ab9d80": [
+1798709931,
+"33a3ac29d37977f83ca986dc",
+1798710056
+],
+"e52892e4-d176-5a75-aa8e-1fe327d3eb23": [
+1798604952,
+"931b60c1f5b88befee2d3ac2",
+1798710056
 ],
 "e54e05aa-a1ca-51d8-96fe-445404e8915f": [
-1798709629,
+1798661073,
 "42d58bbc9a63c47535be31a5",
-1798709629
+1798710056
+],
+"e6ec5bdc-7053-5e1d-a997-2cc61fe45c27": [
+1798709931,
+"1ab05734fa60efdb7dc2b0e8",
+1798710056
 ],
 "e6f7b601-806c-5e6a-8e34-043a3f6fda72": [
-1798709629,
+1798229302,
 "2d3ca0650d182ff96b28d114",
-1798709629
+1798710056
 ],
 "e7819fdc-9cc0-528d-b065-3d9d76e03e3f": [
-1798709136,
+1796312295,
 "8865f4b8198eb001d1353f6a",
-1798709629
+1798710056
 ],
 "e7962e47-d2eb-5b47-a3ed-1a0bd9913bc1": [
-1798709629,
+1798661073,
 "d6cdf12805c7c8cfb460f53b",
-1798709629
+1798710056
 ],
 "e9064a46-90be-5f67-bbd4-889053d5daec": [
-1798709629,
+1798568086,
 "58427ae49b0f6375039dacba",
-1798709629
+1798710056
 ],
 "e908b60e-16b7-5ee8-ae8d-2ec20ff7e503": [
-1798709629,
+1797379551,
 "ba1783f0b7d781d93c8493a1",
-1798709629
+1798710056
 ],
 "e963c920-7ee3-5d36-b58a-64f57500027b": [
-1798709136,
+1798673262,
 "f27612a1dd264757b3ba5775",
-1798709629
+1798710056
 ],
 "e9b3a644-2a40-5afe-b300-fd4fc94645a2": [
-1798709629,
+1798422962,
 "64486940294f33eb160ed1c3",
-1798709629
+1798710056
 ],
 "e9de4ffa-61b0-541a-b24a-8efaa7f8f33e": [
-1798709629,
+1797562565,
 "45be7a406920ead4940dda2e",
-1798709629
+1798710056
 ],
 "ea40a3b7-23a6-5720-b088-82a949cd9470": [
-1798709629,
+1798661073,
 "536981f9bc2324a660438adf",
-1798709629
+1798710056
+],
+"ea795df9-d46c-5869-afd0-1536652f0c03": [
+1798709931,
+"d416ea22737ef1294dd01cf9",
+1798710056
+],
+"eaf0879d-2c67-5b7c-aeb3-cc6efa0edb7e": [
+1798709931,
+"c3eb834558d395ba8d1ee727",
+1798710056
+],
+"eb1760bc-3e13-5cc7-aa6c-c1cf0dc71eb0": [
+1798637360,
+"ecfec27ba3ffc7d2478399a7",
+1798710056
+],
+"eb34266b-0cbb-5683-b583-469476380e00": [
+1798105712,
+"d9e2751c4542305b11e6a1e1",
+1798710056
 ],
 "eb7949c0-13b0-537a-873c-96ef06a3762d": [
-1798709629,
+1798661073,
 "452cabfee309be40eeafb094",
-1798709629
+1798710056
+],
+"ec3380be-9403-5b98-bb91-a2d1e658026f": [
+1798637360,
+"722b5b34c699668fdc9a02cc",
+1798710056
 ],
 "ec4ca36c-f290-554d-bc9c-ad4abf50eb2e": [
-1798709136,
+1797348325,
 "d6314fd134fb371e5bd81702",
-1798709629
+1798710056
 ],
 "ed4c280c-4516-51cf-9ace-d13669b4b942": [
-1798709629,
+1797311271,
 "72a4a549a73e0381c2c82418",
-1798709629
+1798710056
 ],
 "edc0609e-e6ad-5422-a390-ad5c552857c8": [
-1798709629,
+1796742856,
 "6bf9c3d7fcae2918f0e08c87",
-1798709629
+1798710056
 ],
 "ede4657b-5959-529e-b9a2-a53687f2b692": [
-1798709136,
+1797348325,
 "496023e2e542d640a67ba5a3",
-1798709629
+1798710056
+],
+"ee2526e3-9b36-57b2-bb76-96192e5c3623": [
+1796493968,
+"85e3a16a3495ba8429f0983e",
+1798710056
+],
+"ee344367-ee61-59fe-8f99-8887d91d98f2": [
+1796493968,
+"06a8d582d7b4890423f1772a",
+1798710056
 ],
 "f1490bd4-aeae-5e58-adc0-85308c56fa3c": [
-1798709136,
+1796963072,
 "e7fbe3c2e127eb40c6ebbffd",
-1798709629
+1798710056
 ],
 "f1b382df-3fec-5294-8646-12015e7fa47d": [
-1798709629,
+1798661073,
 "612d61373645c8c664247c3c",
-1798709629
+1798710056
 ],
 "f1d86939-9f7e-5576-b48d-f995fe8c07d1": [
-1798709136,
+1793288347,
 "a3684c91bd085fcd553e29ff",
-1798709629
+1798710056
+],
+"f228fcad-3902-57b7-b958-161519765f4a": [
+1798709931,
+"490d14c6e28a6a8422fa5c0c",
+1798710056
+],
+"f265c4a8-2ca2-5348-b3cf-a1e76e8b2b6a": [
+1798637360,
+"fe3aab8288cbf6ed7320da16",
+1798710056
 ],
 "f273b193-0557-5a52-b307-e1ab84deb059": [
-1798709136,
+1797348325,
 "c035578489b979e258ee500e",
-1798709629
+1798710056
 ],
 "f28adc0f-b560-564b-a140-c94e232bff38": [
-1798709136,
+1796312295,
 "5ec75dbb75bccacf3fb9f782",
-1798709629
+1798710056
 ],
 "f469d760-27aa-5d99-96a2-04c1647cdc89": [
-1798709629,
+1797603315,
 "04540e57e7df2bf885e0b82c",
-1798709629
+1798710056
+],
+"f49ff278-aad7-5c85-82a4-cf86e3ec9fbf": [
+1798709931,
+"503be9eb57ecde0fc1c5fcc4",
+1798710056
+],
+"f4d3782b-97e3-59bf-9d7b-7531f5589dcd": [
+1798687940,
+"98694acfdc9d86619c9635b4",
+1798710056
+],
+"f59a3482-bd0d-5d8a-bcf8-d90e5cb654fa": [
+1798709931,
+"3a461e0d2ca4613820002ca1",
+1798710056
+],
+"f62e1f83-b8b9-5346-ace9-f0f3c6ed7ae9": [
+1798709931,
+"04e734a1adbe4c62fac8d0e8",
+1798710056
 ],
 "f64bf202-a8f3-513b-9414-4f7fb529fd77": [
-1798709136,
+1796214572,
 "0dee7a6173782c97becb7234",
-1798709629
+1798710056
 ],
 "f7b3d5f3-0bae-50ee-97ae-6ca2d41c215e": [
-1798709136,
+1793288347,
 "a3aed3be9433e0285be53a6a",
-1798709629
+1798710056
 ],
 "f7f50b7e-33a8-5678-900e-fc57093c0900": [
-1798709136,
+1798673262,
 "687cd757bfb3a48954167419",
-1798709629
+1798710056
 ],
 "f85564ee-fa08-52a6-9abb-0157a0129d22": [
-1798709136,
+1797348325,
 "0cfeb8d9381db3fd44ccd6ff",
-1798709629
+1798710056
+],
+"f8842d96-c770-52f9-9870-d46fec00f038": [
+1798709931,
+"103b747f31e659fc21bb1442",
+1798710056
 ],
 "f9e3c2f1-ef3e-5d5d-8922-52a9fa69a0b3": [
-1798709136,
+1797348325,
 "2754e590a0a51e7fcf1f9cb2",
-1798709629
+1798710056
+],
+"f9ec3079-3e5b-55ee-96e2-4897e4f61971": [
+1798709931,
+"30ad95028ae0da4580273273",
+1798710056
 ],
 "fa42c28f-f6e8-5ac5-9c72-2013a84a0da0": [
 1798709136,
 "0b09ff4b914e33ad0b2d5192",
 1798709629
+],
+"fa5939cb-800e-564b-b9d1-d9f4bc9dad04": [
+1798709931,
+"c851245d19e6d5e239a0a3a3",
+1798710056
 ],
 "fa846975-cc36-5c63-ac52-a240f849455c": [
 1798709136,
@@ -2170,14 +3443,19 @@
 1798709629
 ],
 "fac24aaf-2f84-5d3c-a32e-2cf3919e7993": [
-1798709136,
+1798673262,
 "65d26f5c293dfad59696dbf4",
-1798709629
+1798710056
+],
+"faf274e2-83be-5bb2-b298-643b0e34009e": [
+1798709931,
+"a0e18b8900c9da48fd6f1cc0",
+1798710056
 ],
 "fb2c7bd3-b2d3-5310-9e60-4d7db113caa4": [
-1798709629,
+1798661073,
 "b9eed487591a702291fdce30",
-1798709629
+1798710056
 ],
 "fb2e6d89-372d-587a-bdf0-9a6f9808f850": [
 1798709136,
@@ -2190,55 +3468,82 @@
 1798709136
 ],
 "fb6e9658-3ae8-590b-b1da-da9f789808a7": [
-1798709136,
+1798673262,
 "c48292337fde09f91099dd59",
-1798709629
+1798710056
+],
+"fbced896-e848-5a84-92d7-adbb4814e114": [
+1798709931,
+"c243885ccd47117e33078f6d",
+1798710056
 ],
 "fc1171fb-55d6-565d-af1d-ba5e3ec8f82d": [
-1798709136,
+1797348325,
 "dd9207b1faf3192e48831e59",
-1798709629
+1798710056
+],
+"fc26bc97-f1b0-5cc1-bfa3-715d6ccb674a": [
+1798709931,
+"b46850f142c9406d84307434",
+1798710056
 ],
 "fc2c6ea2-2c48-5b54-a152-1ba8f080d0ef": [
-1798709136,
+1798313388,
 "f74c7b5f6107534511a28209",
-1798709629
+1798710056
 ],
 "fc938697-6294-5252-b088-766494d959ae": [
-1798709136,
+1793288347,
 "c11e9674eaaf28d7c0da3841",
-1798709629
+1798710056
 ],
 "fd426b04-5db0-5e22-ab55-fb699b597a28": [
-1798709629,
+1790928252,
 "f6e9a9aa6f5771b2dbb575ef",
-1798709629
+1798710056
 ],
 "fe4936d5-47d8-57a5-bb2e-d6b8c2159f25": [
-1798709629,
+1798661073,
 "335e8a0983c926a194ad2571",
-1798709629
+1798710056
 ],
 "fe623610-5542-532d-bf36-260bf39cf68a": [
-1798709136,
+1797348325,
 "70158119ae8bb32a3c8b37bd",
-1798709629
+1798710056
+],
+"ffd42a74-be11-52ec-8344-83fce3941cd1": [
+1798709931,
+"b8790d37c4af9c8dd3aa3a07",
+1798710056
+],
+"ffda5e1b-1626-555b-a263-8c1e2e45fc5c": [
+1798637360,
+"9162185b0ce6666db9389ad0",
+1798710056
+],
+"fffc9473-49c0-5627-b7de-5e4b47678b83": [
+1798709931,
+"77401858e7f3969c91e19197",
+1798710056
 ]
 },
 "sources": [
 "0xHarshdeep/detection-as-code",
 "7thFl0w/sigma-rules",
+"BlueShield-Ch4rl13/DetectionLab",
 "Bouliw/vigie",
+"ChadMogger77/my-sigma-rules",
 "CyberThreatNet/hunt-lab",
 "Dubwaay/detection-as-code",
+"Eizi0/Qui-a-pirate-Noel",
 "ElidioColonnaPXL/DetectionFoundry",
 "HaHashem/sigma-rules",
 "Hatchepsoute/sigma-rules",
 "Johndenisnyagah/tripline",
+"Karib0u/rustinel-rules",
 "Khanu123/sigma-detection-pipeline",
 "KyleSeen/ransomware-precursor-sigma",
-"Maazi11/sigma-detection-ir-lab",
-"Mangesh-Bhattacharya/Purple-Team-Automation-Framework",
 "Mannan55/soc-detection-lab",
 "Medina-Telemetry-Systems/detections-public",
 "Meruyert5/penumbra",
@@ -2250,31 +3555,48 @@
 "Netdoodle/HomeXDR-SIGMA-rules",
 "R0Liii/144ThreatHunter-Queries",
 "RedTeamRaccoon/ai-pentest-framework-indicators",
+"SarveshKomarraju/detection-as-code-sigma",
 "SebastienXia/sigma-detection-labs",
 "Security-Distractions/sigma-rules",
+"SidharthX-OPS/backstop",
 "Souhaieb-Marzouk/attack-knowledge-platform",
 "TexAlphaWolf/sec-detection-as-code",
+"ThreatDefence/agentic-attack-detections",
 "Vaibhav-Chaturvedi-Sec/Detection-rules",
 "WRG-11/wrg-sigma-rules",
+"YounesDjellikh/soc-detection-lab",
 "abhaytaknet/Detect-Forge",
 "akatetron/signal-over-noise",
 "aphan37/Enterprise-Detection-Engineering",
 "arudmaestro/mitre-attack-detection-rules",
+"aruser2212/attck-crosslayer-detections",
+"athullyatomy/Detection-Engineering-Sigma-Rules",
 "benecristian/mitre-attack-detection-lab",
 "brooklynkid707-cmd/siem-from-scratch",
-"coderx0319/sigma-detection-lab",
+"cyceugene90-del/ai-sigma-generator",
 "cyceugene90-del/detection-as-code",
+"dotgibson/dotfiles-Defense",
 "dulqa/detection-rules",
 "fariselkhatib/detection-as-code",
+"fouadbehtaher/llm-malware-hunter",
 "foxcornlab/windows-shs-detector",
 "fredzirbel/SIGIL",
+"gayathri-secure/Detection-Engineering-Pipeline",
 "ghouseali/Sigma-Detection-Engineering-Lab",
 "ginuraB/siembench-sigma-rules",
 "giorgipirveli/ai-defence-kit",
+"girrj/defensive-ai-security",
+"h4dh3s/case-xloader-invoice-campaign",
 "ivanimmanuel-dev/PackClient",
+"javierDAW/detection-diary",
 "karuppan-sec/pidboss",
+"kekoag6/agent-abuse-detections",
+"lingxueji587-bot/mgbot-profile",
+"lingxueji587-bot/silverfox",
 "mbart75/detection-factory",
+"mell0wx/cybersecurity-playbook",
 "mvahora2023/mini-soc-lab",
+"n4uu/crumble",
 "narichunarze/soc-detection-lab",
 "nilay-dave/detection-coverage-audit",
 "northsh/detection.studio",
@@ -2283,11 +3605,17 @@
 "pratsssssss/SIEM",
 "remmapai/remmap-sigma-rules",
 "rumaiiis/detection-as-code",
+"saiedatef/CVE-2026-142748-NemesIIS-Detections",
 "sarrus1811/sigma_rules",
+"tahmidashraf/sigmabench",
 "thrash-d/clickfix-amatera-report",
+"threat-decode/detections",
+"timescale/rsigma",
 "tishev-sec/detections",
 "trueTKactual/nemesiis-mitigation-kit",
-"vicuvi1/ruleproof"
+"vicuvi1/ruleproof",
+"vortexmark/soc-detection-lab",
+"zeldaim/soc-detection-notes"
 ],
-"waiting": 329
+"waiting": 318
 }
