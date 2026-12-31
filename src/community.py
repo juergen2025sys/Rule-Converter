@@ -13,8 +13,9 @@ sys.path.insert(0, SRC)
 import normal_events  # noqa: E402
 import sigma_rules  # noqa: E402
 
-API, RAW, START = "https://api.github.com", "https://raw.githubusercontent.com", time.time()
+API, RAW, ARCHIVE, START = "https://api.github.com", "https://raw.githubusercontent.com", "https://codeload.github.com", time.time()
 MAX_SECONDS, MAX_REPOS, MAX_FILES, MAX_BYTES = 2400, 750, 2000, 200000       # per run, per run, per repository, per file
+MANY_FILES, MAX_ARCHIVE, MAX_REPO_SECONDS = 40, 60 << 20, 300       # from this many files on, a repository is read as one archive; largest archive; longest time for one repository
 WAIT_DAYS = 6.5            # a rule has to be unchanged for a week. GitHub's own time of the last push to its collection counts too.
 KEEP_DAYS = 45             # how long a rule that disappeared is remembered
 NAME = "community-rules-wazuh5"
@@ -37,7 +38,7 @@ SERVER = re.compile(r"\b(exchange|proxy(logon|shell)|sharepoint|toolshell|iis|w3
 SERVER_PROGRAM = re.compile(r"(w3wp|sqlservr|umworkerprocess|msexchange\w*|php-cgi|httpd|nginx|tomcat\d*|dns|ntdsutil|vmms|ccmexec|smsexec)\.exe$", re.I)
 READS = re.compile(r"\b(access(es|ed|ing)?|reads?|reading|steal(s|ing|er)?|infostealer|harvest\w*)\b", re.I)
 WRITES = re.compile(r"\b(creat\w*|writ\w*|wrote|drop\w*|plant\w*|stag(ed|ing)|modif\w*|saved?)\b", re.I)
-LOCK, NOTES = threading.Lock(), []
+LOCK, NOTES, ARCHIVES, COUNT = threading.Lock(), [], threading.Semaphore(3), collections.Counter()      # only three archives in memory at the same time
 
 
 def note(text):
@@ -65,7 +66,7 @@ OPENER = urllib.request.build_opener(NoDetour)
 
 def fetch(url, limit=20 << 20):
     api = url.startswith(API + "/")
-    if not api and not url.startswith(RAW + "/"): raise ValueError("Unexpected address")
+    if not api and not url.startswith((RAW + "/", ARCHIVE + "/")): raise ValueError("Unexpected address")
     for attempt in range(3):
         if late(): note("The time ran out, not everything was read"); return None
         head = {"User-Agent": "rule-converter"}
@@ -184,6 +185,26 @@ def read_sigmahq(data):
     return known
 
 
+def unpack(data, paths):
+    """-> {path: content} of the wanted files. Everything stays in memory, nothing is written to the disk."""
+    out, wanted = {}, set(paths)
+    with zipfile.ZipFile(io.BytesIO(data)) as z:
+        for n in z.infolist():
+            path = n.filename.partition("/")[2]                   # the first folder is the name of the repository
+            if path in wanted and n.file_size <= MAX_BYTES:
+                with z.open(n) as f: out[path] = f.read(MAX_BYTES + 1)
+    return {p: d for p, d in out.items() if len(d) <= MAX_BYTES}
+
+
+def archive(name, sha, paths, size):
+    """All wanted files of a large repository with one request instead of thousands. Files that are missing here are read one by one."""
+    if len(paths) < MANY_FILES or size > 4 * MAX_ARCHIVE >> 10: return {}
+    with ARCHIVES:
+        data = fetch("%s/%s/zip/%s" % (ARCHIVE, name, sha), MAX_ARCHIVE)
+        try: return unpack(data, paths) if data else {}
+        except Exception: return {}
+
+
 def read_repo(name, known_files, info=None):
     """-> dict with all Sigma rules of a repository, or None"""
     if late(150): note("The time ran out, not every repository was read"); return None
@@ -197,10 +218,12 @@ def read_repo(name, known_files, info=None):
              and x.get("sha") not in known_files and not SKIP_PATH.search(x["path"]) and not {"", ".", ".."} & set(x["path"].split("/"))]
     paths.sort(key=lambda p: ("win" not in p.lower(), "sigma" not in p.lower(), "rule" not in p.lower(), p))
     if len(paths) > MAX_FILES: note("%s: only the first %d files were read" % (name, MAX_FILES))
-    yaml, loader = yaml_loader(); rules = []
+    yaml, loader = yaml_loader(); rules, begin = [], time.time(); files = archive(name, tree["sha"], paths[:MAX_FILES], int(info.get("size") or 0))
     for i, p in enumerate(paths[:MAX_FILES]):
+        COUNT["files"] += 1
+        if p not in files and time.time() - begin > MAX_REPO_SECONDS: note("%s: took too long, only a part was read" % name); break
         if i == 25 and not rules or late(130): break                       # 25 files without a single Sigma rule: not a rule collection
-        raw = fetch("%s/%s/%s/%s" % (RAW, name, tree["sha"], urllib.parse.quote(p)), MAX_BYTES)
+        raw = files[p] if p in files else fetch("%s/%s/%s/%s" % (RAW, name, tree["sha"], urllib.parse.quote(p)), MAX_BYTES)
         if not raw or b"detection" not in raw: continue
         try: docs = [y for y in yaml.load_all(raw.decode("utf-8", "replace"), Loader=loader) if y]
         except Exception: continue
@@ -375,9 +398,15 @@ def main():
         names.sort(key=lambda n: (n not in useful, checked.get(n, 0)))             # known sources first, then those that were not read for the longest time
         batch, repos, shown = names[:MAX_REPOS], [], 0; progress("Step 3 of 4: %d repositories found, reading %d of them" % (len(names), len(batch)))
         with concurrent.futures.ThreadPoolExecutor(12) as pool:
-            for i, job in enumerate(concurrent.futures.as_completed([pool.submit(guarded, n, known.files, found.get(n)) for n in batch]), 1):
-                if job.result(): repos.append(job.result())
-                if i * 20 // len(batch) > shown: shown = i * 20 // len(batch); progress("Step 3 of 4: %d %%, %d of %d repositories read, %d Sigma rules found" % (shown * 5, i, len(batch), sum(len(r["rules"]) for r in repos)))
+            open_jobs, i, last = {pool.submit(guarded, n, known.files, found.get(n)) for n in batch}, 0, time.time()
+            while open_jobs:
+                done, open_jobs = concurrent.futures.wait(open_jobs, timeout=15, return_when=concurrent.futures.FIRST_COMPLETED)
+                for job in done:
+                    i += 1
+                    if job.result(): repos.append(job.result())
+                if i * 20 // len(batch) > shown or time.time() - last >= 30:             # at least every 30 seconds, so nobody thinks it hangs
+                    shown, last = i * 20 // len(batch), time.time()
+                    progress("Step 3 of 4: %d %%, %d of %d repositories read, %d files, %d Sigma rules found" % (i * 100 // len(batch), i, len(batch), COUNT["files"], sum(len(r["rules"]) for r in repos)))
         for n in batch: checked[n] = now
         progress("Step 4 of 4: filtering and converting %d rules" % sum(len(r["rules"]) for r in repos)); ready, waiting, out, licenses = sift(repos, known, seen, now, released); write(ready, waiting, out, licenses, len(repos), os.path.join(HERE, "public"))
     levels = collections.Counter(r["level"] for r in ready)
