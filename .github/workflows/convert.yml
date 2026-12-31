@@ -27,7 +27,7 @@ jobs:
         run: python3 -c "import yaml" 2>/dev/null || { sudo apt-get update -qq; sudo apt-get install -y -qq python3-yaml; }
 
       - name: Convert
-        run: python3 -B convert.py
+        run: python3 -B src/convert.py
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
@@ -38,7 +38,7 @@ jobs:
             public/sigma-rules-wazuh5.zip
             public/notes.md
             assets/overview.svg
-            state.json
+            data/state.json
 
   # Only publishes the four files above and runs no code from them
   publish:
@@ -46,7 +46,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
-      contents: write             # for the release, overview.svg and state.json
+      contents: write             # for the release, overview.svg and data/state.json
     env:
       GH_REPO: ${{ github.repository }}
     steps:
@@ -62,10 +62,10 @@ jobs:
       - name: Check the result
         run: |
           cd "$RUNNER_TEMP/result"
-          expected=$(printf '%s\n' ./assets/overview.svg ./public/notes.md ./public/sigma-rules-wazuh5.zip ./state.json)
+          expected=$(printf '%s\n' ./assets/overview.svg ./data/state.json ./public/notes.md ./public/sigma-rules-wazuh5.zip)
           [ "$(find . -mindepth 1 ! -type d | LC_ALL=C sort)" = "$expected" ] || { echo "::error::Unexpected files in the result"; exit 1; }
           [ -z "$(find . -type l)" ] || { echo "::error::Links are not allowed"; exit 1; }
-          [ -z "$(find . -type f -size +50M)" ] && [ -z "$(find assets state.json public/notes.md -type f -size +100k)" ] || { echo "::error::A file is too large"; exit 1; }
+          [ -z "$(find . -type f -size +50M)" ] && [ -z "$(find assets data public/notes.md -type f -size +100k)" ] || { echo "::error::A file is too large"; exit 1; }
           if grep -Eiq '<script|<foreignObject|javascript:|href=|[[:space:]]on[a-z]+=' assets/overview.svg; then echo "::error::Unexpected content in overview.svg"; exit 1; fi
 
       - name: Publish the Sigma rules
@@ -86,11 +86,11 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          cp "$RUNNER_TEMP/result/state.json" state.json
+          cp "$RUNNER_TEMP/result/data/state.json" data/state.json
           cp "$RUNNER_TEMP/result/assets/overview.svg" assets/overview.svg
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add state.json assets/overview.svg
+          git add data/state.json assets/overview.svg
           if git diff --cached --quiet; then echo "Nothing to save"; exit 0; fi
           git commit -q -m "Save state"
           git -c credential.helper='!f() { echo username=x-access-token; echo "password=$GH_TOKEN"; }; f' push -q origin "HEAD:${GITHUB_REF_NAME}"

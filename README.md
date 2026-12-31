@@ -51,6 +51,6 @@ Found a wrong rule? Please [open an issue](https://github.com/juergen2025sys/Rul
 
 The converter is licensed under the GNU AGPL 3.0, see [LICENSE](LICENSE). It is not a project of Wazuh Inc., SigmaHQ or LOLDrivers.
 
-- **Sigma rules:** [Detection Rule License 1.1](LICENSE-SIGMA.md). The rules belong to their authors and were modified by this converter.
-- **LOLDrivers lists:** [Apache License 2.0](LICENSE-LOLDRIVERS.md). Changed by this converter: only the SHA256 hashes are used, spread over several rules.
+- **Sigma rules:** [Detection Rule License 1.1](licenses/LICENSE-SIGMA.md). The rules belong to their authors and were modified by this converter.
+- **LOLDrivers lists:** [Apache License 2.0](licenses/LICENSE-LOLDRIVERS.md). Changed by this converter: only the SHA256 hashes are used, spread over several rules.
 - **`tools/rmig-1.3.0.zip`:** `rmig` 1.3.0 from [wazuh/intelligence-data](https://github.com/wazuh/intelligence-data) by Wazuh Inc., AGPL 3.0. Changed in December 2026: rules and search patterns that are too long are shortened to stay within the limits of Wazuh 5. See the `NOTICE` file in the zip.

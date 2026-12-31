@@ -1,13 +1,13 @@
 # -*- coding: utf-8 -*-
 """Converts the current SigmaHQ rules and the LOLDrivers lists for Wazuh 5.
 
-Writes public/sigma-rules-wazuh5.zip, public/notes.md, assets/overview.svg and state.json. Nothing is sent to a Wazuh server.
+Writes public/sigma-rules-wazuh5.zip, public/notes.md, assets/overview.svg and data/state.json. Nothing is sent to a Wazuh server.
 """
 import hashlib, io, json, os, re, sys, tempfile, time, urllib.request, zipfile
 
 sys.dont_write_bytecode = True
-HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, HERE)
+SRC = os.path.dirname(os.path.abspath(__file__)); HERE = os.path.dirname(SRC)      # HERE: main folder of the repository
+sys.path.insert(0, SRC)
 import loldrivers  # noqa: E402
 import sigma_rules  # noqa: E402
 import overview_image  # noqa: E402
@@ -23,7 +23,7 @@ def latest_commit(repo):
 
 
 def read_state():
-    path = os.path.join(HERE, "state.json")
+    path = os.path.join(HERE, "data", "state.json")
     if not os.path.exists(path): return {}
     with open(path, encoding="utf-8") as f: return json.load(f)
 
@@ -75,7 +75,7 @@ def last_change(old, rules, path):
 
 def save_state(new):
     """Writes state.json when the numbers changed, but at least once a week: without commits GitHub switches off the schedule after 60 days."""
-    path = os.path.join(HERE, "state.json"); old = read_state()
+    path = os.path.join(HERE, "data", "state.json"); old = read_state()
     week = time.strftime("%G-W%V", time.gmtime())
     if old.get("week") == week and all(old.get(k) == v for k, v in new.items()): return
     with open(path, "w", encoding="utf-8", newline="\n") as f: f.write(json.dumps(dict(new, week=week, saved=time.strftime("%Y-%m-%d", time.gmtime())), indent=1) + "\n")

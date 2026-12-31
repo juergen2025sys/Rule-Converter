@@ -1,15 +1,15 @@
 # -*- coding: utf-8 -*-
 """Finds Sigma rules for Windows outside of SigmaHQ, filters them strictly and converts the rest for Wazuh 5.
 
-Writes public/community-rules-wazuh5.zip, public/community-notes.md and community.json. Everything read here was written by strangers:
+Writes public/community-rules-wazuh5.zip, public/community-notes.md and data/community.json. Everything read here was written by strangers:
 it is only parsed, never executed, and every text is cleaned before it is written anywhere.
 """
 import collections, concurrent.futures, csv, datetime, hashlib, http.client, io, json, math, os, re, sys, tempfile, threading, time, unicodedata
 import urllib.error, urllib.parse, urllib.request, uuid, zipfile
 
 sys.dont_write_bytecode = True
-HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, HERE)
+SRC = os.path.dirname(os.path.abspath(__file__)); HERE = os.path.dirname(SRC)      # HERE: main folder of the repository
+sys.path.insert(0, SRC)
 import normal_events  # noqa: E402
 import sigma_rules  # noqa: E402
 
@@ -342,7 +342,7 @@ def write(ready, waiting, out, licenses, checked, target):
 
 
 def main():
-    path = os.path.join(HERE, "community.json"); state = {}
+    path = os.path.join(HERE, "data", "community.json"); state = {}
     if os.path.exists(path):
         with open(path, encoding="utf-8") as f: state = json.load(f)
     seen, checked, now = state.get("seen", {}), state.get("checked", {}), int(time.time())

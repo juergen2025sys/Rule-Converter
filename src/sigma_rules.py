@@ -345,8 +345,8 @@ def api_form(r):
 
 def write_download(converted, skipped, total, commit, target, drivers, drivers_commit):
     """Writes the public download. Contains nothing but converted rules of SigmaHQ and LOLDrivers."""
-    shutil.rmtree(target, ignore_errors=True); os.makedirs(target); here = os.path.dirname(os.path.abspath(__file__)); files = {}
-    for n, q in (("README.md", "SIGMA-README.md"), ("LICENSE.md", "LICENSE-SIGMA.md"), ("LICENSE-LOLDRIVERS.md", "LICENSE-LOLDRIVERS.md")):
+    shutil.rmtree(target, ignore_errors=True); os.makedirs(target); here = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); files = {}
+    for n, q in (("README.md", "src/SIGMA-README.md"), ("LICENSE.md", "licenses/LICENSE-SIGMA.md"), ("LICENSE-LOLDRIVERS.md", "licenses/LICENSE-LOLDRIVERS.md")):
         with open(os.path.join(here, q), encoding="utf-8") as f: files[n] = f.read()
     table = io.StringIO(); c = csv.writer(table, lineterminator="\n"); c.writerow(["level", "log source", "title", "author", "sigma id", "file", "original"])
     for r in sorted(converted, key=lambda r: (LEVELS.index(r["level"]), r["source"] or "", r["title"], r["id"])):
