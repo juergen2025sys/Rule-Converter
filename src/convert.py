@@ -85,7 +85,7 @@ def community():
     """Numbers of the last community run, for the picture"""
     try:
         with open(os.path.join(HERE, "data", "community.json"), encoding="utf-8") as f: x = json.load(f)
-        r = dict(collections=int(x["collections"]), read=int(x["read"]), waiting=int(x["waiting"]), levels={k: int(x["levels"][k]) for k in ("critical", "high")})
+        r = dict(changed=str(x.get("changed") or ""), what=re.sub(r"[^\w .,:]+", " ", str(x.get("what") or ""))[:80], collections=int(x["collections"]), read=int(x["read"]), waiting=int(x["waiting"]), levels={k: int(x["levels"][k]) for k in ("critical", "high")})
         return r if sum(r["levels"].values()) else None
     except (OSError, ValueError, KeyError, TypeError) as e: print("No numbers of the community rules:", type(e).__name__)
 
@@ -96,7 +96,8 @@ def main():
         sys.path.insert(0, tmp); commit = sys.argv[1] if len(sys.argv) > 1 else latest_commit("SigmaHQ/sigma"); drivers_commit = latest_commit(loldrivers.REPO); drivers = loldrivers.rules(drivers_commit)
         total, levels, windows = sigma_rules.run(commit, os.path.join(HERE, "public"), drivers, drivers_commit); converted = sum(levels.values())
     path = os.path.join(HERE, "public", "sigma-rules-wazuh5.zip"); rules = rules_hash(path); changed, what = last_change(read_state(), rules, path)
-    overview_image.draw(os.path.join(HERE, "assets", "overview.svg"), total, levels, windows, changed, what, community())
+    others = community(); newer = bool(others) and re.fullmatch(r"\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ", others["changed"]) and others["changed"] > changed      # the picture shows the latest change of both downloads
+    overview_image.draw(os.path.join(HERE, "assets", "overview.svg"), total, levels, windows, *((others["changed"], others["what"]) if newer else (changed, what)), others)
     print("SigmaHQ %s and LOLDrivers %s: %d rules checked, %d converted, %d of them from LOLDrivers" % (commit[:7], drivers_commit[:7], total, converted, len(drivers)))
     save_state(dict(commit=commit, loldrivers=drivers_commit, checked=total, converted=converted, rules=rules, changed=changed, what=what))
     if os.environ.get("GITHUB_STEP_SUMMARY"):

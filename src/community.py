@@ -383,6 +383,14 @@ def write(ready, waiting, out, licenses, checked, target):
     sigma_rules.write_text(os.path.join(target, "community-notes.md"), text)
 
 
+def last_change(state, current, now):
+    """-> (time of the last run that really changed the download, what changed), for the picture. current: {ID: fingerprint}"""
+    old = state.get("current")
+    if old == current: return state.get("changed", ""), state.get("what", "")
+    groups = [("new", sum(k not in old for k in current)), ("changed", sum(k in old and old[k] != v for k, v in current.items())), ("removed", sum(k not in current for k in old))] if old else [("new", len(current))]
+    return time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(now)), "Community: " + ", ".join("%s %s" % (format(n, ","), name) for name, n in groups if n)
+
+
 def main():
     path = os.path.join(HERE, "data", "community.json"); state = {}
     if os.path.exists(path):
@@ -411,7 +419,8 @@ def main():
         progress("Step 4 of 4: filtering and converting %d rules" % sum(len(r["rules"]) for r in repos)); ready, waiting, out, licenses = sift(repos, known, seen, now, released); write(ready, waiting, out, licenses, len(repos), os.path.join(HERE, "public"))
     levels = collections.Counter(r["level"] for r in ready)
     released = dict({k: v for k, v in released.items() if k in seen}, **{r["id"]: released.get(r["id"], now) for r in ready})
-    new = dict(released=released, published=len(ready), waiting=len(waiting), collections=len(repos), read=sum(len(r["rules"]) for r in repos), levels={k: levels[k] for k in ("critical", "high")}, sources=sorted({r["repo"] for r in ready + waiting})[:600], seen=seen, checked={k: v for k, v in checked.items() if now - v < 120 * 86400})
+    current = {r["id"]: seen[r["id"]][1] for r in ready}; changed, what = last_change(state, current, int(time.time()))
+    new = dict(current=current, changed=changed, what=what, released=released, published=len(ready), waiting=len(waiting), collections=len(repos), read=sum(len(r["rules"]) for r in repos), levels={k: levels[k] for k in ("critical", "high")}, sources=sorted({r["repo"] for r in ready + waiting})[:600], seen=seen, checked={k: v for k, v in checked.items() if now - v < 120 * 86400})
     sigma_rules.write_text(path, json.dumps(new, indent=0, sort_keys=True) + "\n")
     progress("Done: %d collections with rules, %d rules in the download, %d waiting. Left out:" % (len(repos), len(ready), len(waiting))); [print("  %5d  %s" % (n, g)) for g, n in out.most_common()]
 
