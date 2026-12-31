@@ -17,6 +17,7 @@ API, RAW, ARCHIVE, START = "https://api.github.com", "https://raw.githubusercont
 MAX_SECONDS, MAX_REPOS, MAX_FILES, MAX_BYTES = 2400, 750, 2000, 200000       # per run, per run, per repository, per file
 MANY_FILES, MAX_ARCHIVE, MAX_REPO_SECONDS = 40, 60 << 20, 300       # from this many files on, a repository is read as one archive; largest archive; longest time for one repository
 WAIT_DAYS = 6.5            # a rule has to be unchanged for a week. GitHub's own time of the last push to its collection counts too.
+AGAIN_DAYS = 7             # New collections are searched once a day, and more often while some are still unread. Repositories without usable rules are read again after a week. All other runs only read the known collections.
 KEEP_DAYS = 45             # how long a rule that disappeared is remembered
 LISTS = {"windows": ("community-rules-wazuh5", "Windows", "Windows PCs"), "server": ("community-rules-server-wazuh5", "Windows Server", "Windows servers, for example Active Directory, Exchange and IIS. Use them together with the Windows list"), "linux": ("community-rules-linux-wazuh5", "Linux", "Linux, based on started programs (auditd)")}      # list: (file, name, what for)
 SINCE = (datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(days=730)).strftime("%Y-%m-%d")
@@ -38,6 +39,7 @@ SERVER = re.compile(r"\b(exchange|proxy(logon|shell)|sharepoint|toolshell|iis|w3
 SERVER_PROGRAM = re.compile(r"(w3wp|sqlservr|umworkerprocess|msexchange\w*|php-cgi|httpd|nginx|tomcat\d*|dns|ntdsutil|vmms|ccmexec|smsexec)\.exe$", re.I)
 READS = re.compile(r"\b(access(es|ed|ing)?|reads?|reading|steal(s|ing|er)?|infostealer|harvest\w*)\b", re.I)
 WRITES = re.compile(r"\b(creat\w*|writ\w*|wrote|drop\w*|plant\w*|stag(ed|ing)|modif\w*|saved?)\b", re.I)
+UNREAD = set()             # not read because time or requests ran out
 LEFT = ["?"]                # requests GitHub still allows in this hour
 LOCK, NOTES, ARCHIVES, COUNT = threading.Lock(), [], threading.Semaphore(3), collections.Counter()      # only three archives in memory at the same time
 
@@ -210,12 +212,13 @@ def archive(name, sha, paths, size):
 
 def read_repo(name, known_files, info=None):
     """-> dict with all Sigma rules of a repository, or None"""
-    if late(150): note("The time ran out, not every repository was read"); return None
+    if late(150): UNREAD.add(name); note("The time ran out, not every repository was read"); return None
     info = info or api("/repos/" + name)             # the search already delivers the same data, that saves half of the requests
     if not isinstance(info, dict) or info.get("private") or info.get("archived") or info.get("fork") or not info.get("size") or str(info.get("pushed_at"))[:10] < SINCE: return None
     name, branch = str(info.get("full_name")), str(info.get("default_branch"))
     if not re.fullmatch(r"[\w.-]+/[\w.-]+", name): return None
     tree = api("/repos/%s/git/trees/%s?recursive=1" % (name, urllib.parse.quote(branch, safe="")))
+    if tree is None and any("request limit" in x for x in NOTES): UNREAD.add(name)
     if not isinstance(tree, dict) or not isinstance(tree.get("tree"), list) or not re.fullmatch(r"[0-9a-f]{40}", str(tree.get("sha"))): return None
     paths = [x["path"] for x in tree["tree"] if x.get("type") == "blob" and str(x.get("path")).endswith((".yml", ".yaml")) and x.get("size", 0) <= MAX_BYTES
              and x.get("sha") not in known_files and not SKIP_PATH.search(x["path"]) and not {"", ".", ".."} & set(x["path"].split("/"))]
@@ -406,6 +409,12 @@ def write_notes(ready, waiting, out, checked, order, target):
     sigma_rules.write_text(os.path.join(target, "community-notes.md"), text)
 
 
+def search_due(state, now):
+    """Does this run look for new collections?"""
+    r = state.get("search") or {}
+    return not r.get("done") or now - r.get("last", 0) >= 20 * 3600             # not 24 hours, because the runs are often a little late or early
+
+
 def last_change(state, current, now):
     """-> (time of the last run that really changed the download, what changed), for the picture. current: {ID: fingerprint}"""
     old = state.get("current")
@@ -423,11 +432,14 @@ def main():
     with tempfile.TemporaryDirectory(prefix="rmig") as tmp:
         with zipfile.ZipFile(os.path.join(HERE, "tools", "rmig-1.3.0.zip")) as x: x.extractall(tmp)
         sys.path.insert(0, tmp); progress("Step 1 of 4: reading SigmaHQ for comparison"); known = read_sigmahq(sigma_rules.download(convert.latest_commit("SigmaHQ/sigma")))
-        found = search()
-        if len(found) < 50: raise ValueError("The search found only %d repositories" % len(found))
+        looking, begin = search_due(state, now), now - AGAIN_DAYS * 86400; found = search() if looking else {}
+        if not looking: progress("Step 2 of 4: only the known collections are read. New ones are searched once a day")
+        if looking and len(found) < 50: raise ValueError("The search found only %d repositories" % len(found))
         names = list(dict.fromkeys(state.get("sources", []) + list(found))); useful = set(state.get("sources", []))
         names.sort(key=lambda n: (n not in useful, checked.get(n, 0)))             # known sources first, then those that were not read for the longest time
-        batch, repos, shown = names[:MAX_REPOS], [], 0; progress("Step 3 of 4: %d repositories found, reading %d of them" % (len(names), len(batch)))
+        if looking: names = [n for n in names if n in useful or checked.get(n, 0) < begin]      # new ones and those that were not read for a week
+        batch, repos, shown = names[:MAX_REPOS], [], 0; progress("Step 3 of 4: %d repositories to read, %d of them in this run" % (len(names), len(batch)))
+        if not batch: raise ValueError("No collections to read")
         with concurrent.futures.ThreadPoolExecutor(12) as pool:
             open_jobs, i, last = {pool.submit(guarded, n, known.files, found.get(n)) for n in batch}, 0, time.time()
             while open_jobs:
@@ -438,13 +450,15 @@ def main():
                 if i * 20 // len(batch) > shown or time.time() - last >= 30:             # at least every 30 seconds, so nobody thinks it hangs
                     shown, last = i * 20 // len(batch), time.time()
                     progress("Step 3 of 4: %d %%, %d of %d repositories read, %d files, %d Sigma rules found" % (i * 100 // len(batch), i, len(batch), COUNT["files"], sum(len(r["rules"]) for r in repos)))
-        for n in batch: checked[n] = now
+        for n in batch:
+            if n not in UNREAD: checked[n] = now                              # the others come first next time
+        done = not looking or all(checked.get(n, 0) >= begin for n in found)
         progress("Requests GitHub still allows in this hour: %s" % LEFT[0])
         progress("Step 4 of 4: filtering and converting %d rules" % sum(len(r["rules"]) for r in repos)); ready, waiting, out, licenses = sift(repos, known, seen, now, released); write(ready, waiting, out, licenses, len(repos), os.path.join(HERE, "public"))
     levels = collections.Counter(r["level"] for r in ready)
     released = dict({k: v for k, v in released.items() if k in seen}, **{r["id"]: released.get(r["id"], now) for r in ready})
     current = {r["id"]: seen[r["id"]][1] for r in ready}; changed, what = last_change(state, current, int(time.time()))
-    new = dict(current=current, changed=changed, what=what, released=released, published=len(ready), waiting=len(waiting), collections=len(repos), read=sum(len(r["rules"]) for r in repos), levels={k: levels[k] for k in ("critical", "high")}, sources=sorted({r["repo"] for r in ready + waiting})[:650], lists={n: sum(r["list"] == n for r in ready) for n in LISTS}, seen=seen, checked={k: v for k, v in checked.items() if now - v < 120 * 86400})
+    new = dict(search={"last": now, "done": done} if looking else state["search"], current=current, changed=changed, what=what, released=released, published=len(ready), waiting=len(waiting), collections=len(repos), read=sum(len(r["rules"]) for r in repos), levels={k: levels[k] for k in ("critical", "high")}, sources=sorted({r["repo"] for r in ready + waiting})[:650], lists={n: sum(r["list"] == n for r in ready) for n in LISTS}, seen=seen, checked={k: v for k, v in checked.items() if now - v < 120 * 86400})
     sigma_rules.write_text(path, json.dumps(new, indent=0, sort_keys=True) + "\n")
     progress("Done: %d collections with rules, %d rules in the download, %d waiting. Left out:" % (len(repos), len(ready), len(waiting))); [print("  %5d  %s" % (n, g)) for g, n in out.most_common()]
 

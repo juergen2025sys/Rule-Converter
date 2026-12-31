@@ -35,7 +35,7 @@ There are three more downloads with rules that SigmaHQ does not have. Pick the o
 | **[Windows Server](https://github.com/juergen2025sys/Rule-Converter/releases/download/community-rules/community-rules-server-wazuh5.zip)** | Windows servers, for example Active Directory, Exchange and IIS. Use it together with the Windows list |
 | **[Linux](https://github.com/juergen2025sys/Rule-Converter/releases/download/community-rules/community-rules-linux-wazuh5.zip)** | Linux servers and PCs. The rules look at started programs, so auditd has to record them |
 
-The [release page](https://github.com/juergen2025sys/Rule-Converter/releases/tag/community-rules) shows how many rules are in each list. Three times a day the converter searches GitHub for Sigma rules and puts them through its own filter:
+The [release page](https://github.com/juergen2025sys/Rule-Converter/releases/tag/community-rules) shows how many rules are in each list. Three times a day the converter reads the known collections again, and once a day it searches GitHub for new ones. Every rule goes through its own filter:
 
 - only level high and critical
 - no copies, and no rules that detect the same thing as a SigmaHQ rule
