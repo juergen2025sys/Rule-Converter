@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 556" role="img" aria-label="Sigma rules for Wazuh 5: 19,584 rules checked, 3,676 converted, 15,908 left out. 266 critical, 2,301 high, 928 medium, 168 low, 13 informational">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 556" role="img" aria-label="Sigma rules for Wazuh 5: 19,584 rules checked, 4,737 converted, 14,847 left out. 424 critical, 3,204 high, 928 medium, 168 low, 13 informational">
 <style>text{font-family:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif}.t{fill:#eef4fb}.s{font-size:15px;fill:#a9bad0}.n{font-size:19px;font-weight:600;fill:#eef4fb}.m{font-family:ui-monospace,Consolas,"SF Mono",Menlo,monospace;font-size:13px}.d{animation:d 6.5s linear infinite}@keyframes d{0%{offset-distance:0%;opacity:0}6%{opacity:.9}94%{opacity:.9}100%{offset-distance:100%;opacity:0}}@media (prefers-reduced-motion:reduce){.d{display:none}}</style>
 <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b1626"/><stop offset="1" stop-color="#11294a"/></linearGradient>
 <linearGradient id="in"><stop offset="0" stop-color="#58c4f5" stop-opacity=".5"/><stop offset="1" stop-color="#58c4f5" stop-opacity=".28"/></linearGradient>
@@ -8,38 +8,38 @@
 <text x="100" y="69" font-size="20" font-weight="600" class="t">Rule Converter</text>
 <text x="46" y="142" font-size="46" font-weight="700" letter-spacing="-1" class="t">Sigma rules <tspan fill="#8ddcff">for Wazuh 5</tspan></text>
 <text x="48" y="172" font-size="17" fill="#a9bad0">From SigmaHQ, LOLDrivers and smaller GitHub collections.</text>
-<text x="48" y="201" font-size="16" fill="#d5e3f2">Last check: <tspan font-weight="600" fill="#eef4fb">1 Jan 2027, 08:39</tspan> (German time)</text>
-<text x="48" y="224" class="s">Last rule change: 1 Jan 2027, 08:15 · Community: 44 new</text>
-<text x="912" y="98" font-size="60" font-weight="700" letter-spacing="-1.500" text-anchor="end" class="t">3,676</text>
+<text x="48" y="201" font-size="16" fill="#d5e3f2">Last check: <tspan font-weight="600" fill="#eef4fb">1 Jan 2027, 08:53</tspan> (German time)</text>
+<text x="48" y="224" class="s">Last rule change: 1 Jan 2027, 08:53 · Community: 1,061 new</text>
+<text x="912" y="98" font-size="60" font-weight="700" letter-spacing="-1.500" text-anchor="end" class="t">4,737</text>
 <text x="912" y="126" font-size="17" text-anchor="end" class="t">rules converted</text>
-<text x="912" y="150" class="s" text-anchor="end">3,331 Windows, 115 Server, 230 Linux</text>
-<path d="M62.0 262.0C191.0 262.0 191.0 262.0 320.0 262.0V369.4C191.0 369.4 191.0 369.4 62.0 369.4Z" fill="url(#in)"/><rect x="48" y="262" width="14" height="107.4" rx="4" fill="#8ddcff"/>
+<text x="912" y="150" class="s" text-anchor="end">4,245 Windows, 173 Server, 319 Linux</text>
+<path d="M62.0 262.0C191.0 262.0 191.0 262.0 320.0 262.0V345.3C191.0 345.3 191.0 345.3 62.0 345.3Z" fill="url(#in)"/><rect x="48" y="262" width="14" height="83.3" rx="4" fill="#8ddcff"/>
 <text x="84" y="314" font-size="40" font-weight="700" letter-spacing="-1" class="t">2,378</text><text x="86" y="340" class="s" style="fill:#d5e3f2">from SigmaHQ and LOLDrivers</text><text x="86" y="362" class="s">3,792 rules checked</text>
-<path d="M62.0 426.4C191.0 426.4 191.0 369.4 320.0 369.4V428.0C191.0 428.0 191.0 485.0 62.0 485.0Z" fill="url(#co)"/><rect x="48" y="426.4" width="14" height="58.6" rx="3" fill="#7ee2a8"/>
-<text x="84" y="512.0" font-size="26" font-weight="700" class="t">1,298</text><text x="169" y="511.0" class="s" style="fill:#d5e3f2">from the community</text><text x="86" y="535.0" class="s">15,792 checked, 274 collections</text>
-<path d="M622.0 262.0C684.0 262.0 684.0 236.0 746.0 236.0V248.0C684.0 248.0 684.0 274.0 622.0 274.0Z" fill="#ff6b6b" fill-opacity=".62"/><rect x="746" y="236.0" width="10" height="12.0" rx="3.0" fill="#ff6b6b"/>
-<text x="767" y="249.0" class="n">266</text><text x="823" y="248.0" class="s">critical</text>
-<path d="M622.0 274.0C684.0 274.0 684.0 262.0 746.0 262.0V365.9C684.0 365.9 684.0 377.9 622.0 377.9Z" fill="#ff9f5a" fill-opacity=".62"/><rect x="746" y="262.0" width="10" height="103.9" rx="3.0" fill="#ff9f5a"/>
-<text x="767" y="321.0" class="n">2,301</text><text x="823" y="320.0" class="s">high</text>
-<path d="M622.0 377.9C684.0 377.9 684.0 379.9 746.0 379.9V421.8C684.0 421.8 684.0 419.8 622.0 419.8Z" fill="#f4cf65" fill-opacity=".62"/><rect x="746" y="379.9" width="10" height="41.9" rx="3.0" fill="#f4cf65"/>
-<text x="767" y="407.9" class="n">928</text><text x="823" y="406.9" class="s">medium</text>
-<path d="M622.0 419.8C684.0 419.8 684.0 437.1 746.0 437.1V444.7C684.0 444.7 684.0 427.4 622.0 427.4Z" fill="#58c4f5" fill-opacity=".62"/><rect x="746" y="437.1" width="10" height="7.6" rx="3.0" fill="#58c4f5"/>
-<text x="767" y="447.9" class="n">168</text><text x="823" y="446.9" class="s">low</text>
-<path d="M622.0 427.4C684.0 427.4 684.0 479.4 746.0 479.4V482.4C684.0 482.4 684.0 428.4 622.0 428.4Z" fill="#9db0c8" fill-opacity=".62"/><rect x="746" y="479.4" width="10" height="3.0" rx="1.5" fill="#9db0c8"/>
-<text x="767" y="487.9" class="n">13</text><text x="823" y="486.9" class="s">informational</text>
-<circle r="3.2" fill="#fff" class="d" style="offset-path:path('M62 455.7C191.0 455.7 191.0 398.7 320 398.7L622 398.7');animation-delay:-3.2s"/>
-<circle r="3.2" fill="#fff" class="d" style="offset-path:path('M62 268.0L320 268.0L622 268.0C684 268.0 684 242.0 746 242.0');animation-delay:0.0s"/>
-<circle r="3.2" fill="#fff" class="d" style="offset-path:path('M62 326.0L320 326.0L622 326.0C684 326.0 684 314.0 746 314.0');animation-delay:-1.3s"/>
-<circle r="3.2" fill="#fff" class="d" style="offset-path:path('M62 366.4L320 366.4L622 398.9C684 398.9 684 400.9 746 400.9');animation-delay:-2.6s"/>
-<circle r="3.2" fill="#fff" class="d" style="offset-path:path('M62 366.4L320 366.4L622 423.6C684 423.6 684 440.9 746 440.9');animation-delay:-3.9s"/>
-<circle r="3.2" fill="#fff" class="d" style="offset-path:path('M62 366.4L320 366.4L622 427.7C684 427.7 684 480.9 746 480.9');animation-delay:-5.2s"/>
+<path d="M62.0 402.3C191.0 402.3 191.0 345.3 320.0 345.3V428.0C191.0 428.0 191.0 485.0 62.0 485.0Z" fill="url(#co)"/><rect x="48" y="402.3" width="14" height="82.7" rx="3" fill="#7ee2a8"/>
+<text x="84" y="512.0" font-size="26" font-weight="700" class="t">2,359</text><text x="169" y="511.0" class="s" style="fill:#d5e3f2">from the community</text><text x="86" y="535.0" class="s">15,792 checked, 274 collections</text>
+<path d="M622.0 262.0C684.0 262.0 684.0 236.0 746.0 236.0V250.9C684.0 250.9 684.0 276.9 622.0 276.9Z" fill="#ff6b6b" fill-opacity=".62"/><rect x="746" y="236.0" width="10" height="14.9" rx="3.0" fill="#ff6b6b"/>
+<text x="767" y="250.4" class="n">424</text><text x="823" y="249.4" class="s">critical</text>
+<path d="M622.0 276.9C684.0 276.9 684.0 264.9 746.0 264.9V377.1C684.0 377.1 684.0 389.1 622.0 389.1Z" fill="#ff9f5a" fill-opacity=".62"/><rect x="746" y="264.9" width="10" height="112.3" rx="3.0" fill="#ff9f5a"/>
+<text x="767" y="328.0" class="n">3,204</text><text x="823" y="327.0" class="s">high</text>
+<path d="M622.0 389.1C684.0 389.1 684.0 391.1 746.0 391.1V423.7C684.0 423.7 684.0 421.7 622.0 421.7Z" fill="#f4cf65" fill-opacity=".62"/><rect x="746" y="391.1" width="10" height="32.5" rx="3.0" fill="#f4cf65"/>
+<text x="767" y="414.4" class="n">928</text><text x="823" y="413.4" class="s">medium</text>
+<path d="M622.0 421.7C684.0 421.7 684.0 444.5 746.0 444.5V450.3C684.0 450.3 684.0 427.5 622.0 427.5Z" fill="#58c4f5" fill-opacity=".62"/><rect x="746" y="444.5" width="10" height="5.9" rx="2.9" fill="#58c4f5"/>
+<text x="767" y="454.4" class="n">168</text><text x="823" y="453.4" class="s">low</text>
+<path d="M622.0 427.5C684.0 427.5 684.0 485.9 746.0 485.9V488.9C684.0 488.9 684.0 428.5 622.0 428.5Z" fill="#9db0c8" fill-opacity=".62"/><rect x="746" y="485.9" width="10" height="3.0" rx="1.5" fill="#9db0c8"/>
+<text x="767" y="494.4" class="n">13</text><text x="823" y="493.4" class="s">informational</text>
+<circle r="3.2" fill="#fff" class="d" style="offset-path:path('M62 443.7C191.0 443.7 191.0 386.7 320 386.7L622 386.7');animation-delay:-3.2s"/>
+<circle r="3.2" fill="#fff" class="d" style="offset-path:path('M62 269.4L320 269.4L622 269.4C684 269.4 684 243.4 746 243.4');animation-delay:0.0s"/>
+<circle r="3.2" fill="#fff" class="d" style="offset-path:path('M62 333.0L320 333.0L622 333.0C684 333.0 684 321.0 746 321.0');animation-delay:-1.3s"/>
+<circle r="3.2" fill="#fff" class="d" style="offset-path:path('M62 342.3L320 342.3L622 405.4C684 405.4 684 407.4 746 407.4');animation-delay:-2.6s"/>
+<circle r="3.2" fill="#fff" class="d" style="offset-path:path('M62 342.3L320 342.3L622 424.6C684 424.6 684 447.4 746 447.4');animation-delay:-3.9s"/>
+<circle r="3.2" fill="#fff" class="d" style="offset-path:path('M62 342.3L320 342.3L622 427.8C684 427.8 684 487.4 746 487.4');animation-delay:-5.2s"/>
 <rect x="320" y="246" width="302" height="198" rx="12" fill="#0b1626" stroke="#2f5f86"/>
 <text x="338" y="278" font-size="17" font-weight="600" class="t">Sigma</text><text x="468" y="278" font-size="17" font-weight="600" class="t">Wazuh 5</text>
 <text x="338" y="319" class="m" fill="#ffc27a">Image</text><path d="M446 315h12m-4-4 4 4-4 4" stroke="#6f8bad" stroke-width="1.5" fill="none"/><text x="468" y="319" class="m" fill="#8ddcff">process.executable</text>
 <text x="338" y="348" class="m" fill="#ffc27a">CommandLine</text><path d="M446 344h12m-4-4 4 4-4 4" stroke="#6f8bad" stroke-width="1.5" fill="none"/><text x="468" y="348" class="m" fill="#8ddcff">process.command_line</text>
 <text x="338" y="377" class="m" fill="#ffc27a">TargetFilename</text><path d="M446 373h12m-4-4 4 4-4 4" stroke="#6f8bad" stroke-width="1.5" fill="none"/><text x="468" y="377" class="m" fill="#8ddcff">file.path</text>
 <text x="338" y="406" class="m" fill="#ffc27a">DestinationIp</text><path d="M446 402h12m-4-4 4 4-4 4" stroke="#6f8bad" stroke-width="1.5" fill="none"/><text x="468" y="406" class="m" fill="#8ddcff">destination.ip</text>
-<text x="352" y="484" class="n">15,908 left out</text>
+<text x="352" y="484" class="n">14,847 left out</text>
 <text x="352" y="507" class="s">Other platforms, duplicates, missing fields,</text>
-<text x="352" y="527" class="s">no license or still waiting (1,229)</text>
+<text x="352" y="527" class="s">no license or still waiting (177)</text>
 </svg>
