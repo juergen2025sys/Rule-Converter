@@ -45,14 +45,16 @@ LINUX = {"Image": "process.executable", "CommandLine": "process.command_line", "
 # Some values do not have a field of their own, Wazuh 5 writes them into the text of another one, for example "IntegrityLevel=High LogonId=0x3e7 ...".
 # text: how the value is written there, {} stands for the value. names: names Wazuh uses instead of the value. codes: event IDs that have it, None for all.
 Inside = collections.namedtuple("Inside", "field text names codes")
+Only = collections.namedtuple("Only", "field codes")            # a field that Wazuh fills only for these event IDs
 LOGON_TYPE = {"2": "Interactive", "3": "Network", "4": "Batch", "5": "Service", "7": "Unlock", "8": "NetworkCleartext", "9": "NewCredentials", "10": "RemoteInteractive", "11": "CachedInteractive", "12": "CachedRemoteInteractive", "13": "CachedUnlock"}
 SOURCES = "Provider_Name"                # the source of an event in the system log is not kept; these event IDs belong to one source only
-SYSTEM_SOURCE = {"Service Control Manager": {"7000", "7009", "7023", "7034", "7036", "7040", "7045"}}
+SYSTEM_SOURCE = {"Service Control Manager": {"7000", "7009", "7023", "7031", "7034", "7035", "7036", "7040", "7045"}}
 MORE_FIELDS = False                      # convert.py switches this on. The community rules do not use it.
 MORE = {      # (dataset, event ID or None): fields
     ("sysmon", "1"): {"IntegrityLevel": Inside("event.reason", "IntegrityLevel={}", None, None), "LogonId": Inside("event.reason", "* LogonId={}", None, None)},
     ("sysmon", "15"): {"Contents": "event.reason", "Hash": "event.hash"},
-    ("security", None): {"ObjectName": ("file.path", "registry.path"), "LogonType": Inside("event.reason", "{}", LOGON_TYPE, {"4624"}), "AccessMask": Inside("event.reason", "*AccessMask={}", None, {"4661", "4662", "4663"})},
+    ("security", None): {"ObjectName": ("file.path", "registry.path"), "LogonType": Inside("event.reason", "{}", LOGON_TYPE, {"4624"}), "AccessMask": Inside("event.reason", "*AccessMask={}", None, {"4661", "4662", "4663"}),
+                         "ServiceName": "service.name", "ServiceFileName": Only("process.executable", {"4697"}), "TaskName": Only("event.reason", {"4698"}), "RelativeTargetName": Only("file.name", {"5140", "5145"})},
     ("windows-firewall", None): {"ModifyingApplication": "process.executable"},
 }
 NUMERIC = {"destination.port", "source.port", "process.pid"}; IP = {"destination.ip", "source.ip"}
@@ -132,10 +134,7 @@ def _class(s):
         text, lost = _runs(s)
         if not lost: return "[%s]" % text
     text, lost = _runs(_ALL - s)
-    if not text or lost and len(s) > 40:          # lost: like NARROW, only the neighbors of the backslash match too
-        text, lost = _runs(s - {_GAP})             # "no backslash": two classes, only the rare neighbors [ ] ^ are missing
-        if text and len(s) > 40 and lost <= set(b"[]^"): return "([%s]|[^!-~])" % text if _GAP in s else "[%s]" % text
-        raise NotConvertible("Search pattern too complex")
+    if not text or lost and len(s) > 40: raise NotConvertible("Search pattern too complex")          # lost: like NARROW, only the neighbors of the backslash match too
     return "[^%s]" % text
 
 
@@ -236,6 +235,177 @@ def edge_patterns(v, ignore_case):
     return list(dict.fromkeys(out))
 
 
+# Third way: word boundaries, ^ and $ anywhere in the pattern, and \S. The pattern becomes a small tree. Every place with a condition is split into the cases that fulfil it,
+# for example "ends with a letter, then no letter follows". Own nodes: ("set", characters), ("seq", [..]), ("alt", [..]), ("rep", least, most or None, node), ("at", kind)
+_ANY = _ALL | {_GAP}; _KIND = {True: _WORD, False: _ANY - _WORD}; MANY = 48
+
+
+def _tree(items, ci):
+    import re._constants as K
+    out = []
+    for op, arg in items:
+        if op is K.LITERAL and arg in (10, 13): raise NotConvertible("Search pattern too complex")      # a line break looks like a space to Wazuh
+        s = frozenset(_ALL) if op is K.IN and arg == [(K.CATEGORY, K.CATEGORY_NOT_SPACE)] or op is K.NOT_LITERAL and arg == 32 else _ANY if op is K.ANY else _chars(op, arg, ci)
+        if s is not None: out.append(("set", frozenset(s)))
+        elif op is K.SUBPATTERN: out.append(_tree(arg[3], (ci or bool(arg[1] & re.I)) and not arg[2] & re.I))
+        elif op is K.BRANCH: out.append(("alt", [_tree(x, ci) for x in arg[1]]))
+        elif op in (K.MAX_REPEAT, K.MIN_REPEAT): out.append(("rep", arg[0], None if arg[1] is K.MAXREPEAT else arg[1], _tree(arg[2], ci)))
+        elif op is K.AT and arg in (K.AT_BEGINNING, K.AT_BEGINNING_STRING, K.AT_END, K.AT_END_STRING, K.AT_BOUNDARY): out.append(("at", "^" if "BEGIN" in str(arg) else "b" if "BOUND" in str(arg) else "$"))
+        else: raise NotConvertible("Search pattern too complex")                                    # look-around, back references
+    return ("seq", out)
+
+
+def _asks(n): return n[0] == "at" or n[0] in ("seq", "alt") and any(map(_asks, n[1])) or n[0] == "rep" and _asks(n[3])
+
+
+def _flat(n):
+    """Alternatives without a condition inside a group: [[node, ..], ..]"""
+    if not _asks(n): return [[n]]
+    if n[0] == "at": return [[n]]
+    if n[0] == "alt": out = [y for x in n[1] for y in _flat(x)]
+    elif n[0] == "rep":
+        if n[1:3] not in ((0, 1), (1, 1)): raise NotConvertible("Search pattern too complex")
+        out = ([[]] if n[1] == 0 else []) + _flat(n[3])
+    else:
+        out = [[]]
+        for x in n[1]:
+            out = [a + b for a in out for b in _flat(x)]
+            if len(out) > MANY: raise NotConvertible("Search pattern too complex")
+    if len(out) > MANY: raise NotConvertible("Search pattern too complex")
+    return out
+
+
+def _empty(n): return n[0] == "seq" and all(map(_empty, n[1])) or n[0] == "alt" and any(map(_empty, n[1])) or n[0] == "rep" and (n[1] == 0 or _empty(n[3]))
+
+
+def _only(n, word, last):
+    """The texts of a node that are not empty and start (or end) with a letter (word) or with anything else -> node or None"""
+    if n[0] == "set": s = n[1] & _KIND[word]; return ("set", s) if s else None
+    if n[0] == "alt": l = [x for x in (_only(x, word, last) for x in n[1]) if x]; return ("alt", l) if l else None
+    if n[0] == "rep":
+        x = _only(n[3], word, last) if n[2] != 0 else None
+        if not x: return None
+        rest = ("rep", max(n[1] - 1, 0), None if n[2] is None else n[2] - 1, n[3]); return x if n[2] == 1 else ("seq", [rest, x] if last else [x, rest])
+    l = []; items = n[1][::-1] if last else n[1]
+    for i, x in enumerate(items):
+        y = _only(x, word, last)
+        if y: z = [y] + items[i + 1:]; l.append(("seq", z[::-1] if last else z))
+        if not _empty(x): break
+    return ("alt", l) if len(l) > 1 else l[0] if l else None
+
+
+def _letters(s):
+    """Class for a set of characters. '"', '$' and '/' cannot stand at the end of a range, there both neighbors match too"""
+    if s == _ANY: return "."
+    if len(s) == 1 and not s & {34, 36, 47}: return _class(s)
+    for a, form in ((s, "[%s]"), (_ANY - s, "[^%s]")):
+        if _GAP not in a:
+            text, lost = _runs(a)
+            if text and not lost: return form % text
+    wide = s | {n for c in (34, 36, 47) if c in s for n in (c - 1, c + 1)}
+    text, lost = _runs(wide - {_GAP})
+    if not text or lost - set(b"[]^") or lost and (92 in s or len(s) <= 40): return _class(s)
+    return "([%s]|[^!-~])" % text if _GAP in s else "[%s]" % text
+
+
+def _print(n):
+    if n[0] == "set": return _letters(n[1])
+    if n[0] == "seq": return "".join("(%s)" % _print(x) if x[0] == "alt" else _print(x) for x in n[1])
+    if n[0] == "alt": l = list(dict.fromkeys(map(_print, n[1]))); full = [x for x in l if x]; return "(%s)%s" % ("|".join(full), "" if len(full) == len(l) else "?") if full else ""
+    a, b, x = n[1:]
+    if b == 0 or not (body := _print(x)): return ""
+    return (body if x[0] == "set" or x[0] == "seq" and len(x[1]) == 1 and x[1][0][0] == "set" else "(%s)" % body) + ({(0, 1): "?", (0, None): "*", (1, None): "+", (1, 1): ""}[a, b] if (a, b) in ((0, 1), (0, None), (1, None), (1, 1)) else "{%d,}" % a if b is None else "{%d}" % a if a == b else "{%d,%d}" % (a, b))
+
+
+def effort(pattern, limit):
+    """How much work the database of Wazuh has with a pattern. It turns it into a table of states and refuses patterns that need too much (determinize work limit of Lucene)."""
+    import re._parser as Q
+    steps, free = [], []                                        # steps[i]: (characters, next state), free[i]: states that are reached without a character
+
+    def state(): steps.append(None); free.append([]); return len(free) - 1
+
+    def build(n, a):
+        """Adds a node behind state a -> last state"""
+        if len(free) > 6000: raise NotConvertible("Search pattern too complex")
+        if n[0] == "set": steps[a] = (n[1], b := state()); free[b] = []; c = state(); free[b].append(c); return c
+        if n[0] == "seq":
+            for x in n[1]: a = build(x, a)
+            return a
+        if n[0] == "alt":
+            end = state()
+            for x in n[1]: s = state(); free[a].append(s); free[build(x, s)].append(end)
+            return end
+        for _ in range(n[1]): a = build(n[3], a)
+        if n[2] is None:
+            s = state(); free[a].append(s); body = state(); free[s].append(body); free[build(n[3], body)].append(s); end = state(); free[s].append(end); return end
+        end = state(); free[a].append(end)
+        for _ in range(n[2] - n[1]): s = state(); free[a].append(s); a = build(n[3], s); free[a].append(end)
+        return end
+    build(_tree(list(Q.parse(pattern)), False), state()); near = {}
+
+    def reach(i):
+        if i not in near:
+            seen, todo = {i}, [i]
+            while todo:
+                for x in free[todo.pop()]:
+                    if x not in seen: seen.add(x); todo.append(x)
+            near[i] = frozenset(x for x in seen if steps[x])
+        return near[i]
+    kinds = {}                                                  # characters that no part of the pattern tells apart count as one
+    sets = list({s[0] for s in steps if s})
+    for c in _ANY: kinds.setdefault(tuple(c in s for s in sets), c)
+    first = reach(0); known, todo, work = {first}, [first], 0
+    while todo:
+        now = todo.pop(); work += len(now) + 1
+        if work > limit: return work
+        for c in kinds.values():
+            new = frozenset().union(*(reach(steps[i][1]) for i in now if c in steps[i][0]))
+            if new and new not in known: known.add(new); todo.append(new)
+    return work
+
+
+EFFORT = 20000
+
+
+def split_patterns(v, ignore_case):
+    import re._parser as Q
+    try: tree = Q.parse(v)
+    except Exception: raise NotConvertible("Search pattern too complex")
+    some = ("rep", 0, None, ("set", _ANY)); out = []
+    for alt in _flat(_tree(list(tree), ignore_case or bool(tree.state.flags & re.I))):
+        parts, asks = [[some]], []                              # text, condition, text, condition, text
+        for x in alt + [some]:
+            if x[0] == "at": asks.append(x[1]); parts.append([])
+            else: parts[-1].append(x)
+
+        def go(i, text, before, need):
+            """before: last character so far (None: nothing yet, True: a letter). need: what has to follow (None: anything, True: a letter, False: no letter, "end": nothing)"""
+            if len(out) > MANY: raise NotConvertible("Search pattern too complex")
+            if i == len(parts):
+                if need is not True: out.append(text)
+                return
+            node = ("seq", parts[i]); ask = asks[i] if i < len(asks) else None
+            cases = [(text, before, need)] if _empty(node) else []
+            if need != "end" and ask != "^":
+                start = node if need is None else _only(node, need, False)
+                if ask == "b" and start: cases += [(text + "(%s)" % _print(x), k, None) for k in (True, False) for x in [_only(start, k, True)] if x]
+                elif start:
+                    if need is None: cases = []                 # the text may also be empty here, that is the same case
+                    cases.append((text + ("(%s)" % _print(start) if start[0] == "alt" else _print(start)), False, None))
+            for text2, last, follow in cases:
+                if ask == "^":
+                    if last is None: go(i + 1, text2, last, follow)
+                elif ask == "$": go(i + 1, text2, last, "end") if follow is not True else None
+                elif ask == "b":
+                    want = not last
+                    if follow in (None, want) or follow == "end" and not want: go(i + 1, text2, last, "end" if follow == "end" else want)
+                else: go(i + 1, text2, last, follow)
+        go(0, "", None, None)
+    out = list(dict.fromkeys(re.sub(r"(?:\.\*){2,}", ".*", x) for x in out))
+    if not out or any(x in (".*", "") for x in out) or any(len(x) < 951 and effort(x, EFFORT) > EFFORT for x in out): raise NotConvertible("Search pattern too complex")
+    return out
+
+
 def windash(v):
     m = re.search(r"(^|[\s\"'])([-/])(?=\w)", v)
     return [v] if not m else [v[:m.start(2)] + c + v[m.end(2):] for c in "-/\u2013\u2014\u2015"]
@@ -281,6 +451,12 @@ class Converter:
         if field.lower() in ("hashes", "imphash", "md5", "sha1", "sha256") and self.hashes: return self.hash_item(field, mod, values)
         if field == "User" and mod == ["contains"] and set(map(str, values)) <= {"AUTHORI", "AUTORI"}: target = "user.domain"
         else: target = self.fields.get(field)
+        if field == "User" and not target and MORE_FIELDS and self.codes:
+            try: return (all_of if every else any_of)([self.user(mod, str(v)) for v in values])
+            except NotConvertible: pass                                 # counts as a missing field
+        if isinstance(target, Only):                                            # other event IDs may use the same field for something else
+            own = [] if self.here and self.here <= target.codes else [("sel", {"event.code": sorted(target.codes) if len(target.codes) > 1 else min(target.codes)})]
+            return all_of(own + [(all_of if every else any_of)([self.value(target.field, mod, v) for v in values])])
         if isinstance(target, Inside): target = self.inside(target, mod, values)
         elif field == SOURCES and target: target = self.source(target, mod, values, negated)
         if isinstance(target, tuple) and target and target[0] in ("sel", "or", "true"): return target
@@ -301,6 +477,17 @@ class Converter:
         """Does this event have the field? If the block does not name its event ID, all event IDs of the rule are checked at the end."""
         if self.here is None: self.open.append(codes); return True
         return self.here <= codes
+
+    def user(self, mod, v):
+        """Sysmon writes DOMAIN\\name, Wazuh 5 splits it into two fields"""
+        name, domain = "user.name", "user.domain"; parts = v.replace("\\\\", "\\").split("\\")
+        if mod not in ([], ["contains"], ["startswith"], ["endswith"]) or len(parts) > 2 or not v or "?" in v: raise NotConvertible("Unusual use of the user name")
+        if len(parts) == 1:
+            if "*" in v or not mod: raise NotConvertible("Unusual use of the user name")
+            return any_of([self.value(x, mod, v) for x in (name, domain)]) if mod == ["contains"] else self.value(domain if mod == ["startswith"] else name, mod, v)
+        left = self.value(domain, ["endswith"] if mod in (["contains"], ["endswith"]) else [], parts[0]) if parts[0] not in ("", "*") else TRUE
+        right = self.value(name, ["startswith"] if mod in (["contains"], ["startswith"]) else [], parts[1]) if parts[1] not in ("", "*") else TRUE
+        return all_of([left, right])
 
     def inside(self, target, mod, values):
         """Whole value inside the text of another field, or None if the rule looks for a part of it"""
@@ -343,8 +530,10 @@ class Converter:
             if set(mod[1:]) - {"i"}: raise NotConvertible("Search pattern too complex")
             try: return self.finish(target, regex_patterns(v, "i" in mod))
             except NotConvertible as problem:
-                try: return self.finish(target, edge_patterns(v, "i" in mod))
-                except NotConvertible: raise problem
+                for way in (edge_patterns, split_patterns):
+                    try: return self.finish(target, way(v, "i" in mod))
+                    except NotConvertible: pass
+                raise problem
         variants, narrow = [v], False
         if "windash" in mod: variants = windash(v); mod = [x for x in mod if x != "windash"]
         if mod[:1] == ["base64offset"]: variants = b64_offsets(v); mod = mod[1:]; narrow = True
