@@ -16,7 +16,7 @@ import sigma_rules  # noqa: E402
 API, RAW, ARCHIVE, START = "https://api.github.com", "https://raw.githubusercontent.com", "https://codeload.github.com", time.time()
 MAX_SECONDS, MAX_REPOS, MAX_FILES, MAX_BYTES = 2400, 750, 2000, 200000       # per run, per run, per repository, per file
 MANY_FILES, MAX_ARCHIVE, MAX_REPO_SECONDS = 40, 60 << 20, 300       # from this many files on, a repository is read as one archive; largest archive; longest time for one repository
-WAIT_DAYS = 6.5            # a rule has to be unchanged for a week. GitHub's own time of the last push to its collection counts too.
+WAIT_DAYS = 0.9            # a rule has to be unchanged for about a day. GitHub's own time of the last push to its collection counts too.
 AGAIN_DAYS = 7             # New collections are searched once a day, and more often while some are still unread. Repositories without usable rules are read again after a week. All other runs only read the known collections.
 KEEP_DAYS = 45             # how long a rule that disappeared is remembered
 LISTS = {"windows": ("community-rules-wazuh5", "Windows", "Windows PCs"), "server": ("community-rules-server-wazuh5", "Windows Server", "Windows servers, for example Active Directory, Exchange and IIS. Use them together with the Windows list"), "linux": ("community-rules-linux-wazuh5", "Linux", "Linux, based on started programs (auditd)")}      # list: (file, name, what for)
@@ -409,7 +409,7 @@ def write_notes(ready, waiting, out, checked, order, target):
     text = "A collection of Sigma rules for Windows, Windows Server and Linux, put together, filtered and converted for Wazuh 5 by the Rule-Converter three times a day. **The rules come from smaller GitHub collections, not from SigmaHQ, and nobody has reviewed them by hand.** Only use them for alerts and never connect them to automatic blocking without testing.\n\n"
     count = lambda rules, name: sum(r["list"] == name for r in rules)
     text += "| Download | For | Rules | Waiting |\n|---|---|---|---|\n" + "".join("| [%s.zip](https://github.com/%s/releases/download/community-rules/%s.zip) | %s | %d | %d |\n" % (f, os.environ.get("GITHUB_REPOSITORY") or "juergen2025sys/Rule-Converter", f, use, count(ready, n), count(waiting, n)) for n, (f, _, use) in LISTS.items())
-    text += "\nA rule is only added if it has not changed for a week. Then it moves from waiting to the download.\n\n"
+    text += "\nA rule is only added if it has not changed for a day. Then it moves from waiting to the download.\n\n"
     for (name, (_, title, _)), most in zip(LISTS.items(), (120, 45, 45)):
         if count(ready, name): text += "## %s\n\n" % title + rows([r for r in ready if r["list"] == name], most) + "\n"
     text += "## Filter\n\n%d collections with Sigma rules were read in the last run. Left out:\n\n| Reason | Rules |\n|---|---|\n" % checked + "".join("| %s | %d |\n" % (md(g), n) for g, n in out.most_common())
