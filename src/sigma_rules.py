@@ -132,7 +132,10 @@ def _class(s):
         text, lost = _runs(s)
         if not lost: return "[%s]" % text
     text, lost = _runs(_ALL - s)
-    if not text or lost and len(s) > 40: raise NotConvertible("Search pattern too complex")          # lost: like NARROW, only the neighbors of the backslash match too
+    if not text or lost and len(s) > 40:          # lost: like NARROW, only the neighbors of the backslash match too
+        text, lost = _runs(s - {_GAP})             # "no backslash": two classes, only the rare neighbors [ ] ^ are missing
+        if text and len(s) > 40 and lost <= set(b"[]^"): return "([%s]|[^!-~])" % text if _GAP in s else "[%s]" % text
+        raise NotConvertible("Search pattern too complex")
     return "[^%s]" % text
 
 
