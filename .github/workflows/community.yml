@@ -59,6 +59,7 @@ jobs:
             public/community-rules-wazuh5.zip
             public/community-rules-server-wazuh5.zip
             public/community-rules-linux-wazuh5.zip
+            public/community-rules-recent-wazuh5.zip
             public/community-notes.md
             data/community.json
 
@@ -84,7 +85,7 @@ jobs:
       - name: Check the result
         run: |
           cd "$RUNNER_TEMP/result"
-          expected=$(printf '%s\n' ./data/community.json ./public/community-notes.md ./public/community-rules-linux-wazuh5.zip ./public/community-rules-server-wazuh5.zip ./public/community-rules-wazuh5.zip)
+          expected=$(printf '%s\n' ./data/community.json ./public/community-notes.md ./public/community-rules-linux-wazuh5.zip ./public/community-rules-recent-wazuh5.zip ./public/community-rules-server-wazuh5.zip ./public/community-rules-wazuh5.zip)
           [ "$(find . -mindepth 1 ! -type d | LC_ALL=C sort)" = "$expected" ] || { echo "::error::Unexpected files in the result"; exit 1; }
           [ -z "$(find . -type l)" ] || { echo "::error::Links are not allowed"; exit 1; }
           [ -z "$(find . -type f -size +20M)" ] && [ -z "$(find data/community.json -type f -size +2M)" ] && [ -z "$(find public/community-notes.md -type f -size +120k)" ] || { echo "::error::A file is too large"; exit 1; }
@@ -94,7 +95,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          files=("$RUNNER_TEMP"/result/public/community-rules-wazuh5.zip "$RUNNER_TEMP"/result/public/community-rules-server-wazuh5.zip "$RUNNER_TEMP"/result/public/community-rules-linux-wazuh5.zip); notes="$RUNNER_TEMP/result/public/community-notes.md"
+          files=("$RUNNER_TEMP"/result/public/community-rules-wazuh5.zip "$RUNNER_TEMP"/result/public/community-rules-server-wazuh5.zip "$RUNNER_TEMP"/result/public/community-rules-linux-wazuh5.zip "$RUNNER_TEMP"/result/public/community-rules-recent-wazuh5.zip); notes="$RUNNER_TEMP/result/public/community-notes.md"
           if ! gh release view community-rules --json tagName >/dev/null 2>&1; then
             gh release create community-rules "${files[@]}" --target "$GITHUB_SHA" --latest=false --title "Community rules for Wazuh 5" --notes-file "$notes"
           else

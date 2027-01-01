@@ -20,6 +20,7 @@ WAIT_DAYS = 0.9            # a rule has to be unchanged for about a day. GitHub'
 AGAIN_DAYS = 7             # New collections are searched once a day, and more often while some are still unread. Repositories without usable rules are read again after a week. All other runs only read the known collections.
 KEEP_DAYS = 45             # how long a rule that disappeared is remembered
 LISTS = {"windows": ("community-rules-wazuh5", "Windows", "Windows PCs"), "server": ("community-rules-server-wazuh5", "Windows Server", "Windows servers, for example Active Directory, Exchange and IIS. Use them together with the Windows list"), "linux": ("community-rules-linux-wazuh5", "Linux", "Linux, based on started programs (auditd)")}      # list: (file, name, what for)
+RECENT, RECENT_DAYS = "community-rules-recent-wazuh5", 183      # extra download: only the rules of the Windows list that their authors wrote or changed in the last 6 months
 SINCE = (datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(days=730)).strftime("%Y-%m-%d")
 SEARCHES = ["topic:sigma-rules", "topic:sigma-rule", '"sigma rules" in:name,description', '"sigma-rules" in:name', '"sigma rule" in:description',
             "sigma detection in:name,description", "sigma sysmon in:name,description,topics", "sigma hunting in:name,description,topics",
@@ -301,17 +302,34 @@ def reject_quality(y):
     if normal_events.matches(category, n, y["logsource"].get("product") == "linux"): return "Too broad: matches normal activity"
 
 
+def last_edit(y, now):
+    """Day on which the author wrote or last changed a rule, such as 2026-11-30, or "" without a usable date. Dates in the future do not count."""
+    found, today = [], datetime.datetime.fromtimestamp(now, datetime.timezone.utc).date()
+    for x in (y.get("date"), y.get("modified")):
+        m = re.match(r"(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})(?!\d)", str(x or "").strip())
+        try: day = datetime.date(*map(int, m.groups())) if m else None
+        except ValueError: day = None
+        if day and day <= today + datetime.timedelta(days=1): found.append(day)
+    return max(found).isoformat() if found else ""
+
+
+def is_recent(r, now):
+    """Does a converted rule belong to the small Windows download?"""
+    first = datetime.datetime.fromtimestamp(now, datetime.timezone.utc).date() - datetime.timedelta(days=RECENT_DAYS)
+    return r["list"] == "windows" and r["edited"] >= first.isoformat()
+
+
 def own_id(repo, path, y): return str(uuid.uuid5(uuid.NAMESPACE_URL, "community:%s:%s" % (repo["name"].lower(), identity(path, y))))
 
 
 def prepare(repo, path, y, license_name):
     """-> converted rule. The ID is new, so a stranger can never replace a rule of SigmaHQ."""
-    original = identity(path, y); y = dict(y, id=own_id(repo, path, y), title=clean(y["title"], 200), level=str(y["level"]).lower(),
+    original, edited = identity(path, y), last_edit(y, time.time()); y = dict(y, id=own_id(repo, path, y), title=clean(y["title"], 200), level=str(y["level"]).lower(),
                                               description=clean(y.get("description") or "", 700), author=clean(y.get("author") or repo["name"], 200), references=[],
                                               tags=[t for t in (y.get("tags") if isinstance(y.get("tags"), list) else []) if re.fullmatch(r"attack\.[a-z0-9_.-]{2,40}", str(t))][:15])
     link = "https://github.com/%s/blob/%s/%s" % (repo["name"], urllib.parse.quote(repo["branch"], safe="/"), urllib.parse.quote(path))
     r = sigma_rules.convert(path, y, link, "License: " + license_name); r["rule"]["references"][1] = "Original Sigma rule " + (original if not original.startswith("path:") else "without an ID")
-    return dict(r, repo=repo["name"], license=license_name, list=list_of(path, y))
+    return dict(r, repo=repo["name"], license=license_name, list=list_of(path, y), edited=edited)
 
 
 def fingerprint(y): return hashlib.sha256(json.dumps(y, sort_keys=True, default=str, ensure_ascii=True).encode()).hexdigest()[:24]
@@ -382,14 +400,21 @@ All rules were modified by the converter. Only use them for alerts and never con
 """
 
 
+RECENT_README = """
+This is the small download: only rules that their authors wrote or changed in the last 6 months. Rules without a date are left out, and a rule leaves this download when it gets older.
+All of these rules are also in the full Windows download, so use only one of the two.
+"""
+
+
 def write(ready, waiting, out, licenses, checked, target):
     os.makedirs(target, exist_ok=True); order = lambda r: (sigma_rules.LEVELS.index(r["level"]), r["title"].lower(), r["id"])
-    for name, (_, title, _) in LISTS.items(): write_zip([r for r in ready if r["list"] == name], name, title, licenses, order, target)
+    for name, (file, title, _) in LISTS.items(): write_zip([r for r in ready if r["list"] == name], file, title, licenses, order, target)
+    write_zip([r for r in ready if is_recent(r, time.time())], RECENT, "Windows", licenses, order, target, RECENT_README)
     write_notes(ready, waiting, out, checked, order, target)
 
 
-def write_zip(ready, kind, title, licenses, order, target):
-    NAME = LISTS[kind][0]; files = {"README.md": ZIP_README % title}; table = io.StringIO(); c = csv.writer(table, lineterminator="\n")
+def write_zip(ready, NAME, title, licenses, order, target, extra=""):
+    files = {"README.md": ZIP_README % title + extra}; table = io.StringIO(); c = csv.writer(table, lineterminator="\n")
     c.writerow(["level", "log source", "title", "author", "license", "file", "original"])
     for r in sorted(ready, key=order):
         name = sigma_rules.file_name(r["title"])[:60] + "-" + r["id"][:8]
@@ -409,6 +434,7 @@ def write_notes(ready, waiting, out, checked, order, target):
     text = "A collection of Sigma rules for Windows, Windows Server and Linux, put together, filtered and converted for Wazuh 5 by the Rule-Converter three times a day. **The rules come from smaller GitHub collections, not from SigmaHQ, and nobody has reviewed them by hand.** Only use them for alerts and never connect them to automatic blocking without testing.\n\n"
     count = lambda rules, name: sum(r["list"] == name for r in rules)
     text += "| Download | For | Rules | Waiting |\n|---|---|---|---|\n" + "".join("| [%s.zip](https://github.com/%s/releases/download/community-rules/%s.zip) | %s | %d | %d |\n" % (f, os.environ.get("GITHUB_REPOSITORY") or "juergen2025sys/Rule-Converter", f, use, count(ready, n), count(waiting, n)) for n, (f, _, use) in LISTS.items())
+    text += "| [%s.zip](https://github.com/%s/releases/download/community-rules/%s.zip) | Windows PCs, only rules written or changed in the last 6 months. All of them are also in the full Windows list, so use only one of the two | %d | %d |\n" % (RECENT, os.environ.get("GITHUB_REPOSITORY") or "juergen2025sys/Rule-Converter", RECENT, *(sum(is_recent(r, time.time()) for r in x) for x in (ready, waiting)))
     text += "\nA rule is only added if it has not changed for a day. Then it moves from waiting to the download.\n\n"
     for (name, (_, title, _)), most in zip(LISTS.items(), (120, 45, 45)):
         if count(ready, name): text += "## %s\n\n" % title + rows([r for r in ready if r["list"] == name], most) + "\n"

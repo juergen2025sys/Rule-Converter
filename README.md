@@ -27,11 +27,12 @@ Each converted rule keeps its author, its license and the link to the original.
 
 ## Community rules
 
-There are three more downloads with rules that SigmaHQ does not have. Pick the ones that fit your computers:
+There are four more downloads with rules that SigmaHQ does not have. Pick the ones that fit your computers:
 
 | Download | For |
 |---|---|
 | **[Windows](https://github.com/juergen2025sys/Rule-Converter/releases/download/community-rules/community-rules-wazuh5.zip)** | Windows PCs |
+| **[Windows, last 6 months](https://github.com/juergen2025sys/Rule-Converter/releases/download/community-rules/community-rules-recent-wazuh5.zip)** | Windows PCs, only rules that were written or changed in the last 6 months. They are also in the Windows list, so use only one of the two |
 | **[Windows Server](https://github.com/juergen2025sys/Rule-Converter/releases/download/community-rules/community-rules-server-wazuh5.zip)** | Windows servers, for example Active Directory, Exchange and IIS. Use it together with the Windows list |
 | **[Linux](https://github.com/juergen2025sys/Rule-Converter/releases/download/community-rules/community-rules-linux-wazuh5.zip)** | Linux servers and PCs. The rules look at started programs, so auditd has to record them |
 
