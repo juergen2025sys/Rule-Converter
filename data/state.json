@@ -1,11 +1,11 @@
 {
- "commit": "62da8cb6aaf1aaeeb7d14a308b823bba6b3fbe81",
+ "commit": "86223ef5ee00a64404d07253280f726a5ec75d73",
  "loldrivers": "59c904e1c3f7b6cc4bc600e96950f980a91bd8c5",
  "checked": 3792,
- "converted": 2378,
- "rules": "0b1b9e60185b33cb4a47000369ef2d443faef35ddbe160ed03c2b8d565aa325e",
- "changed": "2026-12-31T19:29:37Z",
- "what": "93 new, 2 changed",
+ "converted": 2389,
+ "rules": "88f69ca2e326e4a6e83dcb9ce0fb280ebb60a509ed7f76944a13d2a87ca0c092",
+ "changed": "2027-01-01T15:38:51Z",
+ "what": "11 new",
  "week": "2026-W53",
  "saved": "2027-01-01"
 }
