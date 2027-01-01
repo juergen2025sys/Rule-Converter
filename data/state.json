@@ -2,10 +2,10 @@
  "commit": "86223ef5ee00a64404d07253280f726a5ec75d73",
  "loldrivers": "59c904e1c3f7b6cc4bc600e96950f980a91bd8c5",
  "checked": 3792,
- "converted": 2389,
- "rules": "88f69ca2e326e4a6e83dcb9ce0fb280ebb60a509ed7f76944a13d2a87ca0c092",
- "changed": "2027-01-01T15:38:51Z",
- "what": "11 new",
+ "converted": 2422,
+ "rules": "1223851f8feede54878dface42042bb40f830819e56d7c1e7b239f3ca60756eb",
+ "changed": "2027-01-01T15:51:38Z",
+ "what": "36 new, 2 changed, 3 removed",
  "week": "2026-W53",
  "saved": "2027-01-01"
 }
