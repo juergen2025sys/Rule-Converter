@@ -41,7 +41,7 @@ The [release page](https://github.com/juergen2025sys/Rule-Converter/releases/tag
 - no copies, and no rules that detect the same thing as a SigmaHQ rule
 - no rules that match normal activity, and no plain address lists
 - only rules with a license that allows passing them on
-- a rule must stay unchanged for a week before it is added
+- a rule must stay unchanged for a day before it is added
 
 Nobody has reviewed these rules by hand. Only use them for alerts, never for automatic blocking.
 
