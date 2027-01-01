@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """Draws assets/overview.svg: how the rules of SigmaHQ, LOLDrivers and the community flow into the downloads, with the numbers of the current run."""
-import datetime, html, zoneinfo
+import datetime, html, time, zoneinfo
 
 COLORS = {"critical": "#ff6b6b", "high": "#ff9f5a", "medium": "#f4cf65", "low": "#58c4f5", "informational": "#9db0c8"}
 FIELDS = [("Image", "process.executable"), ("CommandLine", "process.command_line"), ("TargetFilename", "file.path"), ("DestinationIp", "destination.ip")]
@@ -56,8 +56,8 @@ def draw(path, total, levels, windows, changed, what, community=None):
 <text x="100" y="69" font-size="20" font-weight="600" class="t">Rule Converter</text>
 <text x="46" y="142" font-size="46" font-weight="700" letter-spacing="-1" class="t">Sigma rules <tspan fill="#8ddcff">for Wazuh 5</tspan></text>
 <text x="48" y="172" font-size="17" fill="#a9bad0">%s</text>
-<text x="48" y="201" font-size="16" fill="#d5e3f2">Last rule change: <tspan font-weight="600" fill="#eef4fb">%s</tspan> (German time)</text>
-<text x="48" y="224" class="s">%s</text>
+<text x="48" y="201" font-size="16" fill="#d5e3f2">Last check: <tspan font-weight="600" fill="#eef4fb">%s</tspan> (German time)</text>
+<text x="48" y="224" class="s">Last rule change: %s%s</text>
 <text x="912" y="98" font-size="60" font-weight="700" letter-spacing="-1.500" text-anchor="end" class="t">%s</text>
 <text x="912" y="126" font-size="17" text-anchor="end" class="t">rules converted</text>
 <text x="912" y="150" class="s" text-anchor="end">%s Windows,%s %s Linux</text>
@@ -69,4 +69,4 @@ def draw(path, total, levels, windows, changed, what, community=None):
 <text x="352" y="507" class="s">%s</text>
 <text x="352" y="527" class="s">%s</text>
 </svg>
-""" % (label, "From SigmaHQ, LOLDrivers and smaller GitHub collections." if community else "From SigmaHQ and LOLDrivers, converted three times a day.", german_time(changed), html.escape(what), n(count), n(windows + extra - sum(lists.values())), server, n(main - windows + lists["linux"]), "\n".join(o + dots), CARD, CARD_END - CARD, "\n".join(card), n(checked - count), *reasons))
+""" % (label, "From SigmaHQ, LOLDrivers and smaller GitHub collections." if community else "From SigmaHQ and LOLDrivers, converted three times a day.", german_time(time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())), german_time(changed), html.escape(" · " + what[:72]) if what else "", n(count), n(windows + extra - sum(lists.values())), server, n(main - windows + lists["linux"]), "\n".join(o + dots), CARD, CARD_END - CARD, "\n".join(card), n(checked - count), *reasons))
