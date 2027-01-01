@@ -165,13 +165,14 @@ class Known:
         for x in f: self.index[x].append(len(self.rules))
         self.rules.append(f)
 
-    def has(self, y):
+    def has(self, y, slack=0.0):
+        """slack: how much more a rule has to be alike. Keeps published rules from falling out because the weights moved a little."""
         if identity("", y) in self.ids - {"path:"} or y["title"].strip().lower() in self.titles: return True
         f = set(features(y["detection"])); n = collections.Counter(i for x in f for i in self.index.get(x, ()))
         mine = self.weight(f)
         for i in n:
             both, other = self.weight(f & self.rules[i]), self.weight(self.rules[i])
-            if both >= 0.7 * mine or both >= 0.8 * other and both >= 0.4 * mine: return True       # covered by a known rule, or contains one
+            if both >= (0.7 + slack) * mine or both >= (0.8 + slack) * other and both >= (0.4 + slack) * mine: return True       # covered by a known rule, or contains one
         return False
 
 
@@ -317,25 +318,33 @@ def fingerprint(y): return hashlib.sha256(json.dumps(y, sort_keys=True, default=
 
 
 def sift(repos, known, seen, now, released=None):
-    """-> (rules that waited long enough, rules that still wait, {reason: count}, {repository: (license, text)}). Updates seen."""
-    ready, waiting, out, licenses, all_terms, released = [], [], collections.Counter(), {}, {}, released or {}
+    """-> (rules that waited long enough, rules that still wait, {reason: count}, {repository: (license, text)}). Updates seen and released."""
+    ready, waiting, out, licenses, all_terms, released = [], [], collections.Counter(), {}, {}, {} if released is None else released
+    published, kept = {}, set()                                                         # content that was already in the download and is unchanged: (first seen, released)
+    for i, t in released.items():
+        if i in seen and seen[i][0] <= t and t < published.get(seen[i][1], (0, math.inf))[1]: published[seen[i][1]] = (seen[i][0], t)
+
+    def since(i, mark, repo):
+        """Since when a rule is unchanged. Content that was already published keeps its time, even if its repository was renamed."""
+        old = seen.get(i); own = old[0] if old and old[1] == mark else now
+        return min(own, published.get(mark, (now,))[0], repo["pushed"])
 
     def turn(x):
-        """Rules that are already in the download come first, so a copy found later never pushes them out. Then the ones that waited long enough."""
-        repo, path, y = x; group = 0
+        """Rules that still wait come last, so they never push out a finished one. Windows comes first, so a server or Linux rule never takes the place of a Windows rule.
+        Rules that are already in the download come before new ones, so a copy found later never pushes them out."""
+        repo, path, y = x
         try:
-            group = list(LISTS).index(list_of(path, y))                                 # Windows first, so a server or Linux rule never takes the place of a Windows rule
-            i = own_id(repo, path, y); old = seen.get(i)
-            if old and now - min(old[0], repo["pushed"]) >= WAIT_DAYS * 86400 and old[1] == fingerprint(y): return group, released.get(i, now)
-        except Exception: pass
-        return group, now + 1
-    linux = copy.deepcopy(known)                                                        # Linux rules are only compared with SigmaHQ and with each other
+            i, mark = own_id(repo, path, y), fingerprint(y)
+            return now - since(i, mark, repo) < WAIT_DAYS * 86400, list(LISTS).index(list_of(path, y)), published.get(mark, (0, now + 1))[1], i not in released
+        except Exception: return True, len(LISTS), now + 1, True
+    sigmahq, linux = copy.deepcopy(known), copy.deepcopy(known)                         # Linux rules are only compared with SigmaHQ and with each other
     todo = [(repo, path, y) for repo in sorted(repos, key=lambda r: (r["created"], r["name"])) for path, y in repo["rules"]]             # copies count for the oldest repository
     for repo, path, y in sorted(todo, key=turn):
             terms = all_terms.get(repo["name"], False)
             try:
                 reason = reject_early(path, y); same = linux if not reason and list_of(path, y) == "linux" else known
-                reason = reason or ("Already in SigmaHQ or found twice" if same.has(y) else None)
+                mark = fingerprint(y); stays = mark in published and mark not in kept          # a published rule only makes room for SigmaHQ
+                reason = reason or ("Already in SigmaHQ or found twice" if (sigmahq.has(y, 0.15) if stays else same.has(y)) else None)
                 if not reason:
                     if terms is False: terms = all_terms[repo["name"]] = license_of(repo)
                     own = str(y.get("license") or "")
@@ -345,9 +354,9 @@ def sift(repos, known, seen, now, released=None):
             except sigma_rules.NotConvertible as e: reason = str(e)
             except Exception: reason = "Could not be read"                        # content of a stranger must never stop the run
             if reason: out[reason] += 1; continue
-            same.add(y); mark = fingerprint(y); old = seen.get(r["id"])
-            if not old or old[1] != mark: old = [now, mark, now]
-            seen[r["id"]] = old = [min(old[0], repo["pushed"]), mark, now]; licenses[repo["name"]] = terms
+            same.add(y); kept.add(mark); seen[r["id"]] = old = [since(r["id"], mark, repo), mark, now]; licenses[repo["name"]] = terms
+            if mark in published: released[r["id"]] = published[mark][1]
+            elif old[0] > released.get(r["id"], now): del released[r["id"]]             # changed since then: counts as new
             (ready if now - old[0] >= WAIT_DAYS * 86400 else waiting).append(r)
     for k in [k for k, v in seen.items() if now - v[2] > KEEP_DAYS * 86400]: del seen[k]
     return ready, waiting, out, licenses
