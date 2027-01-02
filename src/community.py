@@ -91,7 +91,8 @@ def fetch(url, limit=20 << 20):
                 wait = int(e.headers.get("Retry-After") or 0) if str(e.headers.get("Retry-After") or "0").isdigit() else 30
                 if not wait and e.headers.get("X-RateLimit-Remaining") == "0": wait = int(e.headers.get("X-RateLimit-Reset") or 0) - int(time.time()) + 1
                 if e.code == 403 and not wait: return None
-                if wait > 70: note("GitHub's request limit was reached, not everything was read"); return None
+                if wait > (300 if "/search/code" in url else 70):
+                    note("GitHub allowed fewer searches than planned" if "/search/" in url else "GitHub's request limit was reached, not everything was read"); return None
                 time.sleep(max(1, wait or 20 * (attempt + 1))); continue
             if e.code < 500: return None
         except (OSError, ValueError, http.client.HTTPException): pass
@@ -135,10 +136,10 @@ def search_content(found):
     for i, q in enumerate(queries, 1):
         progress("Step 2 of 4: content search %d of %d, %d more repositories so far" % (i, len(queries), len(found) - before))
         for page in range(1, 4):
-            if late(1200): note("The time ran short, not every content search was made"); return
+            if late(800): note("The time ran short, not every content search was made"); return
             d = api("/search/code?per_page=100&page=%d&q=%s" % (page, urllib.parse.quote(q + " logsource detection extension:yml"))); time.sleep(6.5)
             items = d.get("items") if isinstance(d, dict) else None
-            if not isinstance(items, list): note("A content search gave no answer"); break
+            if not isinstance(items, list): note("A content search gave no answer"); progress("This content search gave no answer"); break
             for x in items:
                 r = x.get("repository") or {}; n = r.get("full_name")
                 if isinstance(n, str) and re.fullmatch(r"[\w.-]+/[\w.-]+", n) and n.split("/")[0].lower() not in DONE_ELSEWHERE | {own} and not r.get("fork"): found.setdefault(n, None)      # read_repo asks for the rest
