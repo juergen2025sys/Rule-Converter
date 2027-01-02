@@ -28,6 +28,11 @@ SEARCHES = ["topic:sigma-rules", "topic:sigma-rule", '"sigma rules" in:name,desc
             '"sigma-detection" in:name', '"detection-rules" in:name', '"detection rules" sigma in:name,description,readme', "sigma windows malware in:name,description,topics", "sigma ransomware in:name,description,topics",
             "sigma mitre attack in:name,description,topics", "sigma siem rules in:name,description,topics", "sigma edr in:name,description,topics", "sigma yara in:name,description,topics", "sigma lolbas in:name,description,topics",
             "topic:sysmon sigma", "topic:blue-team sigma", "topic:dfir sigma", "topic:mitre-attack sigma"]
+CONTENT = ["winword.exe excel.exe windows", "outlook.exe windows", "onenote.exe windows", "category driver_load windows", "category image_load windows", "category process_access windows", "category registry_set windows",
+           "category file_event windows", "category create_remote_thread windows", "category pipe_created windows", "category dns_query windows", "nvidia windows", "amd driver windows", "infostealer browser windows", "ransomware windows",
+           "javaw.exe windows", "discord windows", "telegram windows", "clickfix windows", "npm node.exe windows", "python.exe windows", "rundll32.exe windows", "mshta.exe windows", "schtasks.exe windows", "msbuild.exe windows",
+           "defender tampering windows", "uac bypass windows", "keylogger windows", "remote access tool windows", "credential access windows", "linux process_creation", "linux persistence"]      # words inside of the rules
+TOPICS_PER_RUN = 16        # the topics take turns: every day uses the next ones, like a wheel
 DONE_ELSEWHERE = {"sigmahq", "magicsword-io"}      # already part of the main download
 FREE = {"MIT", "Apache-2.0", "BSD-2-Clause", "BSD-3-Clause", "ISC", "CC0-1.0", "Unlicense", "0BSD"}
 DRL = "Detection Rule License"
@@ -117,6 +122,29 @@ def search():
             time.sleep(2.2)
             if len(items) < 100: break
     return found
+
+
+def content_queries(now):
+    """Searches for the text of rules: always those of the last 6 months by their date, and some topics that change every day"""
+    d = datetime.datetime.fromtimestamp(now, datetime.timezone.utc); months = [divmod(d.year * 12 + d.month - 1 - i, 12) for i in range(6)]
+    topics = ["%s %d" % (q, y) for y in sorted({d.year, months[-1][0]}) for q in CONTENT]; start = d.toordinal() * TOPICS_PER_RUN
+    return ['"date: %d-%02d" windows' % (y, m + 1) for y, m in months] + [topics[(start + i) % len(topics)] for i in range(min(TOPICS_PER_RUN, len(topics)))]
+
+
+def search_content(found):
+    """Adds repositories that contain Sigma rules although neither their name nor their description says so. GitHub allows only 10 of these searches in a minute."""
+    own, before, queries = (os.environ.get("GITHUB_REPOSITORY_OWNER") or "").lower(), len(found), content_queries(time.time())
+    for i, q in enumerate(queries, 1):
+        progress("Step 2 of 4: content search %d of %d, %d more repositories so far" % (i, len(queries), len(found) - before))
+        for page in range(1, 4):
+            if late(1200): note("The time ran short, not every content search was made"); return
+            d = api("/search/code?per_page=100&page=%d&q=%s" % (page, urllib.parse.quote(q + " logsource detection extension:yml"))); time.sleep(6.5)
+            items = d.get("items") if isinstance(d, dict) else None
+            if not isinstance(items, list): note("A content search gave no answer"); break
+            for x in items:
+                r = x.get("repository") or {}; n = r.get("full_name")
+                if isinstance(n, str) and re.fullmatch(r"[\w.-]+/[\w.-]+", n) and n.split("/")[0].lower() not in DONE_ELSEWHERE | {own} and not r.get("fork"): found.setdefault(n, None)      # read_repo asks for the rest
+            if len(items) < 100: break
 
 
 # ---------------------------------------------------------------- Parsing
@@ -216,6 +244,7 @@ def read_repo(name, known_files, info=None):
     """-> dict with all Sigma rules of a repository, or None"""
     if late(150): UNREAD.add(name); note("The time ran out, not every repository was read"); return None
     info = info or api("/repos/" + name)             # the search already delivers the same data, that saves half of the requests
+    if info is None and any("request limit" in x for x in NOTES): UNREAD.add(name)
     if not isinstance(info, dict) or info.get("private") or info.get("archived") or info.get("fork") or not info.get("size") or str(info.get("pushed_at"))[:10] < SINCE: return None
     name, branch = str(info.get("full_name")), str(info.get("default_branch"))
     if not re.fullmatch(r"[\w.-]+/[\w.-]+", name): return None
@@ -235,7 +264,7 @@ def read_repo(name, known_files, info=None):
         if not raw or b"detection" not in raw: continue
         try: docs = [y for y in yaml.load_all(raw.decode("utf-8", "replace"), Loader=loader) if y]
         except Exception: continue
-        if len(docs) == 1 and is_rule(docs[0]): rules.append((p, docs[0]))
+        if docs and all(is_rule(y) for y in docs) and (len(docs) == 1 or len({identity("", y) for y in docs} - {"path:"}) == len(docs) <= 100): rules += [(p, y) for y in docs]      # several rules in one file need an ID each
     if not rules: return None
     terms = min((x["path"] for x in tree["tree"] if x.get("type") == "blob" and re.fullmatch(r"(licen[cs]e|copying)(\.(md|txt|rst))?", str(x.get("path")), re.I)), default=None)
     lic = info.get("license") if isinstance(info.get("license"), dict) else {}
@@ -470,6 +499,7 @@ def main():
         looking, begin = search_due(state, now), now - AGAIN_DAYS * 86400; found = search() if looking else {}
         if not looking: progress("Step 2 of 4: only the known collections are read. New ones are searched once a day")
         if looking and len(found) < 50: raise ValueError("The search found only %d repositories" % len(found))
+        if looking: search_content(found)
         names = list(dict.fromkeys(state.get("sources", []) + list(found))); useful = set(state.get("sources", []))
         names.sort(key=lambda n: (n not in useful, checked.get(n, 0)))             # known sources first, then those that were not read for the longest time
         if looking: names = [n for n in names if n in useful or checked.get(n, 0) < begin]      # new ones and those that were not read for a week
