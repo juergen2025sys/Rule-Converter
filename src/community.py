@@ -34,6 +34,7 @@ CONTENT = ["winword.exe excel.exe windows", "outlook.exe windows", "onenote.exe 
            "javaw.exe windows", "discord windows", "telegram windows", "clickfix windows", "npm node.exe windows", "python.exe windows", "rundll32.exe windows", "mshta.exe windows", "schtasks.exe windows", "msbuild.exe windows",
            "defender tampering windows", "uac bypass windows", "keylogger windows", "remote access tool windows", "credential access windows", "linux process_creation", "linux persistence"]      # words inside of the rules
 DONE_ELSEWHERE = {"sigmahq", "magicsword-io"}      # already part of the main download
+BLOCKED = {"redezvous2004/opsis"}      # never read: these rules need data of their own project and match everything without it
 FREE = {"MIT", "Apache-2.0", "BSD-2-Clause", "BSD-3-Clause", "ISC", "CC0-1.0", "Unlicense", "0BSD"}
 DRL = "Detection Rule License"
 SKIP_PATH = re.compile(r"(^|/)(\.github|node_modules|vendor|dist|tests?|testdata|fixtures|samples?|examples?|templates?|deprecated)/", re.I)
@@ -334,6 +335,17 @@ def positive(node, negated=False):
     return set()
 
 
+COMMON = {"1", "3", "5", "7", "10", "11", "12", "13", "15", "17", "18", "22", "23", "26"}                                                     # Sysmon events that every computer writes all day
+COMMON_SECURITY = {"4103", "4104", "4624", "4634", "4648", "4656", "4658", "4663", "4672", "4688", "4689", "5140", "5145", "5156", "5158"}   # the same for Windows itself
+
+
+def only_common_event(r):
+    """Does a converted rule match every event of a common kind? Happens when the real condition sits in a field that Sigma does not know."""
+    blocks = [b for n, v in r["detection"].items() if n != "condition" for b in (v if isinstance(v, list) else [v]) if isinstance(b, dict)]
+    if not blocks or {k.split("|")[0] for b in blocks for k in b} - {"event.code", "event.dataset", "wazuh.integration.name"}: return False
+    values = lambda field: {str(x) for b in blocks for x in (b.get(field) if isinstance(b.get(field), list) else [b.get(field)])}
+    return bool(values("event.code") & (COMMON if "sysmon" in values("event.dataset") else COMMON_SECURITY)) or values("event.code") == {"None"}
+
 def reject_quality(y):
     """Reason why a rule is not built well enough, or None. Works on the converted condition, the way Wazuh sees it."""
     _, _, codes, fields, hashes = sigma_rules.map_source(y); w = sigma_rules.Converter(fields, hashes, codes is None, codes); n = w.parse_condition(y["detection"])
@@ -414,6 +426,7 @@ def sift(repos, known, seen, now, released=None):
                     if not terms or own and own not in FREE and DRL.lower() not in own.lower() and not re.fullmatch(r"DRL[- ]?1\.[01]", own, re.I): reason = "No license that allows passing it on"
                 reason = reason or reject_quality(y)
                 if not reason: r = prepare(repo, path, y, terms[0])
+                if not reason and only_common_event(r["rule"]): reason = "Too broad: matches every event of its kind"
             except sigma_rules.NotConvertible as e: reason = str(e)
             except Exception: reason = "Could not be read"                        # content of a stranger must never stop the run
             if reason: out[reason] += 1; continue
@@ -553,7 +566,10 @@ def read_all(pool, names, files, found, repos, what):
 
 
 def guarded(name, files, info=None):
-    try: return read_repo(name, files, info)
+    if name.lower() in BLOCKED: return None
+    try:
+        r = read_repo(name, files, info)
+        return None if r and r["name"].lower() in BLOCKED else r                      # also under a new name that leads to a blocked one
     except Exception as e: print("A repository could not be read:", type(e).__name__)      # content of a stranger must never stop the run
 
 
