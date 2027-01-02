@@ -32,7 +32,6 @@ CONTENT = ["winword.exe excel.exe windows", "outlook.exe windows", "onenote.exe 
            "category file_event windows", "category create_remote_thread windows", "category pipe_created windows", "category dns_query windows", "nvidia windows", "amd driver windows", "infostealer browser windows", "ransomware windows",
            "javaw.exe windows", "discord windows", "telegram windows", "clickfix windows", "npm node.exe windows", "python.exe windows", "rundll32.exe windows", "mshta.exe windows", "schtasks.exe windows", "msbuild.exe windows",
            "defender tampering windows", "uac bypass windows", "keylogger windows", "remote access tool windows", "credential access windows", "linux process_creation", "linux persistence"]      # words inside of the rules
-TOPICS_PER_RUN = 16        # the topics take turns: every day uses the next ones, like a wheel
 DONE_ELSEWHERE = {"sigmahq", "magicsword-io"}      # already part of the main download
 FREE = {"MIT", "Apache-2.0", "BSD-2-Clause", "BSD-3-Clause", "ISC", "CC0-1.0", "Unlicense", "0BSD"}
 DRL = "Detection Rule License"
@@ -125,10 +124,9 @@ def search():
 
 
 def content_queries(now):
-    """Searches for the text of rules: always those of the last 6 months by their date, and some topics that change every day"""
+    """Searches for the text of rules: those of the last 6 months by their date, and all topics. Every search uses the same list."""
     d = datetime.datetime.fromtimestamp(now, datetime.timezone.utc); months = [divmod(d.year * 12 + d.month - 1 - i, 12) for i in range(6)]
-    topics = ["%s %d" % (q, y) for y in sorted({d.year, months[-1][0]}) for q in CONTENT]; start = d.toordinal() * TOPICS_PER_RUN
-    return ['"date: %d-%02d" windows' % (y, m + 1) for y, m in months] + [topics[(start + i) % len(topics)] for i in range(min(TOPICS_PER_RUN, len(topics)))]
+    return ['"date: %d-%02d" windows' % (y, m + 1) for y, m in months] + ["%s %d" % (q, months[3][0]) for q in CONTENT]      # the year of three months ago, because a new year has hardly any rules yet
 
 
 def search_content(found):
