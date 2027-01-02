@@ -81,7 +81,8 @@ def fetch(url, limit=20 << 20):
         head = {"User-Agent": "rule-converter"}
         if api:
             head.update({"Accept": "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28"})
-            if os.environ.get("GH_TOKEN"): head["Authorization"] = "Bearer " + os.environ["GH_TOKEN"]
+            key = "/search/code" in url and os.environ.get("SEARCH_TOKEN", "").strip() or os.environ.get("GH_TOKEN")      # GitHub hardly allows content searches with the token of a workflow
+            if key: head["Authorization"] = "Bearer " + key
         try:
             with OPENER.open(urllib.request.Request(url, headers=head), timeout=20) as r:
                 data = r.read(limit + 1)
@@ -92,10 +93,11 @@ def fetch(url, limit=20 << 20):
                 wait = int(e.headers.get("Retry-After") or 0) if str(e.headers.get("Retry-After") or "0").isdigit() else 30
                 if not wait and e.headers.get("X-RateLimit-Remaining") == "0": wait = int(e.headers.get("X-RateLimit-Reset") or 0) - int(time.time()) + 1
                 if e.code == 403 and not wait: return None
-                if wait > (300 if "/search/" in url else 70):
+                if wait > 70:
                     note("GitHub allowed fewer searches than planned" if "/search/" in url else "GitHub's request limit was reached, not everything was read"); return None
                 if wait > 30: progress("GitHub asks for a pause of %d seconds" % wait)
                 time.sleep(max(1, wait or 20 * (attempt + 1))); continue
+            if e.code == 401 and "/search/code" in url: note("The search token was rejected, it has probably expired")
             if e.code < 500: return None
         except (OSError, ValueError, http.client.HTTPException): pass
         time.sleep(2 + 2 * attempt)
@@ -134,14 +136,18 @@ def content_queries(now):
 
 def search_content(found):
     """Adds repositories that contain Sigma rules although neither their name nor their description says so. GitHub allows only 10 of these searches in a minute."""
-    own, before, queries = (os.environ.get("GITHUB_REPOSITORY_OWNER") or "").lower(), len(found), content_queries(time.time())
+    own, queries, missed = (os.environ.get("GITHUB_REPOSITORY_OWNER") or "").lower(), content_queries(time.time()), 0
     for i, q in enumerate(queries, 1):
-        progress("Step 2 of 4: content search %d of %d, %d repositories so far" % (i, len(queries), len(found) - before))
-        for page in range(1, 4):
+        progress("Step 2 of 4: content search %d of %d, %d repositories so far" % (i, len(queries), len(found)))
+        for page in range(1, 4 if q.startswith('"date:') else 2):                 # new rules matter most
             if late(800): note("The time ran short, not every content search was made"); return
             d = api("/search/code?per_page=100&page=%d&q=%s" % (page, urllib.parse.quote(q + " logsource detection extension:yml"))); time.sleep(6.5)
             items = d.get("items") if isinstance(d, dict) else None
-            if not isinstance(items, list): note("A content search gave no answer"); progress("This content search gave no answer"); break
+            if not isinstance(items, list):
+                missed += 1; progress("This content search gave no answer")
+                if missed >= 2: note("GitHub stopped the content search after %d of %d searches%s" % (i, len(queries), "" if os.environ.get("SEARCH_TOKEN", "").strip() else ", there is no search token")); return
+                break
+            missed = 0
             for x in items:
                 r = x.get("repository") or {}; n = r.get("full_name")
                 if isinstance(n, str) and re.fullmatch(r"[\w.-]+/[\w.-]+", n) and n.split("/")[0].lower() not in DONE_ELSEWHERE | {own} and not r.get("fork"): found.setdefault(n, None)      # read_repo asks for the rest
